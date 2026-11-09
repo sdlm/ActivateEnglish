@@ -84,11 +84,23 @@ export function maxHintLetters(answer: string): number {
 }
 
 /**
- * Reveal one more letter of the answer as a locked prefix. What the user typed
+ * Leading letters of the input that match the answer (any case), up to what the hint may reveal.
+ * A correctly typed letter counts as revealed: the hint moves on to the next one.
+ */
+export function knownLetters(answer: string, input: string): number {
+	const max = maxHintLetters(answer);
+	let n = 0;
+	while (n < max && n < input.length && input[n].toLowerCase() === answer[n].toLowerCase()) n++;
+	return n;
+}
+
+/**
+ * Reveal the letter after the known ones as a locked prefix. What the user typed
  * is kept when it agrees with the new prefix, otherwise it is cleared.
  */
 export function applyLetterHint(answer: string, prefix: string, typed: string): { prefix: string; typed: string } {
-	const next = answer.slice(0, prefix.length + 1);
 	const full = prefix + typed;
+	const known = Math.max(prefix.length, knownLetters(answer, full));
+	const next = answer.slice(0, Math.min(known + 1, maxHintLetters(answer)));
 	return { prefix: next, typed: full.toLowerCase().startsWith(next.toLowerCase()) ? full.slice(next.length) : '' };
 }

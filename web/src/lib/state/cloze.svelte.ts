@@ -1,5 +1,5 @@
 import { wordById } from '$lib/content';
-import { applyLetterHint, choices, maxHintLetters, parseCloze, ruledOut } from '$lib/domain/cloze';
+import { applyLetterHint, choices, knownLetters, maxHintLetters, parseCloze, ruledOut } from '$lib/domain/cloze';
 import {
 	appendWords,
 	closeWord,
@@ -141,7 +141,7 @@ export function useLetterHint(): void {
 	if (!v || v.closed) return;
 	const word = wordById.get(v.wordId)!;
 	const answer = parseCloze(word.cloze[v.sentence].en).answer;
-	if (v.prefix.length >= maxHintLetters(answer)) return;
+	if (knownLetters(answer, v.prefix + v.typed) >= maxHintLetters(answer)) return;
 	const next = applyLetterHint(answer, v.prefix, v.typed);
 	v.prefix = next.prefix;
 	v.typed = next.typed;

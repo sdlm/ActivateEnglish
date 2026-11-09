@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { applyLetterHint, choices, isCorrect, linkWords, maxHintLetters, parseCloze, ruledOut, typingState } from './cloze';
+import { applyLetterHint, choices, isCorrect, knownLetters, linkWords, maxHintLetters, parseCloze, ruledOut, typingState } from './cloze';
 
 describe('parseCloze', () => {
 	test('splits around the single gap', () => {
@@ -103,6 +103,19 @@ describe('letter hint', () => {
 	});
 	test('typing that contradicts the prefix is cleared', () => {
 		expect(applyLetterHint('deployed', '', 'xyz')).toEqual({ prefix: 'd', typed: '' });
+	});
+	test('correctly typed letters count as known, any case', () => {
+		expect(knownLetters('deployed', '')).toBe(0);
+		expect(knownLetters('deployed', 'x')).toBe(0);
+		expect(knownLetters('deployed', 'D')).toBe(1);
+		expect(knownLetters('deployed', 'dx')).toBe(1);
+		expect(knownLetters('deployed', 'dep')).toBe(2);
+		expect(knownLetters('go', 'go')).toBe(1);
+	});
+	test('a correctly typed first letter makes the hint reveal the second one', () => {
+		expect(applyLetterHint('deployed', '', 'd')).toEqual({ prefix: 'de', typed: '' });
+		expect(applyLetterHint('deployed', '', 'dx')).toEqual({ prefix: 'de', typed: '' });
+		expect(applyLetterHint('deployed', '', 'depl')).toEqual({ prefix: 'de', typed: 'pl' });
 	});
 });
 

@@ -130,6 +130,18 @@ describe('useLetterHint', () => {
 		expect(v.prefix).toHaveLength(2);
 		expect(v.typed).toBe('');
 	});
+	test('does nothing once the first two letters are typed correctly', () => {
+		start();
+		const v = cloze.view!;
+		useLetterHint();
+		useLetterHint();
+		const two = v.prefix;
+		v.prefix = '';
+		v.typed = two;
+		useLetterHint();
+		expect(v.prefix).toBe('');
+		expect(v.typed).toBe(two);
+	});
 });
 
 describe('summary', () => {

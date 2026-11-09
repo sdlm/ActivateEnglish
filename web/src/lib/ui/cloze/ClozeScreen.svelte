@@ -2,7 +2,7 @@
 	import { flushSync, untrack } from 'svelte';
 	import { formIndex, wordById } from '$lib/content';
 	import { metaTags } from '$lib/content/labels';
-	import { isCorrect, linkWords, maxHintLetters, parseCloze, typingState } from '$lib/domain/cloze';
+	import { isCorrect, knownLetters, linkWords, maxHintLetters, parseCloze, typingState } from '$lib/domain/cloze';
 	import { href } from '$lib/nav';
 	import { answerCloze, nextCloze, noteRuledOut, useHint, useLetterHint, type ClozeView } from '$lib/state/cloze.svelte';
 	import { app } from '$lib/state/store.svelte';
@@ -36,14 +36,19 @@
 		}
 		if (typing) {
 			const max = maxHintLetters(gap.answer);
+			// Correctly typed letters count as revealed.
+			const known = knownLetters(gap.answer, view.prefix + view.typed);
 			list.push({
 				id: 'letter',
-				label: view.prefix.length === 0 || max < 2 ? '1-я буква' : '2-я буква',
-				used: view.prefix.length >= max,
+				label: known === 0 || max < 2 ? '1-я буква' : '2-я буква',
+				used: known >= max,
 				onUse: use(useLetterHint)
 			});
 		}
-		if (!settings.showMeta) list.push({ id: 'meta', label: 'Мета', used: view.hints.meta, onUse: use(() => useHint('meta')) });
+		if (!settings.showMeta) {
+			// Nothing left to hint once the whole word is typed correctly.
+			list.push({ id: 'meta', label: 'Мета', used: view.hints.meta || ready, onUse: use(() => useHint('meta')) });
+		}
 		return list;
 	});
 
@@ -108,13 +113,20 @@
 	{@render words(before)}{#if view.closed}<span class="inl" class:ok={!typedWrong} class:bad={typedWrong}
 			>{closedText}</span
 		>{:else if typing}<span class="inl" data-state={live}
-			>{#if view.prefix}<b class="locked">{view.prefix}</b>{/if}<span
-				class="grow"
-				data-value={view.typed}
-				style:min-width="{Math.max(1, FIELD_CH - view.prefix.length)}ch"
+			><span class="grow" data-value={view.prefix + view.typed} style:min-width="{FIELD_CH}ch"
 				><textarea
 				bind:this={input}
-				bind:value={view.typed}
+				value={view.prefix + view.typed}
+				oninput={(e) => {
+					// Hint letters are real text in the field (so T9 sees them) but cannot be erased.
+					const el = e.currentTarget;
+					if (el.value.startsWith(view.prefix)) {
+						view.typed = el.value.slice(view.prefix.length);
+					} else {
+						el.value = view.prefix + view.typed;
+						el.setSelectionRange(el.value.length, el.value.length);
+					}
+				}}
 				rows="1"
 				wrap="off"
 				enterkeyhint="done"
@@ -263,12 +275,6 @@
 	.inl[data-state='bad'] {
 		border-color: var(--danger);
 		background: var(--danger-soft);
-	}
-	.locked {
-		color: var(--success);
-	}
-	.inl[data-state='bad'] .locked {
-		color: var(--danger);
 	}
 	.inl.ok {
 		border-color: var(--success);
