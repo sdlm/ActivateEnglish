@@ -55,16 +55,16 @@
 		touch-action: manipulation;
 	}
 	.no {
-		background: var(--danger-soft);
+		background: var(--danger-button);
 		color: var(--danger);
 	}
 	.yes {
-		background: var(--success-soft);
+		background: var(--success-button);
 		color: var(--success);
 	}
 	.next {
-		background: var(--accent);
-		color: #fff;
+		background: var(--accent-button);
+		color: var(--on-accent-button);
 	}
 	.spacer {
 		height: 96px;

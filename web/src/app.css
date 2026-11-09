@@ -10,6 +10,13 @@
 	--text-3: #999999;
 	--accent: #0071e3;
 	--accent-soft: #e3effd;
+	/* «Дальше» on a new word: solid in light; in dark, --accent-soft over --bg made opaque,
+	   so the card scrolling under the fixed button does not show through. */
+	--accent-button: #0071e3;
+	--on-accent-button: #ffffff;
+	/* «Помню» / «Не помню»: the -soft tints, opaque for the same reason. */
+	--success-button: #e6f6ea;
+	--danger-button: #fdecea;
 	--success: #2f8a47;
 	--success-soft: #e6f6ea;
 	/* Solid fill under white text (Cloze «Подтвердить»); calmer than --success in dark. */
@@ -51,6 +58,10 @@
 		--text-3: #6e6e73;
 		--accent: #0a84ff;
 		--accent-soft: rgba(10, 132, 255, 0.18);
+		--accent-button: #02182e;
+		--on-accent-button: #0a84ff;
+		--success-button: #08210e;
+		--danger-button: #290b09;
 		--success: #30d158;
 		--success-soft: rgba(48, 209, 88, 0.16);
 		--success-fill: #248a3d;
@@ -84,6 +95,10 @@
 	--text-3: #6e6e73;
 	--accent: #0a84ff;
 	--accent-soft: rgba(10, 132, 255, 0.18);
+	--accent-button: #02182e;
+	--on-accent-button: #0a84ff;
+	--success-button: #08210e;
+	--danger-button: #290b09;
 	--success: #30d158;
 	--success-soft: rgba(48, 209, 88, 0.16);
 	--success-fill: #248a3d;
