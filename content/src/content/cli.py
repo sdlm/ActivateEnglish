@@ -10,6 +10,7 @@ from .classify import classify_batches, merge_pos
 from .files import ContentError
 from .paths import DEFAULT_DATA, Paths
 from .store import pending
+from .translate_batches import TRANSLATE_BATCH, TRANSLATE_PILOT, stuck_path, translate_batches
 from .translation_rules import NEW_LANGS
 from .translations import is_translation_file, translation_dir, validate_translation_file, validate_translations
 from .validate import file_card_count, validate_all, validate_file
@@ -44,6 +45,16 @@ def _parser() -> argparse.ArgumentParser:
     choice.add_argument("--ids", type=_id_list, help="comma-separated ids, even if their cards are valid")
     p.add_argument("--limit", type=int, help="at most this many batches")
     p.set_defaults(run=_card_batches)
+
+    p = sub.add_parser("translate-batches", help=f"translation input batches of {TRANSLATE_BATCH} for one language")
+    p.add_argument("--lang", required=True, help="one of " + ", ".join(NEW_LANGS))
+    choice = p.add_mutually_exclusive_group()
+    choice.add_argument("--pilot", action="store_true", help=f"{TRANSLATE_PILOT} words spread over the frequency list, into the pilot run --run")
+    choice.add_argument("--ids", type=_id_list, help="comma-separated ids, even if their translations are valid")
+    choice.add_argument("--limit", type=int, help="at most this many batches")
+    p.add_argument("--run", dest="run_name", metavar="RUN", help="with --pilot: the name of the pilot run, e.g. opus-low-20")
+    p.add_argument("--size", type=int, default=TRANSLATE_BATCH, help=f"words in a batch (default: {TRANSLATE_BATCH})")
+    p.set_defaults(run=_translate_batches)
 
     p = sub.add_parser("validate", help="step 6: check cards, or the translations into one language")
     choice = p.add_mutually_exclusive_group()
@@ -85,6 +96,23 @@ def _card_batches(paths: Paths, args) -> int:
         print("waiting for output (earlier batches): " + ", ".join(f"{n:03}" for n in earlier))
     if not (args.pilot or args.ids) and paths.stuck.exists():
         print(f"stuck words: {paths.stuck}")
+    return 0
+
+
+def _translate_batches(paths: Paths, args) -> int:
+    d = translation_dir(paths, args.lang, args.run_name)
+    waiting = {stage: d.missing(stage) for stage in d.stages}  # before this run adds new batches
+    created = translate_batches(
+        paths, args.lang, run=args.run_name, pilot=args.pilot, ids=args.ids, limit=args.limit, size=args.size
+    )
+    for path in created:
+        print(path)
+    print(f"{len(created)} new batches")
+    for stage, label in zip(d.stages, ("translation", "review")):
+        if waiting[stage]:
+            print(f"waiting for {label}: " + ", ".join(f"{n:03}" for n in waiting[stage]))
+    if not (args.pilot or args.ids) and stuck_path(d).exists():
+        print(f"stuck words: {stuck_path(d)}")
     return 0
 
 

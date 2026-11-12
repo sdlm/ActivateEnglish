@@ -189,3 +189,38 @@ def test_validate_lang_passes_when_all_translated(tmp_path, capsys):
 def test_validate_flag_conflicts_are_usage_errors(tmp_path, argv):
     with pytest.raises(SystemExit):
         main(["--data", str(tmp_path), *argv])
+
+
+def test_translate_batches_prints_new_and_waiting(tmp_path, capsys):
+    a, b = names(2)
+    paths = make_data(tmp_path, [(a, "noun"), (b, "noun")])
+    write_batch(paths, 1, {a: make_card(a), b: make_card(b)})
+    d = translation_dir(paths, "es")
+    assert main(["--data", str(tmp_path), "translate-batches", "--lang", "es", "--size", "1"]) == 0
+    out = capsys.readouterr().out
+    assert f"{d.in_path(1)}\n{d.in_path(2)}\n2 new batches\n" in out and "waiting" not in out
+    write_json(d.out_path(2, ".json"), {b: make_translation()})
+    assert main(["--data", str(tmp_path), "translate-batches", "--lang", "es"]) == 0
+    out = capsys.readouterr().out
+    assert "0 new batches\nwaiting for translation: 001\nwaiting for review: 002\n" in out
+
+
+def test_translate_batches_pilot_run_and_stuck_line(tmp_path, capsys):
+    a = names(1)[0]
+    paths = make_data(tmp_path, [(a, "noun")])
+    write_batch(paths, 1, {a: make_card(a)})
+    assert main(["--data", str(tmp_path), "translate-batches", "--lang", "hi", "--pilot", "--run", "r1"]) == 0
+    assert str(paths.pilot_root / "r1" / "hi" / "001.in.json") in capsys.readouterr().out
+    d = translation_dir(paths, "es")
+    item = translation_item(DictWord(a, "noun", "A1", 1), make_card(a))
+    for n in (1, 2, 3):
+        write_translation_batch(d, n, [item], None, {a: {}})
+    assert main(["--data", str(tmp_path), "translate-batches", "--lang", "es"]) == 0
+    assert f"stuck words: {d.dir / 'stuck.md'}" in capsys.readouterr().out
+
+
+def test_translate_batches_unknown_language(tmp_path, capsys):
+    a = names(1)[0]
+    make_data(tmp_path, [(a, "noun")])
+    assert main(["--data", str(tmp_path), "translate-batches", "--lang", "ru"]) == 1
+    assert "'ru' is not one of hi, id, es, pt, vi, tr" in capsys.readouterr().err

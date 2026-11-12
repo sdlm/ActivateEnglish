@@ -14,9 +14,9 @@ PILOT = 25
 MAX_ATTEMPTS = 3
 
 
-def pilot_words(words: list[DictWord]) -> list[DictWord]:
-    """PILOT words spread evenly over the frequency list: index floor((k + 0.5) * n / PILOT)."""
-    return [words[(2 * k + 1) * len(words) // (2 * PILOT)] for k in range(PILOT)]
+def pilot_words(words: list, count: int = PILOT) -> list:
+    """`count` words spread evenly over the frequency list: index floor((k + 0.5) * n / count)."""
+    return [words[(2 * k + 1) * len(words) // (2 * count)] for k in range(count)]
 
 
 def card_batches(
