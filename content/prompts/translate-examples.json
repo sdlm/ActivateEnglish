@@ -1,0 +1,573 @@
+{
+  "input": [
+    {
+      "word": "house",
+      "pos": "noun",
+      "level": "A1",
+      "source": "515122e4537de502",
+      "definition": "A building where people live, usually one family or a small group.",
+      "examples": [
+        "They bought a small house near the sea.",
+        "Our house has three bedrooms.",
+        "Come to my house for dinner.",
+        "The houses on this street are old."
+      ],
+      "collocations": [
+        "buy a house",
+        "move house",
+        "house party",
+        "haunted house"
+      ],
+      "similar": [
+        "home",
+        "apartment"
+      ],
+      "cloze": [
+        "Our {{house}} has a small garden with apple trees.",
+        "Most {{houses}} in this village have red roofs.",
+        "We sold our {{house}} with its big garden and moved into a flat.",
+        "The children ran out of the burning {{house}} just in time.",
+        "In the north, many {{houses}} are made of wood.",
+        "I left my keys inside the {{house}}, so I couldn't get in.",
+        "The {{houses}} on the hill have a beautiful view of the sea.",
+        "My grandparents built this {{house}} with their own hands.",
+        "The {{house}} was empty: nobody had lived there for years.",
+        "They want a {{house}} with two floors and a garden, not a flat."
+      ]
+    },
+    {
+      "word": "find",
+      "pos": "verb",
+      "level": "A1",
+      "source": "81502046625be5c4",
+      "definition": "To discover or get something, especially something you have been looking for.",
+      "examples": [
+        "I can't find my keys anywhere.",
+        "She found a wallet in the street.",
+        "Many people find this book difficult.",
+        "Scientists are finding new ways to treat the disease."
+      ],
+      "collocations": [
+        "find a job",
+        "find out",
+        "find a way",
+        "find it hard"
+      ],
+      "similar": [
+        "discover",
+        "look for"
+      ],
+      "cloze": [
+        "I looked everywhere but couldn't {{find}} my phone.",
+        "My little brother always {{finds}} the chocolate I hide.",
+        "There are so many people here that I can't {{find}} my friends.",
+        "Most students {{find}} grammar boring.",
+        "My son is {{finding}} school hard this year.",
+        "Did the police {{find}} the stolen car?",
+        "I hope you {{find}} your lost dog soon.",
+        "A bee {{finds}} flowers by their smell.",
+        "We are still {{finding}} toys under the sofa after the party.",
+        "Use the map to {{find}} the way to the museum."
+      ]
+    },
+    {
+      "word": "between",
+      "pos": "preposition",
+      "level": "A1",
+      "source": "fdc3c18cdb952688",
+      "definition": "In the space or time that separates two things, people or moments.",
+      "examples": [
+        "The shop is between the bank and the café.",
+        "Come to my office between two and four.",
+        "What is the difference between these two words?",
+        "We shared the pizza between the three of us."
+      ],
+      "collocations": [
+        "between you and me",
+        "the difference between",
+        "in between",
+        "between jobs"
+      ],
+      "similar": [
+        "among",
+        "through"
+      ],
+      "cloze": [
+        "The letter B comes {{between}} A and C.",
+        "I sat {{between}} my mum and my dad at the cinema.",
+        "The shop is closed {{between}} one and two for lunch.",
+        "Always put a space {{between}} two words.",
+        "You must choose {{between}} the red dress and the blue one.",
+        "Don't eat {{between}} meals, or you won't be hungry at dinner.",
+        "Our town is halfway {{between}} London and Oxford.",
+        "The cat is hiding in the gap {{between}} the sofa and the wall.",
+        "Children aged {{between}} six and ten can join the club.",
+        "The game {{between}} Spain and Italy ended in a draw."
+      ]
+    }
+  ],
+  "output": {
+    "hi": {
+      "house": {
+        "translations": [{ "text": "घर", "share": 70 }, { "text": "मकान", "share": 30 }],
+        "examples": [
+          "उन्होंने समुद्र के पास एक छोटा घर खरीदा।",
+          "हमारे घर में तीन बेडरूम हैं।",
+          "रात के खाने के लिए मेरे घर आओ।",
+          "इस गली के मकान पुराने हैं।"
+        ],
+        "similar": [
+          "वह जगह जहाँ तुम रहते हो और अपनापन महसूस करते हो; हिंदी में दोनों «घर» हैं, पर house सिर्फ़ इमारत है।",
+          "किसी बड़ी इमारत के अंदर का फ़्लैट; house अलग बना मकान होता है, अक्सर आँगन या बगीचे के साथ।"
+        ],
+        "cloze": [
+          "हमारे घर में सेब के पेड़ों वाला एक छोटा बगीचा है।",
+          "इस गाँव के ज़्यादातर घरों की छतें लाल हैं।",
+          "हमने बड़े बगीचे वाला अपना घर बेच दिया और एक फ़्लैट में रहने चले गए।",
+          "बच्चे जलते हुए घर से ठीक समय पर भागकर बाहर निकल आए।",
+          "उत्तर में कई घर लकड़ी के बने होते हैं।",
+          "मैं अपनी चाबियाँ घर के अंदर भूल गया, इसलिए अंदर नहीं जा सका।",
+          "पहाड़ी पर बने घरों से समुद्र का सुंदर नज़ारा दिखता है।",
+          "मेरे दादा-दादी ने यह घर अपने हाथों से बनाया था।",
+          "घर खाली था: वहाँ बरसों से कोई नहीं रहा था।",
+          "उन्हें फ़्लैट नहीं, बगीचे वाला दो मंज़िला घर चाहिए।"
+        ]
+      },
+      "find": {
+        "translations": [{ "text": "मिलना", "share": 55 }, { "text": "ढूँढ़ लेना", "share": 25 }, { "text": "लगना", "share": 20 }],
+        "examples": [
+          "मुझे अपनी चाबियाँ कहीं नहीं मिल रही हैं।",
+          "उसे सड़क पर एक बटुआ मिला।",
+          "बहुत से लोगों को यह किताब मुश्किल लगती है।",
+          "वैज्ञानिक इस बीमारी के इलाज के नए तरीक़े खोज रहे हैं।"
+        ],
+        "similar": [
+          "पहली बार ऐसी चीज़ खोजना जिसके बारे में कोई नहीं जानता था; find कुछ भी मिल जाने के लिए है, ख़ासकर वह जो तुम ढूँढ़ रहे थे।",
+          "ढूँढ़ना, यानी तलाश की प्रक्रिया; find उसका नतीजा है: चीज़ तुम्हें मिल गई।"
+        ],
+        "cloze": [
+          "मैंने हर जगह देखा, पर मुझे अपना फ़ोन नहीं मिला।",
+          "मेरा छोटा भाई हमेशा वह चॉकलेट ढूँढ़ लेता है जो मैं छिपाता हूँ।",
+          "यहाँ इतने लोग हैं कि मुझे अपने दोस्त नहीं मिल रहे।",
+          "ज़्यादातर छात्रों को व्याकरण उबाऊ लगता है।",
+          "इस साल मेरे बेटे को स्कूल मुश्किल लग रहा है।",
+          "क्या पुलिस को चोरी हुई कार मिली?",
+          "उम्मीद है तुम्हें अपना खोया हुआ कुत्ता जल्दी मिल जाएगा।",
+          "मधुमक्खी फूलों को उनकी ख़ुशबू से ढूँढ़ लेती है।",
+          "पार्टी के बाद भी हमें सोफ़े के नीचे खिलौने मिल रहे हैं।",
+          "म्यूज़ियम का रास्ता ढूँढ़ने के लिए नक़्शे का इस्तेमाल करो।"
+        ]
+      },
+      "between": {
+        "translations": [{ "text": "के बीच", "share": 100 }],
+        "examples": [
+          "दुकान बैंक और कैफ़े के बीच है।",
+          "दो से चार बजे के बीच मेरे दफ़्तर आना।",
+          "इन दो शब्दों के बीच क्या फ़र्क़ है?",
+          "हमने पिज़्ज़ा हम तीनों के बीच बाँट लिया।"
+        ],
+        "similar": [
+          "इसका मतलब भी «के बीच» है, पर तीन या ज़्यादा चीज़ों के समूह के लिए; between दो साफ़ चीज़ों या बिंदुओं के बीच के लिए है।",
+          "किसी चीज़ के आर-पार, एक तरफ़ से दूसरी तरफ़; between का मतलब है दो चीज़ों को अलग करने वाली जगह में।"
+        ],
+        "cloze": [
+          "B अक्षर A और C के बीच आता है।",
+          "सिनेमा में मैं मम्मी और पापा के बीच बैठा।",
+          "दुकान दोपहर के खाने के लिए एक से दो बजे के बीच बंद रहती है।",
+          "दो शब्दों के बीच हमेशा जगह छोड़ो।",
+          "तुम्हें लाल ड्रेस और नीली ड्रेस के बीच चुनना होगा।",
+          "खाने के बीच में कुछ मत खाओ, नहीं तो रात के खाने पर भूख नहीं लगेगी।",
+          "हमारा क़स्बा लंदन और ऑक्सफ़ोर्ड के बीच आधे रास्ते पर है।",
+          "बिल्ली सोफ़े और दीवार के बीच की जगह में छिपी है।",
+          "छह से दस साल के बीच के बच्चे क्लब में शामिल हो सकते हैं।",
+          "स्पेन और इटली के बीच का मैच ड्रॉ रहा।"
+        ]
+      }
+    },
+    "id": {
+      "house": {
+        "translations": [{ "text": "rumah", "share": 100 }],
+        "examples": [
+          "Mereka membeli rumah kecil di dekat laut.",
+          "Rumah kami punya tiga kamar tidur.",
+          "Datanglah ke rumahku untuk makan malam.",
+          "Rumah-rumah di jalan ini sudah tua."
+        ],
+        "similar": [
+          "tempat kamu tinggal dan merasa nyaman; dalam bahasa Indonesia keduanya «rumah», tetapi house hanya bangunannya.",
+          "unit tempat tinggal di dalam gedung bertingkat; house adalah rumah tersendiri, biasanya dengan halaman."
+        ],
+        "cloze": [
+          "Rumah kami punya taman kecil dengan pohon apel.",
+          "Kebanyakan rumah di desa ini beratap merah.",
+          "Kami menjual rumah kami yang bertaman luas dan pindah ke apartemen.",
+          "Anak-anak itu berlari keluar dari rumah yang terbakar tepat pada waktunya.",
+          "Di utara, banyak rumah terbuat dari kayu.",
+          "Kunciku tertinggal di dalam rumah, jadi aku tidak bisa masuk.",
+          "Rumah-rumah di atas bukit itu punya pemandangan laut yang indah.",
+          "Kakek dan nenekku membangun rumah ini dengan tangan mereka sendiri.",
+          "Rumah itu kosong: sudah bertahun-tahun tidak ada yang tinggal di sana.",
+          "Mereka ingin rumah dua lantai dengan taman, bukan apartemen."
+        ]
+      },
+      "find": {
+        "translations": [{ "text": "menemukan", "share": 75 }, { "text": "menganggap", "share": 15 }, { "text": "mendapati", "share": 10 }],
+        "examples": [
+          "Aku tidak bisa menemukan kunciku di mana pun.",
+          "Dia menemukan dompet di jalan.",
+          "Banyak orang menganggap buku ini sulit.",
+          "Para ilmuwan terus menemukan cara baru untuk mengobati penyakit itu."
+        ],
+        "similar": [
+          "menemukan untuk pertama kalinya sesuatu yang belum diketahui siapa pun; find dipakai untuk menemukan apa saja, terutama yang sedang kamu cari.",
+          "mencari, yaitu prosesnya; find adalah hasilnya: kamu sudah menemukannya."
+        ],
+        "cloze": [
+          "Aku sudah mencari ke mana-mana, tetapi tidak bisa menemukan ponselku.",
+          "Adik laki-lakiku selalu menemukan cokelat yang kusembunyikan.",
+          "Di sini begitu ramai sampai aku tidak bisa menemukan teman-temanku.",
+          "Kebanyakan siswa menganggap tata bahasa membosankan.",
+          "Anak laki-lakiku merasa sekolah berat tahun ini.",
+          "Apakah polisi menemukan mobil yang dicuri itu?",
+          "Semoga kamu segera menemukan anjingmu yang hilang.",
+          "Lebah menemukan bunga dari baunya.",
+          "Kami masih saja menemukan mainan di bawah sofa setelah pesta itu.",
+          "Gunakan peta untuk menemukan jalan ke museum."
+        ]
+      },
+      "between": {
+        "translations": [{ "text": "di antara", "share": 70 }, { "text": "antara", "share": 30 }],
+        "examples": [
+          "Toko itu ada di antara bank dan kafe.",
+          "Datanglah ke kantorku antara pukul dua dan empat.",
+          "Apa perbedaan antara kedua kata ini?",
+          "Kami membagi piza itu di antara kami bertiga."
+        ],
+        "similar": [
+          "juga berarti «di antara», tetapi untuk kelompok tiga atau lebih tanpa batas yang jelas; between dipakai untuk dua hal atau titik yang jelas.",
+          "melewati sesuatu dari satu sisi ke sisi lain; between berarti di ruang yang memisahkan dua hal."
+        ],
+        "cloze": [
+          "Huruf B terletak di antara A dan C.",
+          "Aku duduk di antara ibu dan ayahku di bioskop.",
+          "Toko itu tutup antara pukul satu dan dua untuk makan siang.",
+          "Selalu beri spasi di antara dua kata.",
+          "Kamu harus memilih antara gaun merah dan gaun biru.",
+          "Jangan makan di antara waktu makan, nanti kamu tidak lapar saat makan malam.",
+          "Kota kami terletak di tengah-tengah antara London dan Oxford.",
+          "Kucing itu bersembunyi di celah antara sofa dan dinding.",
+          "Anak-anak berusia antara enam dan sepuluh tahun boleh ikut klub itu.",
+          "Pertandingan antara Spanyol dan Italia berakhir seri."
+        ]
+      }
+    },
+    "es": {
+      "house": {
+        "translations": [{ "text": "casa", "share": 90 }, { "text": "vivienda", "share": 10 }],
+        "examples": [
+          "Compraron una casa pequeña cerca del mar.",
+          "Nuestra casa tiene tres dormitorios.",
+          "Ven a cenar a mi casa.",
+          "Las casas de esta calle son viejas."
+        ],
+        "similar": [
+          "el lugar donde vives y te sientes a gusto; en español los dos suelen ser «casa», pero house es solo el edificio.",
+          "un departamento dentro de un edificio; house es una casa independiente, normalmente con jardín o patio."
+        ],
+        "cloze": [
+          "Nuestra casa tiene un pequeño jardín con manzanos.",
+          "La mayoría de las casas de este pueblo tienen techos rojos.",
+          "Vendimos nuestra casa con su gran jardín y nos mudamos a un departamento.",
+          "Los niños salieron corriendo de la casa en llamas justo a tiempo.",
+          "En el norte, muchas casas son de madera.",
+          "Dejé las llaves dentro de la casa, así que no pude entrar.",
+          "Las casas de la colina tienen una vista hermosa al mar.",
+          "Mis abuelos construyeron esta casa con sus propias manos.",
+          "La casa estaba vacía: nadie había vivido allí en años.",
+          "Quieren una casa de dos pisos con jardín, no un departamento."
+        ]
+      },
+      "find": {
+        "translations": [{ "text": "encontrar", "share": 70 }, { "text": "parecer", "share": 20 }, { "text": "hallar", "share": 10 }],
+        "examples": [
+          "No encuentro mis llaves por ningún lado.",
+          "Encontró una billetera en la calle.",
+          "A mucha gente este libro le parece difícil.",
+          "Los científicos están encontrando nuevas formas de tratar la enfermedad."
+        ],
+        "similar": [
+          "encontrar por primera vez algo que nadie conocía; find es encontrar cualquier cosa, sobre todo algo que buscabas.",
+          "buscar, es decir, el proceso; find es el resultado: ya lo encontraste."
+        ],
+        "cloze": [
+          "Busqué por todas partes, pero no pude encontrar mi teléfono.",
+          "Mi hermanito siempre encuentra el chocolate que escondo.",
+          "Hay tanta gente aquí que no encuentro a mis amigos.",
+          "A la mayoría de los estudiantes la gramática les parece aburrida.",
+          "A mi hijo la escuela le está resultando difícil este año.",
+          "¿La policía encontró el auto robado?",
+          "Espero que encuentres pronto a tu perro perdido.",
+          "La abeja encuentra las flores por su olor.",
+          "Todavía seguimos encontrando juguetes debajo del sofá después de la fiesta.",
+          "Usa el mapa para encontrar el camino al museo."
+        ]
+      },
+      "between": {
+        "translations": [{ "text": "entre", "share": 100 }],
+        "examples": [
+          "La tienda está entre el banco y el café.",
+          "Ven a mi oficina entre las dos y las cuatro.",
+          "¿Cuál es la diferencia entre estas dos palabras?",
+          "Nos repartimos la pizza entre los tres."
+        ],
+        "similar": [
+          "también se traduce «entre», pero para un grupo de tres o más sin límites claros; between es entre dos cosas o puntos concretos.",
+          "a través de algo, de un lado al otro; between es en el espacio que separa dos cosas."
+        ],
+        "cloze": [
+          "La letra B va entre la A y la C.",
+          "Me senté entre mi mamá y mi papá en el cine.",
+          "La tienda cierra entre la una y las dos para el almuerzo.",
+          "Deja siempre un espacio entre dos palabras.",
+          "Tienes que elegir entre el vestido rojo y el azul.",
+          "No comas entre comidas o no tendrás hambre en la cena.",
+          "Nuestro pueblo está a medio camino entre Londres y Oxford.",
+          "El gato está escondido en el hueco entre el sofá y la pared.",
+          "Los niños de entre seis y diez años pueden unirse al club.",
+          "El partido entre España e Italia terminó en empate."
+        ]
+      }
+    },
+    "pt": {
+      "house": {
+        "translations": [{ "text": "casa", "share": 100 }],
+        "examples": [
+          "Eles compraram uma casa pequena perto do mar.",
+          "Nossa casa tem três quartos.",
+          "Venha jantar na minha casa.",
+          "As casas desta rua são antigas."
+        ],
+        "similar": [
+          "o lugar onde você mora e se sente à vontade; em português os dois costumam ser «casa», mas house é só a construção.",
+          "um apartamento dentro de um prédio; house é uma casa separada, geralmente com jardim ou quintal."
+        ],
+        "cloze": [
+          "Nossa casa tem um pequeno jardim com macieiras.",
+          "A maioria das casas desta vila tem telhado vermelho.",
+          "Vendemos nossa casa com o jardim grande e nos mudamos para um apartamento.",
+          "As crianças saíram correndo da casa em chamas bem a tempo.",
+          "No norte, muitas casas são feitas de madeira.",
+          "Deixei minhas chaves dentro de casa, então não consegui entrar.",
+          "As casas no morro têm uma vista linda para o mar.",
+          "Meus avós construíram esta casa com as próprias mãos.",
+          "A casa estava vazia: ninguém morava lá havia anos.",
+          "Eles querem uma casa de dois andares com jardim, não um apartamento."
+        ]
+      },
+      "find": {
+        "translations": [{ "text": "encontrar", "share": 60 }, { "text": "achar", "share": 40 }],
+        "examples": [
+          "Não consigo encontrar minhas chaves em lugar nenhum.",
+          "Ela achou uma carteira na rua.",
+          "Muita gente acha este livro difícil.",
+          "Os cientistas estão encontrando novas formas de tratar a doença."
+        ],
+        "similar": [
+          "encontrar pela primeira vez algo que ninguém conhecia; find é achar qualquer coisa, principalmente o que você procurava.",
+          "procurar, ou seja, o processo; find é o resultado: você já achou."
+        ],
+        "cloze": [
+          "Procurei em todo lugar, mas não consegui encontrar meu celular.",
+          "Meu irmãozinho sempre acha o chocolate que eu escondo.",
+          "Tem tanta gente aqui que não consigo encontrar meus amigos.",
+          "A maioria dos alunos acha gramática chata.",
+          "Meu filho está achando a escola difícil este ano.",
+          "A polícia encontrou o carro roubado?",
+          "Espero que você encontre logo seu cachorro perdido.",
+          "A abelha encontra as flores pelo cheiro.",
+          "Ainda estamos achando brinquedos debaixo do sofá depois da festa.",
+          "Use o mapa para encontrar o caminho até o museu."
+        ]
+      },
+      "between": {
+        "translations": [{ "text": "entre", "share": 100 }],
+        "examples": [
+          "A loja fica entre o banco e o café.",
+          "Venha ao meu escritório entre as duas e as quatro.",
+          "Qual é a diferença entre estas duas palavras?",
+          "Dividimos a pizza entre nós três."
+        ],
+        "similar": [
+          "também se traduz «entre», mas para um grupo de três ou mais sem limites claros; between é entre duas coisas ou pontos definidos.",
+          "através de algo, de um lado ao outro; between é no espaço que separa duas coisas."
+        ],
+        "cloze": [
+          "A letra B vem entre o A e o C.",
+          "Sentei entre minha mãe e meu pai no cinema.",
+          "A loja fecha entre uma e duas para o almoço.",
+          "Sempre deixe um espaço entre duas palavras.",
+          "Você precisa escolher entre o vestido vermelho e o azul.",
+          "Não coma entre as refeições, senão você não vai ter fome no jantar.",
+          "Nossa cidade fica no meio do caminho entre Londres e Oxford.",
+          "O gato está escondido no vão entre o sofá e a parede.",
+          "Crianças entre seis e dez anos podem entrar no clube.",
+          "O jogo entre Espanha e Itália terminou empatado."
+        ]
+      }
+    },
+    "vi": {
+      "house": {
+        "translations": [{ "text": "nhà", "share": 100 }],
+        "examples": [
+          "Họ đã mua một ngôi nhà nhỏ gần biển.",
+          "Nhà chúng tôi có ba phòng ngủ.",
+          "Đến nhà mình ăn tối nhé.",
+          "Những ngôi nhà trên con phố này đều cũ."
+        ],
+        "similar": [
+          "nơi bạn sống và thấy thân thuộc; tiếng Việt đều gọi là «nhà», còn house chỉ là công trình để ở.",
+          "căn hộ nằm trong một tòa nhà chung cư; house là nhà riêng, thường có vườn hoặc sân."
+        ],
+        "cloze": [
+          "Nhà chúng tôi có một khu vườn nhỏ trồng táo.",
+          "Hầu hết các ngôi nhà trong làng này đều có mái đỏ.",
+          "Chúng tôi đã bán ngôi nhà có khu vườn rộng và chuyển đến một căn hộ.",
+          "Bọn trẻ chạy ra khỏi ngôi nhà đang cháy vừa kịp lúc.",
+          "Ở miền Bắc, nhiều ngôi nhà được làm bằng gỗ.",
+          "Tôi để quên chìa khóa trong nhà nên không vào được.",
+          "Những ngôi nhà trên đồi có tầm nhìn tuyệt đẹp ra biển.",
+          "Ông bà tôi đã tự tay xây ngôi nhà này.",
+          "Ngôi nhà bỏ trống: đã nhiều năm không ai sống ở đó.",
+          "Họ muốn một ngôi nhà hai tầng có vườn chứ không phải căn hộ."
+        ]
+      },
+      "find": {
+        "translations": [{ "text": "tìm thấy", "share": 70 }, { "text": "thấy", "share": 20 }, { "text": "phát hiện", "share": 10 }],
+        "examples": [
+          "Tôi không tìm thấy chìa khóa ở đâu cả.",
+          "Cô ấy nhặt được một chiếc ví trên đường.",
+          "Nhiều người thấy cuốn sách này khó.",
+          "Các nhà khoa học đang tìm ra những cách mới để chữa căn bệnh này."
+        ],
+        "similar": [
+          "tìm ra lần đầu tiên điều chưa ai biết; find là tìm thấy bất cứ thứ gì, nhất là thứ bạn đang tìm.",
+          "tìm kiếm, tức là quá trình; find là kết quả: bạn đã tìm thấy rồi."
+        ],
+        "cloze": [
+          "Tôi đã tìm khắp nơi nhưng không tìm thấy điện thoại.",
+          "Em trai tôi lúc nào cũng tìm thấy chỗ sô-cô-la tôi giấu.",
+          "Ở đây đông người đến nỗi tôi không tìm thấy bạn bè mình.",
+          "Hầu hết học sinh thấy ngữ pháp nhàm chán.",
+          "Năm nay con trai tôi thấy việc học ở trường khó khăn.",
+          "Cảnh sát có tìm thấy chiếc xe bị trộm không?",
+          "Mong bạn sớm tìm thấy chú chó bị lạc.",
+          "Ong tìm thấy hoa nhờ mùi hương.",
+          "Sau bữa tiệc, chúng tôi vẫn còn tìm thấy đồ chơi dưới ghế sofa.",
+          "Hãy dùng bản đồ để tìm đường đến bảo tàng."
+        ]
+      },
+      "between": {
+        "translations": [{ "text": "giữa", "share": 100 }],
+        "examples": [
+          "Cửa hàng nằm giữa ngân hàng và quán cà phê.",
+          "Hãy đến văn phòng của tôi trong khoảng từ hai đến bốn giờ.",
+          "Sự khác nhau giữa hai từ này là gì?",
+          "Ba chúng tôi chia nhau chiếc pizza."
+        ],
+        "similar": [
+          "cũng dịch là «giữa», nhưng dùng cho một nhóm từ ba trở lên, không tách bạch; between dùng cho hai vật hoặc hai mốc rõ ràng.",
+          "xuyên qua một thứ gì đó, từ bên này sang bên kia; between là ở khoảng ngăn cách hai thứ."
+        ],
+        "cloze": [
+          "Chữ B đứng giữa chữ A và chữ C.",
+          "Tôi ngồi giữa bố và mẹ trong rạp chiếu phim.",
+          "Cửa hàng đóng cửa nghỉ trưa trong khoảng từ một đến hai giờ.",
+          "Luôn để một dấu cách giữa hai từ.",
+          "Bạn phải chọn giữa chiếc váy đỏ và chiếc váy xanh.",
+          "Đừng ăn vặt giữa các bữa, kẻo đến bữa tối bạn sẽ không thấy đói.",
+          "Thị trấn của chúng tôi nằm ở giữa đường từ London đến Oxford.",
+          "Con mèo đang trốn trong khe giữa ghế sofa và bức tường.",
+          "Trẻ em từ sáu đến mười tuổi có thể tham gia câu lạc bộ.",
+          "Trận đấu giữa Tây Ban Nha và Ý kết thúc với tỉ số hòa."
+        ]
+      }
+    },
+    "tr": {
+      "house": {
+        "translations": [{ "text": "ev", "share": 100 }],
+        "examples": [
+          "Denize yakın küçük bir ev aldılar.",
+          "Evimizin üç yatak odası var.",
+          "Akşam yemeğine evime gel.",
+          "Bu sokaktaki evler eski."
+        ],
+        "similar": [
+          "yaşadığın ve kendini rahat hissettiğin yer; Türkçede ikisi de «ev», ama house yalnızca binanın kendisidir.",
+          "bir apartmanın içindeki daire; house ise genellikle bahçeli, müstakil evdir."
+        ],
+        "cloze": [
+          "Evimizin elma ağaçlı küçük bir bahçesi var.",
+          "Bu köydeki evlerin çoğunun çatısı kırmızı.",
+          "Büyük bahçeli evimizi satıp bir daireye taşındık.",
+          "Çocuklar yanan evden tam zamanında koşarak çıktı.",
+          "Kuzeyde birçok ev ahşaptan yapılır.",
+          "Anahtarlarımı evin içinde unuttum, bu yüzden içeri giremedim.",
+          "Tepedeki evlerin güzel bir deniz manzarası var.",
+          "Büyükannemle büyükbabam bu evi kendi elleriyle yaptı.",
+          "Ev boştu: yıllardır orada kimse yaşamamıştı.",
+          "Daire değil, iki katlı ve bahçeli bir ev istiyorlar."
+        ]
+      },
+      "find": {
+        "translations": [{ "text": "bulmak", "share": 100 }],
+        "examples": [
+          "Anahtarlarımı hiçbir yerde bulamıyorum.",
+          "Sokakta bir cüzdan buldu.",
+          "Birçok kişi bu kitabı zor buluyor.",
+          "Bilim insanları hastalığı tedavi etmenin yeni yollarını buluyor."
+        ],
+        "similar": [
+          "kimsenin bilmediği bir şeyi ilk kez bulmak, keşfetmek; find ise herhangi bir şeyi, özellikle aradığın şeyi bulmaktır.",
+          "aramak, yani sürecin kendisi; find ise sonuçtur: aradığını buldun."
+        ],
+        "cloze": [
+          "Her yere baktım ama telefonumu bulamadım.",
+          "Küçük kardeşim sakladığım çikolatayı hep bulur.",
+          "Burada o kadar çok insan var ki arkadaşlarımı bulamıyorum.",
+          "Öğrencilerin çoğu dil bilgisini sıkıcı bulur.",
+          "Oğlum bu yıl okulu zor buluyor.",
+          "Polis çalınan arabayı buldu mu?",
+          "Umarım kayıp köpeğini yakında bulursun.",
+          "Arı çiçekleri kokusundan bulur.",
+          "Partiden sonra koltuğun altında hâlâ oyuncak buluyoruz.",
+          "Müzeye giden yolu bulmak için haritayı kullan."
+        ]
+      },
+      "between": {
+        "translations": [{ "text": "arasında", "share": 100 }],
+        "examples": [
+          "Dükkân bankayla kafenin arasında.",
+          "İki ile dört arasında ofisime gel.",
+          "Bu iki kelime arasındaki fark nedir?",
+          "Pizzayı üçümüz arasında paylaştık."
+        ],
+        "similar": [
+          "o da «arasında» diye çevrilir, ama üç ya da daha fazla şeyden oluşan bir grup için; between ise iki belirli şey ya da nokta arasında demektir.",
+          "bir şeyin içinden, bir ucundan öbür ucuna; between ise iki şeyi ayıran boşlukta demektir."
+        ],
+        "cloze": [
+          "B harfi A ile C arasında gelir.",
+          "Sinemada annemle babamın arasında oturdum.",
+          "Dükkân öğle yemeği için bir ile iki arasında kapalı.",
+          "İki kelime arasında her zaman bir boşluk bırak.",
+          "Kırmızı elbise ile mavi elbise arasında seçim yapmalısın.",
+          "Öğünler arasında yeme, yoksa akşam yemeğinde acıkmazsın.",
+          "Kasabamız Londra ile Oxford arasında, tam yarı yolda.",
+          "Kedi koltukla duvar arasındaki boşlukta saklanıyor.",
+          "Altı ile on yaş arasındaki çocuklar kulübe katılabilir.",
+          "İspanya ile İtalya arasındaki maç berabere bitti."
+        ]
+      }
+    }
+  }
+}
