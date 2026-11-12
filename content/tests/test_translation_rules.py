@@ -9,7 +9,8 @@ ITEM = translation_item(W, make_card("wordaa"))
 
 
 def test_item_has_english_only():
-    assert list(ITEM) == ["word", "pos", "level", "source", "definition", "examples", "collocations", "similar", "cloze"]
+    assert list(ITEM) == ["word", "pos", "level", "register", "source", "definition", "examples", "collocations", "similar", "cloze"]
+    assert ITEM["register"] == "neutral"
     assert ITEM["similar"] == ["alpha", "beta"] and len(ITEM["cloze"]) == 10
     assert "ru" not in str(ITEM) and "Пример" not in str(ITEM)
 
@@ -20,7 +21,13 @@ def test_source_ignores_russian_and_tracks_english():
     ru_edit["examples"][0]["ru"] = "Другое."
     en_edit = make_card("wordaa")
     en_edit["cloze"][0]["options"] = ["a", "b", "c"]
-    assert english_source(ru_edit) == english_source(card) != english_source(en_edit)
+    assert english_source(W, ru_edit) == english_source(W, card) != english_source(W, en_edit)
+
+
+def test_source_tracks_part_of_speech_and_ignores_level():
+    card = make_card("wordaa")
+    assert english_source(DictWord("wordaa", "noun", "C2", 9), card) == english_source(W, card)
+    assert english_source(DictWord("wordaa", "verb", "A1", 1), card) != english_source(W, card)
 
 
 @pytest.mark.parametrize("lang", NEW_LANGS)

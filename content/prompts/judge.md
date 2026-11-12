@@ -12,7 +12,7 @@ Read `content/prompts/translate.md` first: it describes the reader, the language
 
 One item per word: `{"word", "english", "versions"}`.
 
-- `english` is what the translators saw: `definition`, `examples`, `collocations`, `similar` (the similar English words) and `cloze` (sentences with the gap marked `{{…}}`).
+- `english` is what the translators saw: `word`, `pos`, `level`, `register`, `definition`, `examples`, `collocations`, `similar` (the similar English words) and `cloze` (sentences with the gap marked `{{…}}`).
 - `versions` is `{"A": …, "B": …}`; each version has `translations`, `examples`, `similar` and `cloze`, with the strings in the order of the English ones.
 
 ## Scores

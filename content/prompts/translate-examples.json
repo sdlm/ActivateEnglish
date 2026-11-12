@@ -4,7 +4,8 @@
       "word": "house",
       "pos": "noun",
       "level": "A1",
-      "source": "515122e4537de502",
+      "register": "neutral",
+      "source": "c88d3063d4317b8a",
       "definition": "A building where people live, usually one family or a small group.",
       "examples": [
         "They bought a small house near the sea.",
@@ -39,7 +40,8 @@
       "word": "find",
       "pos": "verb",
       "level": "A1",
-      "source": "81502046625be5c4",
+      "register": "neutral",
+      "source": "d1cf0755f901faa1",
       "definition": "To discover or get something, especially something you have been looking for.",
       "examples": [
         "I can't find my keys anywhere.",
@@ -74,7 +76,8 @@
       "word": "between",
       "pos": "preposition",
       "level": "A1",
-      "source": "fdc3c18cdb952688",
+      "register": "neutral",
+      "source": "5a94cfab81ad644e",
       "definition": "In the space or time that separates two things, people or moments.",
       "examples": [
         "The shop is between the bank and the café.",

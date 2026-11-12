@@ -19,7 +19,7 @@ def test_items_carry_english_only(tmp_path):
     [created] = translate_batches(paths, "es")
     assert created == translation_dir(paths, "es").in_path(1)
     first = read_json(created)[0]
-    assert set(first) == {"word", "pos", "level", "source", "definition", "examples", "collocations", "similar", "cloze"}
+    assert set(first) == {"word", "pos", "level", "register", "source", "definition", "examples", "collocations", "similar", "cloze"}
 
 
 def test_size_and_limit(tmp_path):

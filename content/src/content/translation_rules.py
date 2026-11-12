@@ -22,12 +22,14 @@ DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 LATIN = re.compile(r"[A-Za-zÀ-ɏḀ-ỿ]")
 
 
-def english_source(card: dict) -> str:
+def english_source(word: DictWord, card: dict) -> str:
     """Fingerprint of the English part of a card; a translation made from another fingerprint is stale.
 
-    Russian texts and `level` are left out: neither changes what a translator sees and writes.
+    The part of speech is in: translations are of that part of speech. Russian texts and `level` are left out:
+    neither changes what a translator writes, and `level` moves with any edit of pos.json.
     """
     english = {
+        "pos": word.pos,
         "forms": card["forms"],
         "register": card["register"],
         "definition": card["definition"],
@@ -46,7 +48,8 @@ def translation_item(word: DictWord, card: dict) -> dict:
         "word": word.word,
         "pos": word.pos,
         "level": word.level,
-        "source": english_source(card),
+        "register": card["register"],
+        "source": english_source(word, card),
         "definition": card["definition"],
         "examples": [x["en"] for x in card["examples"]],
         "collocations": card["collocations"],

@@ -22,7 +22,7 @@ The only Latin-script words in Hindi text are the English words you are explaini
 ## Input and output
 
 - Input: one item per word:
-  `{"word", "pos", "level", "source", "definition", "examples", "collocations", "similar", "cloze", "errors"?, "previous"?}`.
+  `{"word", "pos", "level", "register", "source", "definition", "examples", "collocations", "similar", "cloze", "errors"?, "previous"?}`.
   `examples` and `cloze` are English sentences; a Cloze sentence marks its gap as `{{…}}`. `similar` lists the English words learners confuse with this one.
 - Output: one object keyed by id (`word` in lower case). Each value has exactly these keys: `translations`, `examples`, `similar`, `cloze`. Do not repeat anything from the input: no `word`, no `source`, no English sentences.
 - `examples`, `similar` and `cloze` are lists of strings in the order of the English ones, one string for each: as many `examples` as the item has examples, one note for every word in `similar`, one sentence for every `cloze` sentence.
@@ -53,6 +53,7 @@ If the validator prints `error:` about anything other than your draft, stop with
 ## For every field
 
 - Only meanings of the given part of speech: `play` as a verb has no «a play in a theatre».
+- Keep the word's `register`. For a `formal` word (`purchase`) choose translations of the same tone where your language has them, not only the everyday word; for an `informal` one (`kid`) the informal word. Sentences stay as natural as the English ones.
 - The translation follows the English sentence: do not add, drop or change what it says, but choose the wording your language uses for it.
 - One variant and one form of address through the whole batch, as in the table.
 - No `{` or `}` anywhere in your output.
