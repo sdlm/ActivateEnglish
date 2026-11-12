@@ -71,3 +71,10 @@ def test_shape_errors():
     del tr["cloze"]
     tr["source"] = "x"
     assert validate_translation("es", ITEM, tr) == ["translation: missing cloze", "translation: unexpected source"]
+
+
+def test_note_may_start_with_a_longer_word_that_begins_like_the_similar_one():
+    item = {**ITEM, "similar": ["in", "so"]}
+    tr = make_translation()
+    tr["similar"] = ["indica que algo está dentro", "So se usa de otra manera"]
+    assert validate_translation("es", item, tr) == ["similar[1]: note starts with 'so'"]

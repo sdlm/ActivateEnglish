@@ -142,6 +142,7 @@ def _notes(lang: str, items: object, words: list[str], errors: list[str]) -> Non
         if len(note) <= 10:
             errors.append(f"{at}: note must be longer than 10 characters")
         # The card prints «word — note», so the note must not start with the word again.
-        if note.lower().startswith(word.lower()):
+        # As a whole word: «indica que…» does not start with `in`.
+        if re.match(re.escape(word) + r"(?!\w)", note, re.IGNORECASE):
             errors.append(f"{at}: note starts with {word!r}")
         _script(lang, at, note, errors)
