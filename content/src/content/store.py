@@ -1,9 +1,10 @@
-"""Card batch files in data/gen/cards: NNN.in.json is the input, NNN.json the subagent's output.
+"""Batch files in a directory under data/gen: NNN.in.json is the input, the stage files are the subagents' outputs.
 
-The subagent writes and fixes NNN.draft.json and renames it to NNN.json when it is done, so a batch
-stays pending while its cards are being fixed.
+Cards have one stage, NNN.json. Translations have two: NNN.json (translated) and NNN.reviewed.json (reviewed).
+A subagent writes and fixes a draft (NNN.draft.json, NNN.review.draft.json) and renames it when it is done,
+so a batch stays pending while its work is being fixed.
 
-The latest version of a card is the one in the highest-numbered output; attempts are outputs holding the id.
+The latest version of an id is the one in the highest-numbered last-stage output; attempts are the outputs holding the id.
 """
 
 import re
@@ -14,53 +15,89 @@ from .files import ContentError, read_json
 from .paths import Paths
 
 IN_NAME = re.compile(r"^(\d+)\.in\.json$")
-BATCH_FILE = re.compile(r"^(\d+)\.(?:in\.)?json$")
+LEADING_NUMBER = re.compile(r"^\d+")
+REVIEW_STAGES = (".json", ".reviewed.json")
 
 
 @dataclass(frozen=True)
 class Version:
     num: int
     card: object
+    source: str | None = None  # the `source` of the input item this version answers, when the batch has one
 
 
-def in_path(paths: Paths, num: int) -> Path:
-    return paths.cards_dir / f"{num:03}.in.json"
+@dataclass(frozen=True)
+class BatchDir:
+    """One sequence of batches; `stages` are the output suffixes in the order the work goes through them."""
 
+    dir: Path
+    stages: tuple[str, ...] = (".json",)
 
-def out_path(paths: Paths, num: int) -> Path:
-    return paths.cards_dir / f"{num:03}.json"
+    def in_path(self, num: int) -> Path:
+        return self.dir / f"{num:03}.in.json"
+
+    def out_path(self, num: int, stage: str | None = None) -> Path:
+        return self.dir / f"{num:03}{stage or self.stages[-1]}"
+
+    def batch_numbers(self) -> list[int]:
+        if not self.dir.exists():
+            return []
+        return sorted(int(m[1]) for p in self.dir.iterdir() if (m := IN_NAME.match(p.name)))
+
+    def next_number(self) -> int:
+        """First free batch number: one above the highest in use, counting orphan outputs without an input too."""
+        if not self.dir.exists():
+            return 1
+        suffixes = (".in.json", *self.stages)
+        used = [
+            int(stem)
+            for p in self.dir.iterdir()
+            for suffix in suffixes
+            if p.name.endswith(suffix) and (stem := p.name.removesuffix(suffix)).isdigit()
+        ]
+        return max(used, default=0) + 1
+
+    def pending(self) -> list[int]:
+        """Batches whose last-stage output is not written yet."""
+        return [n for n in self.batch_numbers() if not self.out_path(n).exists()]
+
+    def missing(self, stage: str) -> list[int]:
+        """Batches ready for `stage` and still without it: the stage before is written (for the first one, the input)."""
+        before = self.stages.index(stage) - 1
+        return [
+            n
+            for n in self.batch_numbers()
+            if not self.out_path(n, stage).exists() and (before < 0 or self.out_path(n, self.stages[before]).exists())
+        ]
+
+    def input_items(self, num: int) -> list[dict]:
+        return read_json(self.in_path(num))
+
+    def input_ids(self, num: int) -> list[str]:
+        return read_input_ids(self.in_path(num))
+
+    def versions(self) -> dict[str, list[Version]]:
+        """Every last-stage version of every id, oldest first; only ids the batch asked for count."""
+        history: dict[str, list[Version]] = {}
+        for num in self.batch_numbers():
+            path = self.out_path(num)
+            if path.exists():
+                asked = {item["word"].lower(): item.get("source") for item in self.input_items(num)}
+                for id_, card in read_output(path).items():
+                    if id_ in asked:
+                        history.setdefault(id_, []).append(Version(num, card, asked[id_]))
+        return history
 
 
 def in_path_for(output: Path) -> Path:
-    """The NNN.in.json next to an NNN.json output or an NNN.draft.json draft."""
-    stem = output.name.removesuffix(".json").removesuffix(".draft")
-    return output.with_name(stem + ".in.json")
-
-
-def next_number(paths: Paths) -> int:
-    """First free batch number: one above the highest in use, counting orphan outputs without an input too."""
-    if not paths.cards_dir.exists():
-        return 1
-    return max((int(m[1]) for p in paths.cards_dir.iterdir() if (m := BATCH_FILE.match(p.name))), default=0) + 1
-
-
-def batch_numbers(paths: Paths) -> list[int]:
-    if not paths.cards_dir.exists():
-        return []
-    return sorted(int(m[1]) for p in paths.cards_dir.iterdir() if (m := IN_NAME.match(p.name)))
-
-
-def pending(paths: Paths) -> list[int]:
-    """Batches whose output is not written yet."""
-    return [n for n in batch_numbers(paths) if not out_path(paths, n).exists()]
+    """The NNN.in.json next to any output or draft of batch NNN (007.json, 007.draft.json, 007.review.draft.json, …)."""
+    if m := LEADING_NUMBER.match(output.name):
+        return output.with_name(m[0] + ".in.json")
+    return output.with_name(output.name.removesuffix(".json") + ".in.json")
 
 
 def read_input_ids(path: Path) -> list[str]:
     return [item["word"].lower() for item in read_json(path)]
-
-
-def input_ids(paths: Paths, num: int) -> list[str]:
-    return read_input_ids(in_path(paths, num))
 
 
 def read_output(path: Path) -> dict:
@@ -81,14 +118,34 @@ def read_output(path: Path) -> dict:
     return data
 
 
+# Card batches: the same functions as before, over data/gen/cards.
+
+
+def in_path(paths: Paths, num: int) -> Path:
+    return BatchDir(paths.cards_dir).in_path(num)
+
+
+def out_path(paths: Paths, num: int) -> Path:
+    return BatchDir(paths.cards_dir).out_path(num)
+
+
+def next_number(paths: Paths) -> int:
+    return BatchDir(paths.cards_dir).next_number()
+
+
+def batch_numbers(paths: Paths) -> list[int]:
+    return BatchDir(paths.cards_dir).batch_numbers()
+
+
+def pending(paths: Paths) -> list[int]:
+    """Batches whose output is not written yet."""
+    return BatchDir(paths.cards_dir).pending()
+
+
+def input_ids(paths: Paths, num: int) -> list[str]:
+    return BatchDir(paths.cards_dir).input_ids(num)
+
+
 def versions(paths: Paths) -> dict[str, list[Version]]:
     """Every written version of every card, oldest first; only ids the batch asked for count."""
-    history: dict[str, list[Version]] = {}
-    for num in batch_numbers(paths):
-        path = out_path(paths, num)
-        if path.exists():
-            asked = set(input_ids(paths, num))
-            for id_, card in read_output(path).items():
-                if id_ in asked:
-                    history.setdefault(id_, []).append(Version(num, card))
-    return history
+    return BatchDir(paths.cards_dir).versions()

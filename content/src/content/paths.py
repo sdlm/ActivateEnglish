@@ -46,3 +46,20 @@ class Paths:
     @property
     def words(self) -> Path:
         return self.data / "words.json"
+
+    @property
+    def translate_root(self) -> Path:
+        """One directory of translation batches per language."""
+        return self.gen / "translate"
+
+    @property
+    def pilot_root(self) -> Path:
+        """Pilot runs, <run>/<lang>, kept apart from the real translations."""
+        return self.gen / "translate-pilot"
+
+    def compare_dir(self, lang: str) -> Path:
+        return self.pilot_root / "compare" / lang
+
+    @property
+    def words_i18n(self) -> Path:
+        return self.data / "words.i18n.json"
