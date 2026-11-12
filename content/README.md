@@ -1,6 +1,6 @@
 # content: генерация карточек NGSL
 
-Пайплайн, который заполняет `data/words.json` карточками для знаменательных слов NGSL 1.2. Сам контент пишут субагенты Claude Code. Скрипты нарезают для них работу, проверяют ответы правилами из `data/README.md` и собирают результат.
+Пайплайн, который заполняет `data/words.json` карточками для знаменательных слов NGSL 1.2 и переводит их на языки пользователя в `data/words.i18n.json`. Сам контент пишут субагенты Claude Code. Скрипты нарезают для них работу, проверяют ответы правилами из `data/README.md` и собирают результат.
 
 Веб-приложение этот проект не использует: оно читает только готовый `data/words.json`.
 
@@ -34,7 +34,20 @@ gen/classify/NNN.in.json  ──2──► субагенты Sonnet (prompts/cl
 gen/cards/NNN.in.json     ──5──► субагенты card-writer (prompts/card.md) ──► NNN.json
    │ 6 validate                скрипт → gen/report.json; невалидное снова уходит в шаг 4
    ▼
-   │ 7 assemble                скрипт → data/words.json
+   │ 7 assemble                скрипт → data/words.json и data/words.i18n.json
+```
+
+Перевод на язык `L` (`hi`, `id`, `es`, `pt`, `vi`, `tr`) — ветка от готовых карточек, своя для каждого языка:
+
+```
+gen/cards/ (валидные последние версии, только английская часть)
+   │ translate-batches --lang L      скрипт: пачки по 20
+   ▼
+gen/translate/L/NNN.in.json ──► card-translator (prompts/translate.md) ──► NNN.json
+                            ──► card-reviewer (prompts/review.md)     ──► NNN.reviewed.json
+   │ validate --lang L               скрипт → gen/translate/L/report.json; невалидное и устаревшее снова уходит в пачку
+   ▼
+   │ 7 assemble                      скрипт → data/words.i18n.json
 ```
 
 | Шаг | Команда | Что делает |
@@ -45,7 +58,18 @@ gen/cards/NNN.in.json     ──5──► субагенты card-writer (promp
 | 4 | `card-batches [--pilot \| --ids a,b] [--limit N]` | Пишет следующие пачки карточек. Подробности ниже. |
 | 5 | субагенты | Пишут карточки в черновик `NNN.draft.json`, проверяют его через `validate --file` и переименовывают в `NNN.json`. |
 | 6 | `validate [--file F]` | Без `--file` проверяет последнюю версию каждой карточки и пишет `report.json`. С `--file` проверяет один ответ субагента. Код выхода 1, если есть ошибки. |
-| 7 | `assemble` | Собирает валидные карточки в `data/words.json` (порядок `freqRank`, ключи как в `data/README.md`, отступ табами). Падает и оставляет старый файл, если на какую-то часть речи приходится меньше 3 слов. |
+| 7 | `assemble` | Собирает валидные карточки в `data/words.json` (порядок `freqRank`, ключи как в `data/README.md`, отступ табами) и те же карточки с переводами в `data/words.i18n.json`. Печатает, скольких слов не хватает по каждому языку. Падает и оставляет старые файлы, если на какую-то часть речи приходится меньше 3 слов. |
+
+Шаги перевода:
+
+| Команда | Что делает |
+|---|---|
+| `translate-batches --lang L [--pilot --run R \| --ids a,b \| --limit N] [--size N]` | Пишет следующие пачки перевода на язык `L`. Подробности ниже. |
+| субагенты `card-translator`, `card-reviewer` | Переводчик пишет черновик `NNN.draft.json`, проверяет его через `validate --file` и переименовывает в `NNN.json`. Вычитчик копирует `NNN.json` в `NNN.review.draft.json`, правит, проверяет и переименовывает в `NNN.reviewed.json`. |
+| `validate --file F` | Тот же флаг, что у карточек: файл из `gen/translate/<lang>/` или пилотного прогона проверяется как перевод, по английской части из его `NNN.in.json`. |
+| `validate --lang L [--run R]` | Проверяет последний вычитанный перевод каждого слова и пишет `report.json` в каталог языка. Печатает `N valid, N invalid, N stale, N not translated`. Код выхода 1, если есть невалидные или устаревшие. С `--run` проверяет пилотный прогон и считает только его слова. |
+| `pilot-compare --lang L --runs a,b,…` | Пилот: кладёт версии прогонов рядом под перемешанными буквами для слепого судьи. |
+| `pilot-summary --lang L [--file F]` | Пилот: сводка оценок судьи по прогонам. С `--file` только проверяет один ответ судьи. |
 
 ### Словарь и уровни
 
@@ -77,6 +101,33 @@ gen/cards/NNN.in.json     ──5──► субагенты card-writer (promp
 - Актуальная версия карточки берётся из ответа с наибольшим номером, в котором она есть.
 - Учитываются только id, которые пачка запрашивала в своём `NNN.in.json`. Лишние ключи в ответе игнорируются, а `validate --file` о них сообщает.
 
+### Пачки перевода
+
+Элемент пачки — английская часть карточки, без русских текстов и без того, что переводчику не нужно:
+
+```json
+{ "word": "house", "pos": "noun", "level": "A1", "source": "515122e4537de502",
+  "definition": "…", "examples": ["Our house has three bedrooms.", "…"], "collocations": ["buy a house", "…"],
+  "similar": ["home", "apartment"], "cloze": ["Most {{houses}} in this village have red roofs.", "…"] }
+```
+
+Ответ переводчика — объект по id, в значении ровно четыре ключа. `examples`, `similar` и `cloze` — списки строк в порядке английских; английскую часть ответ не повторяет и изменить не может:
+
+```json
+{ "house": { "translations": [{ "text": "rumah", "share": 100 }], "examples": ["…"], "similar": ["…"], "cloze": ["…"] } }
+```
+
+- **Без аргументов** берёт слова с валидной карточкой, у которых нет валидного вычитанного перевода, по частотности.
+  - Перевод считается готовым только после вычитки: версии читаются из `NNN.reviewed.json`.
+  - Слова из пачек без `NNN.reviewed.json` пропускаются: такая пачка ждёт перевода или вычитки.
+  - Невалидный перевод возвращается в новую пачку с `errors` и `previous`. После 3 невалидных версий подряд слово попадает в `gen/translate/L/stuck.md`.
+  - **Устаревший перевод.** `source` — отпечаток английской части карточки (без русских полей и без `level`). Если карточку перегенерировали, отпечаток меняется, а перевод с прежним `source` считается устаревшим: `validate --lang` называет его в `stale`, в `words.i18n.json` он не попадает, а `translate-batches` берёт слово заново, без `previous`.
+- **`--pilot --run R`** берёт 100 слов, равномерно разбросанных по частотному списку, и пишет пачки в `gen/translate-pilot/R/L/`. Все прогоны переводят одни и те же слова и не спорят за «последнюю версию».
+- **`--ids a,b`** берёт указанные слова, даже с готовым переводом.
+- **`--limit N`** ограничивает число новых пачек. **`--size N`** задаёт размер пачки.
+
+Состояние языка, как и у карточек, выводится только из файлов в его каталоге.
+
 ## Файлы в `data/gen/`
 
 Каталог в `.gitignore`. Это рабочее состояние пайплайна, по нему прогон продолжается в любой сессии.
@@ -89,6 +140,12 @@ gen/cards/NNN.in.json     ──5──► субагенты card-writer (promp
 | `cards/NNN.in.json`, `NNN.draft.json`, `NNN.json` | шаг 4 / субагенты | пачки карточек, черновики и ответы |
 | `report.json` | шаг 6 | ошибки по id, только невалидные |
 | `stuck.md` | шаг 4 | слова после 3 неудачных попыток подряд |
+| `translate/<lang>/NNN.in.json` | `translate-batches` | пачки перевода: английская часть карточек |
+| `translate/<lang>/NNN.draft.json`, `NNN.json` | `card-translator` | черновик и перевод |
+| `translate/<lang>/NNN.review.draft.json`, `NNN.reviewed.json` | `card-reviewer` | черновик вычитки и вычитанный перевод; только он идёт в сборку |
+| `translate/<lang>/report.json`, `stuck.md` | `validate --lang`, `translate-batches` | невалидные и устаревшие переводы; слова после 3 неудач подряд |
+| `translate-pilot/<run>/<lang>/` | пилот | те же файлы для одного пилотного прогона |
+| `translate-pilot/compare/<lang>/` | `pilot-compare`, `translation-judge`, `pilot-summary` | пачки сравнения `NNN.in.json`, ответы судьи `NNN.json`, `key.json` (какая буква — какой прогон), `summary.md` |
 
 ## Как провести прогон
 
@@ -151,6 +208,81 @@ uv run --project content content assemble
 
 Прогон закончен, когда `card-batches` печатает `0 new batches` и не печатает строку `waiting for output`. После этого нужно разобрать `stuck.md` и ещё раз запустить `validate` и `assemble`.
 
+## Как провести перевод
+
+Субагентов запускает основная сессия Claude Code, не больше 8 одновременно. Агенты: `card-translator`, `card-reviewer` (`.claude/agents/`, только Read, Write и Bash), для пилота ещё `translation-judge` (Opus, effort high). Русский текст им не показывается: в пачках его нет.
+
+Задание переводчику и вычитчику:
+
+```
+Language: es
+Input: data/gen/translate/es/NNN.in.json
+Output: data/gen/translate/es/NNN.json
+```
+
+```
+Language: es
+Input: data/gen/translate/es/NNN.in.json
+Translation: data/gen/translate/es/NNN.json
+Output: data/gen/translate/es/NNN.reviewed.json
+```
+
+### 1. Пилот: режим
+
+Пилот выбирает модель, effort и размер пачки. Он идёт на двух языках, `es` и `hi`; выбранный режим применяется ко всем шести. Режим прогона задаётся параметрами `model` и `effort` при запуске агента и один на переводчика и вычитчика. Имя прогона — режим и размер пачки: `opus-low-20`.
+
+```bash
+for lang in es hi; do for mode in opus-low opus-medium sonnet-low sonnet-medium; do
+  uv run --project content content translate-batches --lang $lang --pilot --run $mode-20; done; done
+```
+
+На каждую пачку запустить переводчика, потом вычитчика, оба в режиме прогона. Затем проверить каждый прогон:
+
+```bash
+uv run --project content content validate --lang es --run opus-low-20     # 100 valid, 0 invalid, 0 stale, 0 not translated
+```
+
+Невалидные слова в пилоте не перегенерируются через `translate-batches`: повторный `--pilot` создал бы новые пачки на те же слова. Нужно удалить `NNN.json` и `NNN.reviewed.json` этой пачки и перезапустить на ней переводчика и вычитчика. Сколько слов не прошло валидатор с первого раза — тоже сигнал о режиме.
+
+Сравнение вслепую:
+
+```bash
+uv run --project content content pilot-compare --lang es --runs opus-low-20,opus-medium-20,sonnet-low-20,sonnet-medium-20
+# на каждую пачку data/gen/translate-pilot/compare/es/NNN.in.json — агент translation-judge:
+#   Language: es / Input: …/NNN.in.json / Output: …/NNN.json
+uv run --project content content pilot-summary --lang es
+```
+
+`summary.md` — таблица прогонов (средние оценки по критериям, общее среднее, доля карточек, которые изменил вычитчик) и по три слабейших и сильнейших слова каждого прогона с комментарием судьи. Режим выбирает человек, прочитав сводки и несколько карточек. Если по итогам правится промпт, пилот повторяется на тех же словах: удалить `data/gen/translate-pilot/` и начать сначала.
+
+### 2. Пилот: размер пачки
+
+На выбранном режиме сделать ещё один прогон с другим размером и сравнить его с прежним:
+
+```bash
+uv run --project content content translate-batches --lang es --pilot --run opus-low-50 --size 50
+# перевод, вычитка, validate --lang es --run opus-low-50
+rm -r data/gen/translate-pilot/compare
+uv run --project content content pilot-compare --lang es --runs opus-low-20,opus-low-50
+# судья, потом pilot-summary --lang es
+```
+
+Выбранные режим и размер записываются в агентов (`model`, `effort`) и в `TRANSLATE_BATCH`, а выбранный прогон копируется в `data/gen/translate/<lang>/`.
+
+### 3. Полный прогон
+
+Для каждого языка повторять, пока `translate-batches` создаёт пачки:
+
+```bash
+uv run --project content content translate-batches --lang es --limit 8
+# 8 субагентов card-translator параллельно, по одному на пачку; на каждую готовую пачку — card-reviewer
+uv run --project content content validate --lang es
+```
+
+Пачка занята, пока у неё нет `NNN.reviewed.json`, поэтому `translate-batches` можно запускать в любой момент, в том числе при скользящем окне. Если прогон прервался, сначала доделать ожидающие пачки: `translate-batches` печатает их номера в строках `waiting for translation` и `waiting for review`, а новые пачки на эти слова не создаёт.
+
+Язык готов, когда `translate-batches --lang L` печатает `0 new batches` без строк `waiting for …`, а `validate --lang L` — `N valid, 0 invalid, 0 stale, 0 not translated`. Слова из `stuck.md` языка разбираются руками. `assemble` можно запускать в любой момент: он печатает, скольких слов не хватает по каждому языку, а когда готовы все — `all 7 languages`.
+
 ## Если что-то пошло не так
 
 | Ситуация | Что делать |
@@ -161,6 +293,10 @@ uv run --project content content assemble
 | Поменяли часть речи в `pos.json` после того, как карточка готова | Старая карточка останется валидной. Перегенерировать через `card-batches --ids слово`. |
 | Добавили или убрали слова в `pos.json` | Уровни остальных слов сдвинутся при следующем `assemble`. Сами карточки от уровня не зависят. |
 | `error: …pos.json is missing; run merge-pos first` | Шаг запущен до классификации или с неверным `--data`. |
+| `translate-batches` печатает `waiting for translation: 005` | У пачки нет `NNN.json`: переводчик не закончил. Запустить `card-translator` на ней ещё раз. |
+| `translate-batches` печатает `waiting for review: 005` | Перевод есть, а `NNN.reviewed.json` нет. Запустить `card-reviewer` на этой пачке. Пока пачка не вычитана, её слова заняты и в сборку не попадают. |
+| `validate --lang L` сообщает `N stale` | Карточки этих слов перегенерировали после перевода (список — в `report.json` языка). Запустить `translate-batches --lang L`: слова уйдут в новые пачки, переводятся заново. Так для каждого языка. |
+| Слово в `translate/L/stuck.md` | Исправить перевод руками в его последнем `NNN.reviewed.json` и запустить `validate --lang L`, или перевести заново через `translate-batches --lang L --ids слово`. |
 
 ## Устройство кода
 
@@ -173,13 +309,18 @@ uv run --project content content assemble
 | `forms.py` | `lemma_forms`: кандидаты в формы-леммы |
 | `classify.py` | шаги 1 и 3 |
 | `rules.py` | `validate_card`: правила `data/README.md`, единственный источник правил |
-| `store.py` | файлы пачек: номера, ожидающие, версии |
+| `store.py` | `BatchDir`: файлы пачек в одном каталоге — номера, стадии, ожидающие, версии; карточки и переводы используют его одинаково |
 | `validate.py` | шаг 6 |
 | `batches.py` | шаг 4 |
-| `assemble.py` | шаг 7 |
+| `assemble.py` | шаг 7: `words.json` и `words.i18n.json` |
+| `translation_rules.py` | `LANGS`, вход переводчика `translation_item`, отпечаток `english_source`, `validate_translation`: единственный источник правил перевода |
+| `translations.py` | состояние переводов языка: готов, невалиден, устарел; `validate` для файла и для языка |
+| `translate_batches.py` | шаг `translate-batches`, `stuck.md` языка |
+| `i18n.py` | запись `words.i18n.json` из записи `words.json` и переводов |
+| `pilot.py` | пилот: слепое сравнение прогонов, проверка ответа судьи, сводка |
 | `cli.py` | аргументы, вывод, коды выхода |
 
-Промпты лежат в `prompts/`: `classify.md`, `card.md` и `card-examples.json` с тремя образцовыми карточками (`house`, `find`, `between`).
+Промпты лежат в `prompts/`: `classify.md`, `card.md` и `card-examples.json` с тремя образцовыми карточками (`house`, `find`, `between`); для перевода — `translate.md`, `translate-examples.json` (переводы тех же трёх карточек на шесть языков), `review.md` и `judge.md`.
 
 Правила карточки проверяются в двух местах: в `rules.py` и в `web/src/lib/content/words.test.ts`. Для генерации главный — `rules.py`. При изменении правила нужно поправить оба места и `data/README.md`.
 
@@ -190,4 +331,5 @@ cd content && uv run pytest
 ```
 
 - `test_prompt_examples.py` проверяет, что образцовые карточки из промпта проходят валидатор на настоящем списке NGSL.
+- `test_translate_examples.py` проверяет, что образцовые переводы проходят валидатор перевода, а их вход совпадает с английской частью образцовых карточек.
 - `test_ngsl.py::test_repository_csv_is_fixed` читает настоящий `data/wordlists/NGSL_12_stats.csv`, поэтому ему нужен локальный `data/`.
