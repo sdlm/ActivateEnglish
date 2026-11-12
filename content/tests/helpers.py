@@ -74,3 +74,12 @@ def make_translation(lang: str = "es") -> dict:
         "similar": notes,
         "cloze": [cloze] * 10,
     }
+
+
+def write_translation_batch(d, num: int, items: list[dict], translated: dict | None, reviewed: dict | None) -> None:
+    """Translation batch `num` in a BatchDir: its input and, unless None, the translated and the reviewed outputs."""
+    write_json(d.in_path(num), items)
+    if translated is not None:
+        write_json(d.out_path(num, ".json"), translated)
+    if reviewed is not None:
+        write_json(d.out_path(num, ".reviewed.json"), reviewed)

@@ -10,11 +10,16 @@ from .classify import classify_batches, merge_pos
 from .files import ContentError
 from .paths import DEFAULT_DATA, Paths
 from .store import pending
+from .translation_rules import NEW_LANGS
+from .translations import is_translation_file, translation_dir, validate_translation_file, validate_translations
 from .validate import file_card_count, validate_all, validate_file
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = _parser().parse_args(argv)
+    parser = _parser()
+    args = parser.parse_args(argv)
+    if getattr(args, "run_name", None) and not getattr(args, "lang", None):
+        parser.error("--run works only with --lang")
     try:
         return args.run(Paths(args.data), args)
     except (ContentError, OSError) as e:
@@ -40,8 +45,11 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--limit", type=int, help="at most this many batches")
     p.set_defaults(run=_card_batches)
 
-    p = sub.add_parser("validate", help="step 6: check cards")
-    p.add_argument("--file", type=Path, help="check one output file instead of every latest card")
+    p = sub.add_parser("validate", help="step 6: check cards, or the translations into one language")
+    choice = p.add_mutually_exclusive_group()
+    choice.add_argument("--file", type=Path, help="check one output file (cards or translations) instead of every latest card")
+    choice.add_argument("--lang", choices=NEW_LANGS, help="check the latest reviewed translation of every word into this language")
+    p.add_argument("--run", dest="run_name", metavar="RUN", help="with --lang: a pilot run instead of the real translations")
     p.set_defaults(run=_validate)
 
     sub.add_parser("assemble", help="step 7: data/words.json").set_defaults(run=_assemble)
@@ -81,8 +89,17 @@ def _card_batches(paths: Paths, args) -> int:
 
 
 def _validate(paths: Paths, args) -> int:
+    if args.lang:
+        result = validate_translations(paths, args.lang, args.run_name)
+        report_path = translation_dir(paths, args.lang, args.run_name).dir / "report.json"
+        print(
+            f"{result.valid} valid, {len(result.invalid)} invalid, {len(result.stale)} stale, "
+            f"{result.missing} not translated; report: {report_path}"
+        )
+        return 1 if result.invalid or result.stale else 0
     if args.file:
-        report = validate_file(paths, args.file)
+        check_file = validate_translation_file if is_translation_file(paths, args.file) else validate_file
+        report = check_file(paths, args.file)
         for id_, errors in report.items():
             print(f"{id_}:")
             for error in errors:

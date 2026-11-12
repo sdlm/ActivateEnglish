@@ -1,9 +1,11 @@
 import pytest
-from helpers import make_card, make_csv, make_data, names, write_batch
+from helpers import make_card, make_csv, make_data, make_translation, names, write_batch, write_translation_batch
 
 from content.cli import main
-from content.dictionary import POS, TOP_DROPPED
+from content.dictionary import POS, TOP_DROPPED, DictWord
 from content.files import read_json, write_json
+from content.translation_rules import translation_item
+from content.translations import translation_dir
 
 
 def test_validate_file_prints_errors_and_fails(tmp_path, capsys):
@@ -132,3 +134,58 @@ def test_validate_file_counts_upper_case_key_as_one_card(tmp_path, capsys):
     write_batch(paths, 1, {a: make_card(a), b.upper(): make_card(b)}, words=[a, b])
     assert main(["--data", str(tmp_path), "validate", "--file", str(paths.cards_dir / "001.json")]) == 1
     assert "1 of 2 cards invalid" in capsys.readouterr().out
+
+
+def test_validate_file_detects_translation(tmp_path, capsys):
+    a = names(1)[0]
+    paths = make_data(tmp_path, [(a, "noun")])
+    write_batch(paths, 1, {a: make_card(a)})
+    d = translation_dir(paths, "hi")
+    write_translation_batch(d, 1, [translation_item(DictWord(a, "noun", "A1", 1), make_card(a))], None, None)
+    write_json(d.dir / "001.draft.json", {a: make_translation("hi")})
+    assert main(["--data", str(tmp_path), "validate", "--file", str(d.dir / "001.draft.json")]) == 0
+    assert "all 1 cards valid" in capsys.readouterr().out
+
+
+def test_validate_file_prints_translation_errors(tmp_path, capsys):
+    a = names(1)[0]
+    paths = make_data(tmp_path, [(a, "noun")])
+    write_batch(paths, 1, {a: make_card(a)})
+    d = translation_dir(paths, "hi")
+    write_translation_batch(d, 1, [translation_item(DictWord(a, "noun", "A1", 1), make_card(a))], None, None)
+    write_json(d.dir / "001.draft.json", {a: make_translation("es")})
+    assert main(["--data", str(tmp_path), "validate", "--file", str(d.dir / "001.draft.json")]) == 1
+    out = capsys.readouterr().out
+    assert "  examples[0]: no Devanagari; write in hi\n" in out and "1 of 1 cards invalid" in out
+
+
+def test_validate_lang_fails_on_stale(tmp_path, capsys):
+    a = names(1)[0]
+    paths = make_data(tmp_path, [(a, "noun")])
+    write_batch(paths, 1, {a: make_card(a)})
+    d = translation_dir(paths, "es")
+    item = {**translation_item(DictWord(a, "noun", "A1", 1), make_card(a)), "source": "old"}
+    write_translation_batch(d, 1, [item], None, {a: make_translation()})
+    assert main(["--data", str(tmp_path), "validate", "--lang", "es"]) == 1
+    out = capsys.readouterr().out
+    assert f"0 valid, 0 invalid, 1 stale, 0 not translated; report: {d.dir / 'report.json'}" in out
+
+
+def test_validate_lang_passes_when_all_translated(tmp_path, capsys):
+    a = names(1)[0]
+    paths = make_data(tmp_path, [(a, "noun")])
+    write_batch(paths, 1, {a: make_card(a)})
+    d = translation_dir(paths, "es")
+    write_translation_batch(d, 1, [translation_item(DictWord(a, "noun", "A1", 1), make_card(a))], None, {a: make_translation()})
+    assert main(["--data", str(tmp_path), "validate", "--lang", "es"]) == 0
+    assert "1 valid, 0 invalid, 0 stale, 0 not translated" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("argv", [
+    ["validate", "--file", "x.json", "--lang", "es"],
+    ["validate", "--run", "r1"],
+    ["validate", "--lang", "ru"],
+])
+def test_validate_flag_conflicts_are_usage_errors(tmp_path, argv):
+    with pytest.raises(SystemExit):
+        main(["--data", str(tmp_path), *argv])
