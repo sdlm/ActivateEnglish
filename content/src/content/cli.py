@@ -9,6 +9,7 @@ from .batches import card_batches
 from .classify import classify_batches, merge_pos
 from .files import ContentError
 from .paths import DEFAULT_DATA, Paths
+from .pilot import check_judge_file, pilot_compare, pilot_summary
 from .store import pending
 from .translate_batches import TRANSLATE_BATCH, TRANSLATE_PILOT, stuck_path, translate_batches
 from .translation_rules import LANGS, NEW_LANGS
@@ -56,6 +57,16 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--size", type=int, default=TRANSLATE_BATCH, help=f"words in a batch (default: {TRANSLATE_BATCH})")
     p.set_defaults(run=_translate_batches)
 
+    p = sub.add_parser("pilot-compare", help="pilot: put the runs' translations side by side for the blind judge")
+    p.add_argument("--lang", required=True, choices=NEW_LANGS)
+    p.add_argument("--runs", required=True, type=_run_list, help="comma-separated pilot runs, e.g. opus-low-20,sonnet-low-20")
+    p.set_defaults(run=_pilot_compare)
+
+    p = sub.add_parser("pilot-summary", help="pilot: the judge's scores by run, or a check of one judge file")
+    p.add_argument("--lang", required=True, choices=NEW_LANGS)
+    p.add_argument("--file", type=Path, help="only check this judge answer or draft")
+    p.set_defaults(run=_pilot_summary)
+
     p = sub.add_parser("validate", help="step 6: check cards, or the translations into one language")
     choice = p.add_mutually_exclusive_group()
     choice.add_argument("--file", type=Path, help="check one output file (cards or translations) instead of every latest card")
@@ -72,6 +83,13 @@ def _id_list(value: str) -> list[str]:
     if not ids:
         raise argparse.ArgumentTypeError("no ids given")
     return ids
+
+
+def _run_list(value: str) -> list[str]:
+    runs = list(dict.fromkeys(x.strip() for x in value.split(",") if x.strip()))  # run names are directory names: case stays
+    if not runs:
+        raise argparse.ArgumentTypeError("no runs given")
+    return runs
 
 
 def _classify_batches(paths: Paths, args) -> int:
@@ -113,6 +131,25 @@ def _translate_batches(paths: Paths, args) -> int:
             print(f"waiting for {label}: " + ", ".join(f"{n:03}" for n in waiting[stage]))
     if not (args.pilot or args.ids) and stuck_path(d).exists():
         print(f"stuck words: {stuck_path(d)}")
+    return 0
+
+
+def _pilot_compare(paths: Paths, args) -> int:
+    created = pilot_compare(paths, args.lang, args.runs)
+    for path in created:
+        print(path)
+    print(f"{len(created)} batches to judge")
+    return 0
+
+
+def _pilot_summary(paths: Paths, args) -> int:
+    if args.file:
+        errors = check_judge_file(args.file)
+        for error in errors:
+            print(error)
+        print(f"{len(errors)} errors in the judge file" if errors else "judge file ok")
+        return 1 if errors else 0
+    print(pilot_summary(paths, args.lang))
     return 0
 
 
