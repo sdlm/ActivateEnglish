@@ -56,3 +56,21 @@ def write_batch(paths: Paths, num: int, cards: dict | None, words: list[str] | N
     write_json(paths.cards_dir / f"{num:03}.in.json", [{"word": w} for w in listed])
     if cards is not None:
         write_json(paths.cards_dir / f"{num:03}.json", cards)
+
+
+def make_translation(lang: str = "es") -> dict:
+    """A translation of a make_card card that passes validate_translation: Devanagari for hi, Latin otherwise."""
+    if lang == "hi":
+        first, second = "घर", "मकान"
+        example, cloze = "उदाहरण वाक्य।", "अनुवादित वाक्य।"
+        notes = ["पहला मिलता-जुलता शब्द", "दूसरा मिलता-जुलता शब्द"]
+    else:
+        first, second = "casa", "hogar"
+        example, cloze = "Frase de ejemplo.", "Frase traducida."
+        notes = ["la primera palabra parecida", "la segunda palabra parecida"]
+    return {
+        "translations": [{"text": first, "share": 85}, {"text": second, "share": 15}],
+        "examples": [example] * 3,
+        "similar": notes,
+        "cloze": [cloze] * 10,
+    }
