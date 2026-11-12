@@ -11,7 +11,7 @@ from .files import ContentError
 from .paths import DEFAULT_DATA, Paths
 from .store import pending
 from .translate_batches import TRANSLATE_BATCH, TRANSLATE_PILOT, stuck_path, translate_batches
-from .translation_rules import NEW_LANGS
+from .translation_rules import LANGS, NEW_LANGS
 from .translations import is_translation_file, translation_dir, validate_translation_file, validate_translations
 from .validate import file_card_count, validate_all, validate_file
 
@@ -63,7 +63,7 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--run", dest="run_name", metavar="RUN", help="with --lang: a pilot run instead of the real translations")
     p.set_defaults(run=_validate)
 
-    sub.add_parser("assemble", help="step 7: data/words.json").set_defaults(run=_assemble)
+    sub.add_parser("assemble", help="step 7: data/words.json and data/words.i18n.json").set_defaults(run=_assemble)
     return parser
 
 
@@ -145,6 +145,10 @@ def _validate(paths: Paths, args) -> int:
 
 
 def _assemble(paths: Paths, args) -> int:
-    count = assemble(paths)
-    print(f"{count} words in {paths.words}")
+    result = assemble(paths)
+    print(f"{result.count} words in {paths.words}")
+    if any(result.missing.values()):
+        print(f"{paths.words_i18n}: " + ", ".join(f"{lang} missing {n}" for lang, n in result.missing.items()))
+    else:
+        print(f"{paths.words_i18n}: all {len(LANGS)} languages")
     return 0

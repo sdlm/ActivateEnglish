@@ -1,27 +1,32 @@
-"""Step 7: data/words.json from the valid latest cards, in freqRank order."""
+"""Step 7: data/words.json from the valid latest cards, in freqRank order, and data/words.i18n.json next to it."""
 
 from collections import Counter
+from dataclasses import dataclass
 
-from .dictionary import POS, load_dictionary
+from .dictionary import POS
 from .files import ContentError, write_json
+from .i18n import i18n_record
 from .paths import Paths
-from .rules import validate_card
-from .store import versions
+from .translation_rules import NEW_LANGS, translation_item
+from .translations import check, english_cards, translation_dir
 
 MIN_PER_POS = 3
 
 
-def assemble(paths: Paths) -> int:
-    """Writes words.json and returns the number of words in it."""
-    words = load_dictionary(paths)
-    lemma_ids = {w.id for w in words}
-    history = versions(paths)
+@dataclass(frozen=True)
+class Assembled:
+    count: int  # words in each of the two files
+    missing: dict[str, int]  # by new language: words in words.i18n.json without a translation into it
+
+
+def assemble(paths: Paths) -> Assembled:
+    """Writes words.json as it always was, and words.i18n.json: the same records with every valid reviewed translation.
+
+    Pilot translations, unreviewed, invalid and stale ones are left out.
+    """
+    cards = english_cards(paths)
     records = []
-    for w in words:
-        tries = history.get(w.id)
-        if not tries or validate_card(w, tries[-1].card, lemma_ids):
-            continue
-        card = tries[-1].card
+    for w, card in cards.values():
         # Key order follows data/README.md.
         records.append({
             "id": w.id,
@@ -41,5 +46,21 @@ def assemble(paths: Paths) -> int:
     counts = Counter(r["pos"] for r in records)
     if short := [p for p in POS if counts[p] < MIN_PER_POS]:
         raise ContentError(f"fewer than {MIN_PER_POS} words for {', '.join(short)}; words.json not written")
+
+    histories = {lang: translation_dir(paths, lang).versions() for lang in NEW_LANGS}
+    missing = dict.fromkeys(NEW_LANGS, 0)
+    i18n = []
+    for record, (w, card) in zip(records, cards.values()):
+        item = translation_item(w, card)
+        by_lang = {}
+        for lang in NEW_LANGS:
+            done = check(lang, item, histories[lang].get(w.id, [])).done
+            if done is None:
+                missing[lang] += 1
+            else:
+                by_lang[lang] = done
+        i18n.append(i18n_record(record, by_lang))
+
     write_json(paths.words, records, indent="\t")
-    return len(records)
+    write_json(paths.words_i18n, i18n, indent="\t")
+    return Assembled(len(records), missing)

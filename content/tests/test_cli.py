@@ -224,3 +224,18 @@ def test_translate_batches_unknown_language(tmp_path, capsys):
     make_data(tmp_path, [(a, "noun")])
     assert main(["--data", str(tmp_path), "translate-batches", "--lang", "ru"]) == 1
     assert "'ru' is not one of hi, id, es, pt, vi, tr" in capsys.readouterr().err
+
+
+def test_assemble_reports_languages(tmp_path, capsys):
+    words = names(21)
+    paths = make_data(tmp_path, [(w, POS[i % len(POS)]) for i, w in enumerate(words)])
+    write_batch(paths, 1, {w: make_card(w) for w in words})
+    assert main(["--data", str(tmp_path), "assemble"]) == 0
+    out = capsys.readouterr().out
+    assert f"21 words in {paths.words}\n" in out
+    assert f"{paths.words_i18n}: hi missing 21, id missing 21, es missing 21, pt missing 21, vi missing 21, tr missing 21\n" in out
+    for lang in ("hi", "id", "es", "pt", "vi", "tr"):
+        items = [translation_item(DictWord(w, POS[i % len(POS)], "A1", i + 1), make_card(w)) for i, w in enumerate(words)]
+        write_translation_batch(translation_dir(paths, lang), 1, items, None, {w: make_translation(lang) for w in words})
+    assert main(["--data", str(tmp_path), "assemble"]) == 0
+    assert f"{paths.words_i18n}: all 7 languages\n" in capsys.readouterr().out
