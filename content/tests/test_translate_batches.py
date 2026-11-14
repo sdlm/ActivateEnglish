@@ -28,9 +28,9 @@ def test_size_and_limit(tmp_path):
     assert [len(read_json(p)) for p in created] == [5, 5]
 
 
-def test_default_size_is_20(tmp_path):
-    paths, words = setup(tmp_path, 25)
-    assert [len(read_json(p)) for p in translate_batches(paths, "es")] == [20, 5]
+def test_default_size_is_50(tmp_path):
+    paths, words = setup(tmp_path, 55)
+    assert [len(read_json(p)) for p in translate_batches(paths, "es")] == [50, 5]
 
 
 def test_words_without_a_valid_card_are_not_translated(tmp_path):

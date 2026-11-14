@@ -41,7 +41,7 @@ gen/cards/NNN.in.json     ──5──► субагенты card-writer (promp
 
 ```
 gen/cards/ (валидные последние версии, только английская часть)
-   │ translate-batches --lang L      скрипт: пачки по 20
+   │ translate-batches --lang L      скрипт: пачки по 50
    ▼
 gen/translate/L/NNN.in.json ──► card-translator (prompts/translate.md) ──► NNN.json
                             ──► card-reviewer (prompts/review.md)     ──► NNN.reviewed.json
@@ -268,6 +268,8 @@ uv run --project content content pilot-compare --lang es --runs opus-low-20,opus
 ```
 
 Выбранные режим и размер записываются в агентов (`model`, `effort`) и в `TRANSLATE_BATCH`, а выбранный прогон копируется в `data/gen/translate/<lang>/`.
+
+Выбор по пилоту 2026-11-14: **Opus, effort medium, пачки по 50 слов**. По режиму слепой судья поставил Opus medium выше остальных на обоих языках (среднее `es` 4.91, `hi` 4.88; Opus low 4.72 и 4.72, Sonnet medium 4.72 и 4.62, Sonnet low 4.68 и 4.60). По размеру пачки 20 и 50 сравнялись (`es` 4.82 и 4.85, `hi` 4.80 и 4.79), а 50 вдвое с лишним сокращает число запусков агентов.
 
 ### 3. Полный прогон
 

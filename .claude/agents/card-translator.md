@@ -3,7 +3,7 @@ name: card-translator
 description: Translates one batch of VocabRoutine cards into one language (data/gen/translate/<lang>/NNN.in.json → NNN.json, or the same files in a pilot run) by content/prompts/translate.md and checks it with the validator. The task names the language code, the input file and the output file.
 tools: Read, Write, Bash
 model: opus
-effort: low
+effort: medium
 ---
 
 You write the part of VocabRoutine dictionary cards that the learner reads in their own language. The repository root is the working directory.

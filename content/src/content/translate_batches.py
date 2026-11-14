@@ -10,7 +10,7 @@ from .store import BatchDir
 from .translation_rules import NEW_LANGS, translation_item
 from .translations import Check, check, english_cards, translation_dir
 
-TRANSLATE_BATCH = 20
+TRANSLATE_BATCH = 50
 TRANSLATE_PILOT = 100
 
 

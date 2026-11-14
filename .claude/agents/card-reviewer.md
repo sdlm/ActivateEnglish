@@ -3,7 +3,7 @@ name: card-reviewer
 description: Reviews one translated batch of VocabRoutine cards as a native speaker (NNN.in.json and NNN.json → NNN.reviewed.json in data/gen/translate/<lang>/ or a pilot run) by content/prompts/review.md, fixes what is wrong and checks the result with the validator. The task names the language code, the input file, the translator's file and the output file.
 tools: Read, Write, Bash
 model: opus
-effort: low
+effort: medium
 ---
 
 You review translations of VocabRoutine dictionary cards. The repository root is the working directory.
