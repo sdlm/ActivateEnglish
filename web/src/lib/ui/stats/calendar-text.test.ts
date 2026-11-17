@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { CalendarDay } from '$lib/domain/calendar';
-import { dayFacts, dayName, shortDate } from './calendar-text';
+import { allInStreakText, dayFacts, dayName, shortDate } from './calendar-text';
 
 const day = (over: Partial<CalendarDay>): CalendarDay => ({ key: '2026-10-21', state: 'past', seconds: 360, counted: 12, level: 1, streakDay: null, ...over });
 const texts = (d: CalendarDay, goal = 10) => dayFacts(d, goal).map((f) => f.text);
@@ -53,5 +53,12 @@ describe('dayFacts', () => {
 	test('a missed goal is muted', () => {
 		expect(dayFacts(day({ counted: 6 }), 10)[2]).toEqual({ text: 'цель не выполнена', tone: 'miss' });
 		expect(dayFacts(day({ state: 'today', counted: 3 }), 10)[2]).toEqual({ text: 'до цели 7 слов', tone: 'miss' });
+	});
+});
+
+describe('allInStreakText', () => {
+	test('both kinds', () => {
+		expect(allInStreakText('from-start')).toBe('С первого занятия — ни одного пропуска');
+		expect(allInStreakText('visible')).toBe('Все дни на календаре — в стрике');
 	});
 });

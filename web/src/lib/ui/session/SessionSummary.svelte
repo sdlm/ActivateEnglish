@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DAY_FORMS, plural } from '$lib/format';
+	import { daysCount } from '$lib/format';
 	import { streakInfo } from '$lib/domain/streak';
 	import { dayKey } from '$lib/domain/time';
 	import { app } from '$lib/state/store.svelte';
@@ -13,7 +13,7 @@
 	<div class="head">
 		<div class="emoji">🎉</div>
 		<h2>Сессия завершена</h2>
-		<p>Стрик: {streak} {plural(streak, DAY_FORMS)} 🔥</p>
+		<p>Стрик: {daysCount(streak)} 🔥</p>
 	</div>
 	<div class="stats">
 		{#each stats as s (s.label)}

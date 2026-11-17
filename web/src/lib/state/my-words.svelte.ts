@@ -1,5 +1,6 @@
 import { wordById } from '$lib/content';
 import type { Word } from '$lib/content/types';
+import { locale } from '$lib/i18n/boot';
 import { findMyWords, type WordsFilter } from '$lib/domain/stats';
 import { app } from './store.svelte';
 
@@ -13,5 +14,5 @@ export function openMyWords(filter: WordsFilter): void {
 }
 
 export function myWordsResults(): Word[] {
-	return findMyWords(Object.values(app.learning), myWords.filter, myWords.query, wordById);
+	return findMyWords(Object.values(app.learning), myWords.filter, myWords.query, wordById, locale);
 }

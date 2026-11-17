@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { forwardProgress, forwardSummary } from '$lib/domain/forward-session';
 	import { newTomorrow } from '$lib/domain/queue';
-	import { formatDuration, plural } from '$lib/format';
+	import { formatDuration } from '$lib/format';
+	import { m } from '$lib/paraglide/messages';
 	import { ensureForwardSession, finishForwardSession } from '$lib/state/forward.svelte';
 	import { app } from '$lib/state/store.svelte';
 	import { hideTabBarWhile } from '$lib/state/ui.svelte';
@@ -23,9 +24,9 @@
 		if (!session) return [];
 		const s = forwardSummary(session);
 		return [
-			{ value: String(s.reviewed), label: plural(s.reviewed, ['слово повторено', 'слова повторено', 'слов повторено']) },
+			{ value: String(s.reviewed), label: m.summary_words_reviewed({ count: s.reviewed }) },
 			{ value: `${s.remember} / ${s.forgot}`, label: 'помню / не помню' },
-			{ value: String(s.fresh), label: plural(s.fresh, ['новое слово', 'новых слова', 'новых слов']) },
+			{ value: String(s.fresh), label: m.summary_words_new({ count: s.fresh }) },
 			{ value: formatDuration(s.elapsedMs), label: 'времени' }
 		];
 	});

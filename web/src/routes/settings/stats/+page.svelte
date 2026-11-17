@@ -3,7 +3,8 @@
 	import { activityTotals, wordCounts } from '$lib/domain/stats';
 	import { streakInfo } from '$lib/domain/streak';
 	import { dayKey } from '$lib/domain/time';
-	import { DAY_FORMS, formatMinutes, formatTotalTime, plural } from '$lib/format';
+	import { formatMinutes, formatTotalTime } from '$lib/format';
+	import { m } from '$lib/paraglide/messages';
 	import { app } from '$lib/state/store.svelte';
 	import NavBar from '$lib/ui/shell/NavBar.svelte';
 	import ActivityCalendar from '$lib/ui/stats/ActivityCalendar.svelte';
@@ -24,13 +25,13 @@
 	<section class="card">
 		<div class="streak">
 			<span class="n">🔥 {streak.current}</span>
-			<span class="t">{plural(streak.current, DAY_FORMS)} подряд<br />рекорд: {streak.record}</span>
+			<span class="t">{m.streak_days_in_a_row({ count: streak.current })}<br />рекорд: {streak.record}</span>
 		</div>
 		<ActivityCalendar {cal} goal={app.settings.dailyGoal} />
 	</section>
 
 	<div class="kpis">
-		<div class="kpi"><b>{totals.days}</b><span>{plural(totals.days, DAY_FORMS)} занятий</span></div>
+		<div class="kpi"><b>{totals.days}</b><span>{m.stats_days_of_practice({ count: totals.days })}</span></div>
 		<div class="kpi"><b>{formatTotalTime(totals.seconds)}</b><span>в приложении</span></div>
 		<div class="kpi"><b>{formatMinutes(totals.avgSeconds)}</b><span>в среднем/день</span></div>
 	</div>

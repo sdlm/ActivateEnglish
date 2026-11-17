@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { POS_CHIP, REGISTER_CHIP, SORT_LABEL } from '$lib/content/labels';
+	import { posChip, registerChip, sortLabel } from '$lib/content/labels';
 	import { LEVELS, POS_LIST, REGISTERS } from '$lib/content/types';
 	import { toggleValue, type SheetPart, type SortOrder } from '$lib/domain/search';
-	import { plural, WORD_FORMS } from '$lib/format';
+	import { wordsCount } from '$lib/format';
 	import { resetFilters, search, searchResults, setSort } from '$lib/state/search.svelte';
 	import Toggle from '$lib/ui/controls/Toggle.svelte';
 	import Sheet from '$lib/ui/shell/Sheet.svelte';
@@ -44,7 +44,7 @@
 				<button
 					type="button"
 					aria-pressed={search.filters.pos.includes(p)}
-					onclick={() => (search.filters.pos = toggleValue(search.filters.pos, p, POS_LIST))}>{POS_CHIP[p]}</button
+					onclick={() => (search.filters.pos = toggleValue(search.filters.pos, p, POS_LIST))}>{posChip(p)}</button
 				>
 			{/each}
 		</div>
@@ -56,7 +56,7 @@
 				<button
 					type="button"
 					aria-pressed={search.filters.registers.includes(r)}
-					onclick={() => (search.filters.registers = toggleValue(search.filters.registers, r, REGISTERS))}>{REGISTER_CHIP[r]}</button
+					onclick={() => (search.filters.registers = toggleValue(search.filters.registers, r, REGISTERS))}>{registerChip(r)}</button
 				>
 			{/each}
 		</div>
@@ -64,11 +64,11 @@
 		<div class="label">Сортировка</div>
 		<div class="wrap" role="radiogroup" aria-label="Сортировка">
 			{#each SORTS as s (s)}
-				<button type="button" role="radio" aria-checked={search.filters.sort === s} onclick={() => setSort(s)}>{SORT_LABEL[s]}</button>
+				<button type="button" role="radio" aria-checked={search.filters.sort === s} onclick={() => setSort(s)}>{sortLabel(s)}</button>
 			{/each}
 		</div>
 	{/if}
-	<button type="button" class="show" onclick={close}>Показать {count} {plural(count, WORD_FORMS)}</button>
+	<button type="button" class="show" onclick={close}>Показать {wordsCount(count)}</button>
 </Sheet>
 
 <style>

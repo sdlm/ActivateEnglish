@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Calendar, CalendarDay } from '$lib/domain/calendar';
 	import { formatMinutes } from '$lib/format';
-	import { ALL_IN_STREAK, dayFacts, dayName, shortDate } from './calendar-text';
+	import { allInStreakText, dayFacts, dayName, shortDate } from './calendar-text';
 
 	let { cal, goal }: { cal: Calendar; goal: number } = $props();
 
@@ -55,7 +55,7 @@
 	{/each}
 </div>
 
-{#if cal.allInStreak}<p class="all">🔥 {ALL_IN_STREAK[cal.allInStreak]}</p>{/if}
+{#if cal.allInStreak}<p class="all">🔥 {allInStreakText(cal.allInStreak)}</p>{/if}
 
 {#if shown}
 	<p class="day" aria-live="polite">

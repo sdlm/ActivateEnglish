@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
+	import { intervalText } from '$lib/format';
 	import { demoPipeline, formatFactor, formatInterval } from '$lib/domain/srs';
 	import type { SrsSettings } from '$lib/domain/types';
 
@@ -34,17 +35,17 @@
 		<li class="step">
 			<span class="dot start">●</span>
 			<span class="label">Добавлено</span>
-			<span class="iv">{formatInterval(demo.startMs)}</span>
+			<span class="iv">{intervalText(formatInterval(demo.startMs))}</span>
 		</li>
 		{#each demo.steps as st, i (i)}
 			<li class="step">
 				<span class="dot" class:yes={st.ok} class:no={!st.ok}>{st.ok ? '✓' : '✗'}</span>
 				<span class="label">{i + 1}-е</span>
-				<span class="prev">{formatInterval(st.prevMs)}</span>
+				<span class="prev">{intervalText(formatInterval(st.prevMs))}</span>
 				<span class="arrow">›</span>
 				<span class="factor" class:yes={st.ok} class:no={!st.ok}>{formatFactor(st.factor)}</span>
 				<span class="arrow">›</span>
-				<span class="iv">{formatInterval(st.nextMs)}</span>
+				<span class="iv">{intervalText(formatInterval(st.nextMs))}</span>
 			</li>
 		{/each}
 	</ol>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Word } from '$lib/content/types';
-	import { BLOCK_LABEL } from '$lib/content/labels';
+	import { blockInline } from '$lib/content/labels';
 	import { app } from '$lib/state/store.svelte';
 	import { forwardBlocks } from '$lib/state/template';
 	import CardBlocks from '$lib/ui/card/CardBlocks.svelte';
@@ -16,7 +16,7 @@
 	<CardBlocks {word} blocks={blocks.visible} />
 	{#if blocks.next}
 		<button type="button" class="ghost">
-			тап — показать {BLOCK_LABEL[blocks.next.id].toLowerCase()} ({blocks.opened + 1} / {blocks.tapCount})
+			тап — показать {blockInline(blocks.next.id)} ({blocks.opened + 1} / {blocks.tapCount})
 		</button>
 	{/if}
 </div>

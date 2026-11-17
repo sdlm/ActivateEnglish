@@ -3,7 +3,7 @@
 	import { afterNavigate, beforeNavigate, pushState } from '$app/navigation';
 	import { page } from '$app/state';
 	import type { SheetPart } from '$lib/domain/search';
-	import { plural, WORD_FORMS } from '$lib/format';
+	import { wordsCount } from '$lib/format';
 	import { href } from '$lib/nav';
 	import {
 		saveScroll,
@@ -93,8 +93,7 @@
 		<FilterChips onSearch={openSearch} onSheet={openSheet} />
 	</div>
 	<p class="count">
-		{results.length}
-		{plural(results.length, WORD_FORMS)}{#if added > 0}&nbsp;· добавлено {added}{/if}
+		{wordsCount(results.length)}{#if added > 0}&nbsp;· добавлено {added}{/if}
 	</p>
 	{#each visible as w (w.id)}
 		<WordRow word={w} query={search.query} added={isLearning(w.id)} onToggle={() => toggleWord(w.id)} />

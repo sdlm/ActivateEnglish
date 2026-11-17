@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { plural, WORD_FORMS } from '$lib/format';
+	import { intervalText, wordsCount } from '$lib/format';
 	import { HOUR } from '$lib/domain/time';
 	import { upcoming } from '$lib/domain/queue';
 	import { formatInterval } from '$lib/domain/srs';
@@ -28,9 +28,8 @@
 	{#if next.laterToday}
 		<p>
 			{next.laterToday.count === 1 ? 'Следующее' : 'Следующие'}
-			{next.laterToday.count}
-			{plural(next.laterToday.count, WORD_FORMS)} —
-			{next.laterToday.inMs < HOUR ? 'меньше чем через час' : `через ${formatInterval(next.laterToday.inMs)}`}
+			{wordsCount(next.laterToday.count)} —
+			{next.laterToday.inMs < HOUR ? 'меньше чем через час' : `через ${intervalText(formatInterval(next.laterToday.inMs))}`}
 		</p>
 	{/if}
 	<p>Завтра в очереди: {next.tomorrow + extraTomorrow}</p>

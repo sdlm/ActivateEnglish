@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { wordById } from '$lib/content';
+import type { Word } from '$lib/content/types';
+import type { Locale } from '$lib/i18n/locale';
 import { newEntry } from './learning';
 import { activityTotals, findMyWords, isSolid, SOLID_MS, wordCounts } from './stats';
 import { DAY } from './time';
@@ -36,22 +38,32 @@ describe('isSolid / wordCounts', () => {
 
 describe('findMyWords', () => {
 	test('newest first', () => {
-		expect(ids(findMyWords(entries, 'all', '', wordById))).toEqual(['chill', 'deploy', 'cheap', 'house']);
+		expect(ids(findMyWords(entries, 'all', '', wordById, 'ru'))).toEqual(['chill', 'deploy', 'cheap', 'house']);
 	});
 
 	test('filters by mode', () => {
-		expect(ids(findMyWords(entries, 'forward', '', wordById))).toEqual(['deploy', 'house']);
-		expect(ids(findMyWords(entries, 'cloze', '', wordById))).toEqual(['deploy']);
+		expect(ids(findMyWords(entries, 'forward', '', wordById, 'ru'))).toEqual(['deploy', 'house']);
+		expect(ids(findMyWords(entries, 'cloze', '', wordById, 'ru'))).toEqual(['deploy']);
 	});
 
 	test('the query matches the word or a translation, ignoring case', () => {
-		expect(ids(findMyWords(entries, 'all', ' DEP ', wordById))).toEqual(['deploy']);
+		expect(ids(findMyWords(entries, 'all', ' DEP ', wordById, 'ru'))).toEqual(['deploy']);
 		const ru = wordById.get('house')!.translations[0].text.slice(0, 3).toUpperCase();
-		expect(ids(findMyWords(entries, 'all', ru, wordById))).toContain('house');
+		expect(ids(findMyWords(entries, 'all', ru, wordById, 'ru'))).toContain('house');
+	});
+
+	test('a Turkish query is lower-cased the Turkish way', () => {
+		const city = (id: string, text: string): Word => ({ ...wordById.get('house')!, id, word: id, translations: [{ text, share: 100 }] });
+		const words = new Map([['a', city('a', 'İstanbul')], ['b', city('b', 'ısparta')]]);
+		const found = (query: string, locale: Locale) => ids(findMyWords([entry('a', 2, null, null), entry('b', 1, null, null)], 'all', query, words, locale));
+		expect(found('istanbul', 'tr')).toEqual(['a']);
+		expect(found('ISPARTA', 'tr')).toEqual(['b']);
+		// The same queries in Russian do not hit the Turkish letters.
+		expect(found('istanbul', 'ru')).toEqual([]);
 	});
 
 	test('skips entries of unknown words', () => {
-		expect(findMyWords([entry('nope', 1, 1, null)], 'all', '', wordById)).toEqual([]);
+		expect(findMyWords([entry('nope', 1, 1, null)], 'all', '', wordById, 'ru')).toEqual([]);
 	});
 });
 

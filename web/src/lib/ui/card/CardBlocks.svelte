@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import type { Word } from '$lib/content/types';
-	import { BLOCK_LABEL } from '$lib/content/labels';
+	import { blockLabel } from '$lib/content/labels';
 	import type { BlockId, TemplateBlock } from '$lib/state/schema';
 	import Block from './Block.svelte';
 	import CollocationsBlock from './CollocationsBlock.svelte';
@@ -23,5 +23,5 @@
 
 {#each blocks as b (b.id)}
 	{@const Body = BODY[b.id]}
-	<Block label={BLOCK_LABEL[b.id]}><Body {word} /></Block>
+	<Block label={blockLabel(b.id)}><Body {word} /></Block>
 {/each}

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { BLOCK_LABEL } from '$lib/content/labels';
+	import { blockLabel } from '$lib/content/labels';
 	import type { BlockMode } from '$lib/state/schema';
 	import { app } from '$lib/state/store.svelte';
 	import { moveBlock, templatePreview } from '$lib/state/template';
@@ -84,12 +84,12 @@
 			<button
 				type="button"
 				class="handle"
-				aria-label="Переместить «{BLOCK_LABEL[b.id]}» (стрелки вверх и вниз)"
+				aria-label="Переместить «{blockLabel(b.id)}» (стрелки вверх и вниз)"
 				onpointerdown={(e) => onDown(e, i)}
 				onkeydown={(e) => onKey(e, i)}>≡</button
 			>
-			<span class="name">{BLOCK_LABEL[b.id]}</span>
-			<Segmented compact label={BLOCK_LABEL[b.id]} options={MODES} bind:value={b.mode} />
+			<span class="name">{blockLabel(b.id)}</span>
+			<Segmented compact label={blockLabel(b.id)} options={MODES} bind:value={b.mode} />
 		</div>
 	{/each}
 </Group>

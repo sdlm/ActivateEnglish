@@ -8,11 +8,7 @@ const CYRILLIC = /[А-Яа-яЁё]/;
 
 /** Files whose Russian texts have not moved to the catalog yet; tasks 5–8 remove theirs. */
 export const PENDING: string[] = [
-	'src/lib/content/labels.ts',
 	'src/lib/domain/forward-session.ts',
-	'src/lib/domain/srs.ts',
-	'src/lib/format.ts',
-	'src/lib/state/template.ts',
 	'src/lib/ui/add/FilterChips.svelte',
 	'src/lib/ui/add/FilterSheet.svelte',
 	'src/lib/ui/add/SearchBar.svelte',
@@ -37,7 +33,6 @@ export const PENDING: string[] = [
 	'src/lib/ui/stats/ActivityCalendar.svelte',
 	'src/lib/ui/stats/MyWordRow.svelte',
 	'src/lib/ui/stats/WordsBars.svelte',
-	'src/lib/ui/stats/calendar-text.ts',
 	'src/lib/ui/template/TemplateEditor.svelte',
 	'src/routes/add/+page.svelte',
 	'src/routes/review/cloze/+page.svelte',

@@ -1,5 +1,204 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"boot_loading": "Загружаем словарь…",
-	"boot_retry": "Не удалось загрузить словарь, пробуем ещё раз…"
+	"boot_retry": "Не удалось загрузить словарь, пробуем ещё раз…",
+	"words_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} слово",
+				"countPlural=few": "{count} слова",
+				"countPlural=many": "{count} слов",
+				"countPlural=*": "{count} слова"
+			}
+		}
+	],
+	"days_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} день",
+				"countPlural=few": "{count} дня",
+				"countPlural=many": "{count} дней",
+				"countPlural=*": "{count} дня"
+			}
+		}
+	],
+	"words_noun": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "слово",
+				"countPlural=few": "слова",
+				"countPlural=many": "слов",
+				"countPlural=*": "слова"
+			}
+		}
+	],
+	"streak_days_in_a_row": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "день подряд",
+				"countPlural=few": "дня подряд",
+				"countPlural=many": "дней подряд",
+				"countPlural=*": "дня подряд"
+			}
+		}
+	],
+	"stats_days_of_practice": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "день занятий",
+				"countPlural=few": "дня занятий",
+				"countPlural=many": "дней занятий",
+				"countPlural=*": "дня занятий"
+			}
+		}
+	],
+	"summary_words_reviewed": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "слово повторено",
+				"countPlural=few": "слова повторено",
+				"countPlural=many": "слов повторено",
+				"countPlural=*": "слова повторено"
+			}
+		}
+	],
+	"summary_words_new": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "новое слово",
+				"countPlural=few": "новых слова",
+				"countPlural=many": "новых слов",
+				"countPlural=*": "нового слова"
+			}
+		}
+	],
+	"time_hours": "{count} ч",
+	"time_minutes": "{count} мин",
+	"interval_h": "{value} ч",
+	"interval_d": "{value} дн",
+	"interval_mo": "{value} мес",
+	"interval_y": "{value} г",
+	"pos_noun": "существительное",
+	"pos_verb": "глагол",
+	"pos_adjective": "прилагательное",
+	"pos_adverb": "наречие",
+	"register_neutral": "нейтральный",
+	"register_formal": "формальный",
+	"register_informal": "разговорный",
+	"register_slang": "сленг",
+	"block_translations": "Переводы",
+	"block_definition": "Определение",
+	"block_examples": "Примеры",
+	"block_collocations": "Словосочетания",
+	"block_similar": "Похожие слова",
+	"block_inline_translations": "переводы",
+	"block_inline_definition": "определение",
+	"block_inline_examples": "примеры",
+	"block_inline_collocations": "словосочетания",
+	"block_inline_similar": "похожие слова",
+	"pos_chip_noun": "Сущ.",
+	"pos_chip_verb": "Глагол",
+	"pos_chip_adjective": "Прил.",
+	"pos_chip_adverb": "Нареч.",
+	"register_chip_neutral": "Нейтральный",
+	"register_chip_formal": "Формальный",
+	"register_chip_informal": "Разговорный",
+	"register_chip_slang": "Сленг",
+	"sort_freq": "По частотности",
+	"sort_alpha": "А–Я",
+	"sort_random": "Случайно",
+	"template_summary_word": "слово",
+	"template_summary_tap": "тап: {block}",
+	"month_short_1": "янв",
+	"month_short_2": "фев",
+	"month_short_3": "мар",
+	"month_short_4": "апр",
+	"month_short_5": "мая",
+	"month_short_6": "июн",
+	"month_short_7": "июл",
+	"month_short_8": "авг",
+	"month_short_9": "сен",
+	"month_short_10": "окт",
+	"month_short_11": "ноя",
+	"month_short_12": "дек",
+	"weekday_short_0": "Вс",
+	"weekday_short_1": "Пн",
+	"weekday_short_2": "Вт",
+	"weekday_short_3": "Ср",
+	"weekday_short_4": "Чт",
+	"weekday_short_5": "Пт",
+	"weekday_short_6": "Сб",
+	"date_short": "{day} {month}",
+	"date_with_weekday": "{weekday}, {date}",
+	"day_fact_goal_done": "цель ✓",
+	"day_fact_to_goal": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "до цели {count} слово",
+				"countPlural=few": "до цели {count} слова",
+				"countPlural=many": "до цели {count} слов",
+				"countPlural=*": "до цели {count} слова"
+			}
+		}
+	],
+	"day_fact_goal_missed": "цель не выполнена",
+	"day_fact_in_streak": "в стрике",
+	"all_in_streak_from_start": "С первого занятия — ни одного пропуска",
+	"all_in_streak_visible": "Все дни на календаре — в стрике"
 }

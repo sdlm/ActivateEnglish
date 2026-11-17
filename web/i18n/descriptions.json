@@ -4,5 +4,332 @@
 	},
 	"boot_retry": {
 		"where": "Boot screen, shown when the dictionary download failed and is being retried."
+	},
+	"words_count": {
+		"where": "A number of words with the noun in the right plural form, as a standalone line or part of a longer line: «3 words». Used on the «Добавить» result count, the filter sheet button, the calendar facts, the queue screen.",
+		"params": {
+			"count": "A whole number."
+		}
+	},
+	"days_count": {
+		"where": "A number of days with the noun in the right plural form: «3 days». The streak in settings and in the session summary.",
+		"params": {
+			"count": "A whole number."
+		}
+	},
+	"words_noun": {
+		"where": "Only the noun «word» in the plural form that agrees with the number shown next to it in bold: «still 3 [words] to the streak». The number is not part of the text.",
+		"params": {
+			"count": "The number shown next to the noun; it only picks the plural form."
+		}
+	},
+	"streak_days_in_a_row": {
+		"where": "Caption next to the big streak number on the statistics screen: «days in a row». The number is shown separately, to the left.",
+		"params": {
+			"count": "The streak length shown next to this caption; it only picks the plural form."
+		}
+	},
+	"stats_days_of_practice": {
+		"where": "Caption under the number of days with any activity in the statistics tiles: «days of practice». The number is shown separately, above.",
+		"params": {
+			"count": "The number shown above this caption; it only picks the plural form."
+		}
+	},
+	"summary_words_reviewed": {
+		"where": "Caption under the number of reviewed words in the session summary: «words reviewed». The number is shown separately, above.",
+		"params": {
+			"count": "The number shown above this caption; it only picks the plural form."
+		}
+	},
+	"summary_words_new": {
+		"where": "Caption under the number of new words in the session summary: «new words». The number is shown separately, above.",
+		"params": {
+			"count": "The number shown above this caption; it only picks the plural form."
+		}
+	},
+	"time_hours": {
+		"where": "Total time in the app, from one hour up: «23 h».",
+		"params": {
+			"count": "Whole hours."
+		},
+		"maxLength": 8
+	},
+	"time_minutes": {
+		"where": "Time in minutes: «45 min». Statistics tiles and the day rows of the calendar.",
+		"params": {
+			"count": "Whole minutes."
+		},
+		"maxLength": 8
+	},
+	"interval_h": {
+		"where": "A repetition interval in hours: «3 h».",
+		"params": {
+			"value": "The interval number; may have one decimal in the language’s own decimal separator, e.g. 1,5."
+		},
+		"maxLength": 8
+	},
+	"interval_d": {
+		"where": "A repetition interval in days: «3 d».",
+		"params": {
+			"value": "The interval number; may have one decimal in the language’s own decimal separator, e.g. 1,5."
+		},
+		"maxLength": 8
+	},
+	"interval_mo": {
+		"where": "A repetition interval in months: «1.5 mo».",
+		"params": {
+			"value": "The interval number; may have one decimal in the language’s own decimal separator, e.g. 1,5."
+		},
+		"maxLength": 8
+	},
+	"interval_y": {
+		"where": "A repetition interval in years: «1.1 y».",
+		"params": {
+			"value": "The interval number; may have one decimal in the language’s own decimal separator, e.g. 1,5."
+		},
+		"maxLength": 8
+	},
+	"pos_noun": {
+		"where": "Part of speech «noun» as a tag on the word card and in the Cloze hint, lower case.",
+		"maxLength": 20
+	},
+	"pos_verb": {
+		"where": "Part of speech «verb» as a tag on the word card and in the Cloze hint, lower case.",
+		"maxLength": 8
+	},
+	"pos_adjective": {
+		"where": "Part of speech «adjective» as a tag on the word card and in the Cloze hint, lower case.",
+		"maxLength": 19
+	},
+	"pos_adverb": {
+		"where": "Part of speech «adverb» as a tag on the word card and in the Cloze hint, lower case.",
+		"maxLength": 10
+	},
+	"register_neutral": {
+		"where": "Register «neutral» as a tag on the word card and in the Cloze hint, lower case.",
+		"maxLength": 15
+	},
+	"register_formal": {
+		"where": "Register «formal» as a tag on the word card and in the Cloze hint, lower case.",
+		"maxLength": 13
+	},
+	"register_informal": {
+		"where": "Register «informal» as a tag on the word card and in the Cloze hint, lower case.",
+		"maxLength": 15
+	},
+	"register_slang": {
+		"where": "Register «slang» as a tag on the word card and in the Cloze hint, lower case.",
+		"maxLength": 8
+	},
+	"block_translations": {
+		"where": "Title of the «translations» block on the word card and in the card template editor.",
+		"maxLength": 11
+	},
+	"block_definition": {
+		"where": "Title of the «definition» block on the word card and in the card template editor.",
+		"maxLength": 15
+	},
+	"block_examples": {
+		"where": "Title of the «examples» block on the word card and in the card template editor.",
+		"maxLength": 10
+	},
+	"block_collocations": {
+		"where": "Title of the «collocations» block on the word card and in the card template editor.",
+		"maxLength": 19
+	},
+	"block_similar": {
+		"where": "Title of the «similar» block on the word card and in the card template editor.",
+		"maxLength": 17
+	},
+	"block_inline_translations": {
+		"where": "Name of the «translations» block inside a sentence («tap to show …», the template summary), so lower case where the language has case.",
+		"maxLength": 11
+	},
+	"block_inline_definition": {
+		"where": "Name of the «definition» block inside a sentence («tap to show …», the template summary), so lower case where the language has case.",
+		"maxLength": 15
+	},
+	"block_inline_examples": {
+		"where": "Name of the «examples» block inside a sentence («tap to show …», the template summary), so lower case where the language has case.",
+		"maxLength": 10
+	},
+	"block_inline_collocations": {
+		"where": "Name of the «collocations» block inside a sentence («tap to show …», the template summary), so lower case where the language has case.",
+		"maxLength": 19
+	},
+	"block_inline_similar": {
+		"where": "Name of the «similar» block inside a sentence («tap to show …», the template summary), so lower case where the language has case.",
+		"maxLength": 17
+	},
+	"pos_chip_noun": {
+		"where": "Part-of-speech «noun» as a filter chip or button on the «Добавить» screen; short, may be abbreviated.",
+		"maxLength": 8
+	},
+	"pos_chip_verb": {
+		"where": "Part-of-speech «verb» as a filter chip or button on the «Добавить» screen; short, may be abbreviated.",
+		"maxLength": 8
+	},
+	"pos_chip_adjective": {
+		"where": "Part-of-speech «adjective» as a filter chip or button on the «Добавить» screen; short, may be abbreviated.",
+		"maxLength": 8
+	},
+	"pos_chip_adverb": {
+		"where": "Part-of-speech «adverb» as a filter chip or button on the «Добавить» screen; short, may be abbreviated.",
+		"maxLength": 8
+	},
+	"register_chip_neutral": {
+		"where": "Register «neutral» as a filter button in the «Добавить» filter sheet.",
+		"maxLength": 15
+	},
+	"register_chip_formal": {
+		"where": "Register «formal» as a filter button in the «Добавить» filter sheet.",
+		"maxLength": 13
+	},
+	"register_chip_informal": {
+		"where": "Register «informal» as a filter button in the «Добавить» filter sheet.",
+		"maxLength": 15
+	},
+	"register_chip_slang": {
+		"where": "Register «slang» as a filter button in the «Добавить» filter sheet.",
+		"maxLength": 8
+	},
+	"sort_freq": {
+		"where": "Sort order «by frequency» in the «Добавить» filter sheet.",
+		"maxLength": 19
+	},
+	"sort_alpha": {
+		"where": "Sort order «alphabetical» in the «Добавить» filter sheet; the first and last letters of the alphabet.",
+		"maxLength": 8
+	},
+	"sort_random": {
+		"where": "Sort order «random» in the «Добавить» filter sheet.",
+		"maxLength": 11
+	},
+	"template_summary_word": {
+		"where": "First item of the card template summary: the headword itself, lower case.",
+		"maxLength": 8
+	},
+	"template_summary_tap": {
+		"where": "Item of the card template summary for a block that opens on tap: «tap: examples».",
+		"params": {
+			"block": "The block name inside a sentence (block_inline_*)."
+		},
+		"maxLength": 8
+	},
+	"month_short_1": {
+		"where": "Short name of month 1 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"maxLength": 8
+	},
+	"month_short_2": {
+		"where": "Short name of month 2 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"maxLength": 8
+	},
+	"month_short_3": {
+		"where": "Short name of month 3 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"maxLength": 8
+	},
+	"month_short_4": {
+		"where": "Short name of month 4 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"maxLength": 8
+	},
+	"month_short_5": {
+		"where": "Short name of month 5 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"maxLength": 8
+	},
+	"month_short_6": {
+		"where": "Short name of month 6 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"maxLength": 8
+	},
+	"month_short_7": {
+		"where": "Short name of month 7 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"maxLength": 8
+	},
+	"month_short_8": {
+		"where": "Short name of month 8 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"maxLength": 8
+	},
+	"month_short_9": {
+		"where": "Short name of month 9 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"maxLength": 8
+	},
+	"month_short_10": {
+		"where": "Short name of month 10 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"maxLength": 8
+	},
+	"month_short_11": {
+		"where": "Short name of month 11 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"maxLength": 8
+	},
+	"month_short_12": {
+		"where": "Short name of month 12 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"maxLength": 8
+	},
+	"weekday_short_0": {
+		"where": "Short name of Sunday in the activity calendar.",
+		"maxLength": 8
+	},
+	"weekday_short_1": {
+		"where": "Short name of Monday in the activity calendar.",
+		"maxLength": 8
+	},
+	"weekday_short_2": {
+		"where": "Short name of Tuesday in the activity calendar.",
+		"maxLength": 8
+	},
+	"weekday_short_3": {
+		"where": "Short name of Wednesday in the activity calendar.",
+		"maxLength": 8
+	},
+	"weekday_short_4": {
+		"where": "Short name of Thursday in the activity calendar.",
+		"maxLength": 8
+	},
+	"weekday_short_5": {
+		"where": "Short name of Friday in the activity calendar.",
+		"maxLength": 8
+	},
+	"weekday_short_6": {
+		"where": "Short name of Saturday in the activity calendar.",
+		"maxLength": 8
+	},
+	"date_short": {
+		"where": "A date without a year: «12 oct». Row labels of the activity calendar.",
+		"params": {
+			"day": "Day of the month.",
+			"month": "Short month name (month_short_*)."
+		}
+	},
+	"date_with_weekday": {
+		"where": "The tapped calendar day: «Sat, 24 oct».",
+		"params": {
+			"weekday": "Short weekday name (weekday_short_*).",
+			"date": "A short date (date_short)."
+		}
+	},
+	"day_fact_goal_done": {
+		"where": "Fact under the activity calendar: the day goal was reached.",
+		"maxLength": 8
+	},
+	"day_fact_to_goal": {
+		"where": "Fact under the activity calendar for today: how many words are left to reach the day goal.",
+		"params": {
+			"count": "A whole number."
+		}
+	},
+	"day_fact_goal_missed": {
+		"where": "Fact under the activity calendar: the day goal was not reached.",
+		"maxLength": 23
+	},
+	"day_fact_in_streak": {
+		"where": "Fact under the activity calendar: the day belongs to the streak.",
+		"maxLength": 11
+	},
+	"all_in_streak_from_start": {
+		"where": "Line over the activity calendar when every day since the first lesson is in the streak.",
+		"maxLength": 50
+	},
+	"all_in_streak_visible": {
+		"where": "Line over the activity calendar when every day shown on the calendar is in the streak.",
+		"maxLength": 41
 	}
 }

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { levelsLabel, posLabel } from './labels';
+import { blockInline, blockLabel, levelsLabel, posChip, posChipValue, posLabel, registerChip, registerLabel, sortLabel } from './labels';
 
 describe('levelsLabel', () => {
 	test.each([
@@ -14,10 +14,31 @@ describe('levelsLabel', () => {
 	});
 });
 
-describe('posLabel', () => {
+describe('posChipValue', () => {
 	test('none, one, several', () => {
-		expect(posLabel([])).toBeNull();
-		expect(posLabel(['verb'])).toBe('Глагол');
-		expect(posLabel(['noun', 'verb', 'adverb'])).toBe('Сущ. +2');
+		expect(posChipValue([])).toBeNull();
+		expect(posChipValue(['verb'])).toBe('Глагол');
+		expect(posChipValue(['noun', 'verb', 'adverb'])).toBe('Сущ. +2');
+	});
+});
+
+describe('labels are functions of the current language', () => {
+	test('part of speech and register', () => {
+		expect(posLabel('noun')).toBe('существительное');
+		expect(posLabel('adverb')).toBe('наречие');
+		expect(registerLabel('informal')).toBe('разговорный');
+		expect(posChip('adjective')).toBe('Прил.');
+		expect(registerChip('slang')).toBe('Сленг');
+	});
+
+	test('blocks, and the same block inside a sentence', () => {
+		expect(blockLabel('translations')).toBe('Переводы');
+		expect(blockLabel('similar')).toBe('Похожие слова');
+		expect(blockInline('translations')).toBe('переводы');
+		expect(blockInline('similar')).toBe('похожие слова');
+	});
+
+	test('sort order', () => {
+		expect([sortLabel('freq'), sortLabel('alpha'), sortLabel('random')]).toEqual(['По частотности', 'А–Я', 'Случайно']);
 	});
 });

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { plural, WORD_FORMS } from '$lib/format';
+	import { m } from '$lib/paraglide/messages';
 	import { streakInfo } from '$lib/domain/streak';
 	import { dayKey } from '$lib/domain/time';
 	import { app } from '$lib/state/store.svelte';
@@ -19,7 +19,7 @@
 </script>
 
 {#if !info.goalReachedToday}
-	<div class="goal">🔥 ещё <b>{info.remainingToday}</b> {plural(info.remainingToday, WORD_FORMS)} до стрика</div>
+	<div class="goal">🔥 ещё <b>{info.remainingToday}</b> {m.words_noun({ count: info.remainingToday })} до стрика</div>
 {:else if greetingVisible()}
 	<div class="goal done">🔥 Стрик на сегодня засчитан</div>
 {/if}

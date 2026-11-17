@@ -1,4 +1,5 @@
-import { BLOCK_LABEL } from '$lib/content/labels';
+import { blockInline } from '$lib/content/labels';
+import { m } from '$lib/paraglide/messages';
 import { defaultSettings, type BlockId, type BlockMode, type TemplateBlock } from './schema';
 
 const MODES: BlockMode[] = ['shown', 'tap', 'off'];
@@ -57,11 +58,11 @@ export function moveBlock(t: TemplateBlock[], from: number, to: number): Templat
 	return out;
 }
 
-const name = (b: TemplateBlock) => BLOCK_LABEL[b.id].toLowerCase();
+const name = (b: TemplateBlock) => blockInline(b.id);
 
 /** «слово + примеры → тап: переводы → тап: определение» */
 export function templatePreview(t: TemplateBlock[]): string {
 	const shown = t.filter((b) => b.mode === 'shown').map(name);
-	const tap = t.filter((b) => b.mode === 'tap').map((b) => `тап: ${name(b)}`);
-	return [['слово', ...shown].join(' + '), ...tap].join(' → ');
+	const tap = t.filter((b) => b.mode === 'tap').map((b) => m.template_summary_tap({ block: name(b) }));
+	return [[m.template_summary_word(), ...shown].join(' + '), ...tap].join(' → ');
 }

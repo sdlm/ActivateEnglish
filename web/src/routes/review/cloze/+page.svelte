@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { clozeSummary } from '$lib/domain/cloze-session';
-	import { formatDuration, plural } from '$lib/format';
+	import { formatDuration } from '$lib/format';
+	import { m } from '$lib/paraglide/messages';
 	import { cloze, dueClozeWords, ensureClozeSession, finishClozeSession, syncClozeView } from '$lib/state/cloze.svelte';
 	import { app } from '$lib/state/store.svelte';
 	import { hideTabBarWhile } from '$lib/state/ui.svelte';
@@ -29,9 +30,9 @@
 		if (!session) return [];
 		const s = clozeSummary(session);
 		return [
-			{ value: String(s.reviewed), label: plural(s.reviewed, ['слово повторено', 'слова повторено', 'слов повторено']) },
+			{ value: String(s.reviewed), label: m.summary_words_reviewed({ count: s.reviewed }) },
 			{ value: `${s.correct} / ${s.wrong}`, label: 'верно / неверно' },
-			{ value: String(s.fresh), label: plural(s.fresh, ['новое слово', 'новых слова', 'новых слов']) },
+			{ value: String(s.fresh), label: m.summary_words_new({ count: s.fresh }) },
 			{ value: formatDuration(s.elapsedMs), label: 'времени' }
 		];
 	});

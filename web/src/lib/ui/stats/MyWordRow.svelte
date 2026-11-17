@@ -3,6 +3,7 @@
 	import TextCursorInput from '@lucide/svelte/icons/text-cursor-input';
 	import type { Word } from '$lib/content/types';
 	import { formatInterval } from '$lib/domain/srs';
+	import { intervalText } from '$lib/format';
 	import { isSolid, type Mode } from '$lib/domain/stats';
 	import type { LearningEntry } from '$lib/domain/types';
 	import { go, href } from '$lib/nav';
@@ -32,8 +33,8 @@
 		{@const p = entry[m.mode]}
 		<span class="pill" class:ok={isSolid(entry, m.mode)}>
 			<m.icon size={12} strokeWidth={2.2} />
-			<span aria-hidden="true">{p ? formatInterval(p.intervalMs) : '—'}</span>
-			<span class="sr-only">{m.label}: {p ? formatInterval(p.intervalMs) : 'ещё не повторялось'}</span>
+			<span aria-hidden="true">{p ? intervalText(formatInterval(p.intervalMs)) : '—'}</span>
+			<span class="sr-only">{m.label}: {p ? intervalText(formatInterval(p.intervalMs)) : 'ещё не повторялось'}</span>
 		</span>
 	{/each}
 </a>

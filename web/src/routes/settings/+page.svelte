@@ -8,7 +8,7 @@
 	import Timer from '@lucide/svelte/icons/timer';
 	import { streakInfo } from '$lib/domain/streak';
 	import { dayKey } from '$lib/domain/time';
-	import { DAY_FORMS, plural } from '$lib/format';
+	import { daysCount } from '$lib/format';
 	import { href } from '$lib/nav';
 	import type { Theme } from '$lib/state/schema';
 	import { app, resetDemo } from '$lib/state/store.svelte';
@@ -34,7 +34,7 @@
 <main class="page grouped">
 	<LargeTitle title="Настройки" />
 	<Group>
-		<ListRow icon={Flame} tone="warning" label="Статистика" value="{streak} {plural(streak, DAY_FORMS)}" href={href('/settings/stats')} />
+		<ListRow icon={Flame} tone="warning" label="Статистика" value={daysCount(streak)} href={href('/settings/stats')} />
 	</Group>
 	<Group label="Занятия">
 		<ListRow icon={Target} tone="danger" label="Цель на день" note="Слов в день для стрика, оба режима">
