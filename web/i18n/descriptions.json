@@ -149,11 +149,11 @@
 	},
 	"block_inline_collocations": {
 		"where": "Name of the «collocations» block inside a sentence («tap to show …», the template summary), so lower case where the language has case.",
-		"maxLength": 19
+		"maxLength": 14
 	},
 	"block_inline_similar": {
 		"where": "Name of the «similar» block inside a sentence («tap to show …», the template summary), so lower case where the language has case.",
-		"maxLength": 17
+		"maxLength": 16
 	},
 	"pos_chip_noun": {
 		"where": "Part-of-speech «noun» as a filter chip or button on the «Добавить» screen; short, may be abbreviated.",
@@ -211,51 +211,51 @@
 		"maxLength": 8
 	},
 	"month_short_1": {
-		"where": "Short name of month 1 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"where": "Short name of month 1 in the activity calendar dates, in the form that goes after a day number («12 oct»). Part of a calendar row label that has about 38 px at 375 px: short, a bare number is fine («10» with the date «12/10»).",
 		"maxLength": 8
 	},
 	"month_short_2": {
-		"where": "Short name of month 2 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"where": "Short name of month 2 in the activity calendar dates, in the form that goes after a day number («12 oct»). Part of a calendar row label that has about 38 px at 375 px: short, a bare number is fine («10» with the date «12/10»).",
 		"maxLength": 8
 	},
 	"month_short_3": {
-		"where": "Short name of month 3 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"where": "Short name of month 3 in the activity calendar dates, in the form that goes after a day number («12 oct»). Part of a calendar row label that has about 38 px at 375 px: short, a bare number is fine («10» with the date «12/10»).",
 		"maxLength": 8
 	},
 	"month_short_4": {
-		"where": "Short name of month 4 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"where": "Short name of month 4 in the activity calendar dates, in the form that goes after a day number («12 oct»). Part of a calendar row label that has about 38 px at 375 px: short, a bare number is fine («10» with the date «12/10»).",
 		"maxLength": 8
 	},
 	"month_short_5": {
-		"where": "Short name of month 5 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"where": "Short name of month 5 in the activity calendar dates, in the form that goes after a day number («12 oct»). Part of a calendar row label that has about 38 px at 375 px: short, a bare number is fine («10» with the date «12/10»).",
 		"maxLength": 8
 	},
 	"month_short_6": {
-		"where": "Short name of month 6 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"where": "Short name of month 6 in the activity calendar dates, in the form that goes after a day number («12 oct»). Part of a calendar row label that has about 38 px at 375 px: short, a bare number is fine («10» with the date «12/10»).",
 		"maxLength": 8
 	},
 	"month_short_7": {
-		"where": "Short name of month 7 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"where": "Short name of month 7 in the activity calendar dates, in the form that goes after a day number («12 oct»). Part of a calendar row label that has about 38 px at 375 px: short, a bare number is fine («10» with the date «12/10»).",
 		"maxLength": 8
 	},
 	"month_short_8": {
-		"where": "Short name of month 8 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"where": "Short name of month 8 in the activity calendar dates, in the form that goes after a day number («12 oct»). Part of a calendar row label that has about 38 px at 375 px: short, a bare number is fine («10» with the date «12/10»).",
 		"maxLength": 8
 	},
 	"month_short_9": {
-		"where": "Short name of month 9 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"where": "Short name of month 9 in the activity calendar dates, in the form that goes after a day number («12 oct»). Part of a calendar row label that has about 38 px at 375 px: short, a bare number is fine («10» with the date «12/10»).",
 		"maxLength": 8
 	},
 	"month_short_10": {
-		"where": "Short name of month 10 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"where": "Short name of month 10 in the activity calendar dates, in the form that goes after a day number («12 oct»). Part of a calendar row label that has about 38 px at 375 px: short, a bare number is fine («10» with the date «12/10»).",
 		"maxLength": 8
 	},
 	"month_short_11": {
-		"where": "Short name of month 11 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"where": "Short name of month 11 in the activity calendar dates, in the form that goes after a day number («12 oct»). Part of a calendar row label that has about 38 px at 375 px: short, a bare number is fine («10» with the date «12/10»).",
 		"maxLength": 8
 	},
 	"month_short_12": {
-		"where": "Short name of month 12 in the activity calendar dates, in the form that goes after a day number («12 oct»).",
+		"where": "Short name of month 12 in the activity calendar dates, in the form that goes after a day number («12 oct»). Part of a calendar row label that has about 38 px at 375 px: short, a bare number is fine («10» with the date «12/10»).",
 		"maxLength": 8
 	},
 	"weekday_short_0": {
@@ -287,7 +287,7 @@
 		"maxLength": 8
 	},
 	"date_short": {
-		"where": "A date without a year: «12 oct». Row labels of the activity calendar.",
+		"where": "A date without a year: «12 oct». Row labels of the activity calendar. The row label column of the activity calendar is about 38 px wide at 375 px and the label is one line (a form like «12 thg 10» does not fit): keep the date short, with a numeric month where the language allows it («12/10»).",
 		"params": {
 			"day": "Day of the month.",
 			"month": "Short month name (month_short_*)."

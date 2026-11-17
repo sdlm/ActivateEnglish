@@ -151,7 +151,7 @@
 	},
 	"block_collocations": {
 		"ru": "Словосочетания",
-		"note": "block_collocations. Title of the block. block_inline_collocations («словосочетания») is the lower-case form.",
+		"note": "block_collocations. Title of the block. block_inline_collocations («словосочетания») is the lower-case form. Some languages use deliberately short names here: the title shares ~92 px with the 3-option control in the template editor at 375 px.",
 		"hi": "शब्द-युग्म",
 		"id": "Kolokasi",
 		"es": "Expresiones",
@@ -161,7 +161,7 @@
 	},
 	"block_similar": {
 		"ru": "Похожие слова",
-		"note": "block_similar. Title of the block. block_inline_similar («похожие слова») is the lower-case form.",
+		"note": "block_similar. Title of the block. block_inline_similar («похожие слова») is the lower-case form. Some languages use deliberately short names here: the title shares ~92 px with the 3-option control in the template editor at 375 px.",
 		"hi": "मिलते-जुलते शब्द",
 		"id": "Kata mirip",
 		"es": "Similares",
