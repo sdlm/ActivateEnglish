@@ -58,6 +58,14 @@ describe('checkCatalog', () => {
 		expect(checkCatalog({ words_count: ruPlural }, { words_count: id }, 'id')).toEqual(['words_count: extra plural category one']);
 	});
 
+	// `one` is optional for vi: ICU 78 (CI) has only `other`, ICU 79 has `one` too.
+	test('vi passes with only other, or with one and other, and rejects few', () => {
+		const vi = (match: Record<string, string>) => checkCatalog({ words_count: ruPlural }, { words_count: plural(match) }, 'vi');
+		expect(vi({ 'countPlural=*': '{count} từ' })).toEqual([]);
+		expect(vi({ 'countPlural=one': '{count} từ', 'countPlural=*': '{count} từ' })).toEqual([]);
+		expect(vi({ 'countPlural=few': '{count} từ', 'countPlural=*': '{count} từ' })).toEqual(['words_count: extra plural category few']);
+	});
+
 	test('a single-category language may use a plain string for a plural message', () => {
 		expect(checkCatalog({ words_count: ruPlural }, { words_count: '{count} kata' }, 'id')).toEqual([]);
 	});
@@ -79,6 +87,12 @@ describe('checkCatalog', () => {
 			}
 		];
 		expect(checkCatalog({ k: exact }, { k: exact }, 'ru')).toEqual([]);
+	});
+
+	test('a message of an unsupported shape', () => {
+		expect(checkCatalog({ x: 'Да' }, { x: 42 }, 'es')).toEqual(['x: unsupported message format']);
+		expect(checkCatalog({ x: 'Да' }, { x: [{ match: { '*': 1 } }] }, 'es')).toEqual(['x: unsupported message format']);
+		expect(checkCatalog({ x: 7 }, { x: 'Sí' }, 'es')).toEqual(['x: unsupported message format in ru']);
 	});
 
 	test('an empty string', () => {

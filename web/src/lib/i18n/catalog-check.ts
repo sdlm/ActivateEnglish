@@ -10,10 +10,16 @@ export type Descriptions = Record<string, { where: string; params?: Record<strin
 const HINDI_LATIN = ['VocabRoutine', 'Cloze', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 /** The Cyrillic block, written as an escape so that this file passes the no-Cyrillic guard. */
-const CYRILLIC = /[Ѐ-ӿ]/;
+const CYRILLIC = /[\u0400-\u04FF]/;
 /** `{name}`, `{count: number}`, markup `{#b}`: everything in braces. */
 const BRACES = /\{[^}]*\}/g;
 const PLACEHOLDER = /\{\s*([A-Za-z_$][\w$]*)/g;
+
+/**
+ * Plural categories that ICU data disagrees on between engines, so a catalog may include them but need not.
+ * `vi` is `['other']` in ICU 78 (Node 24, CI) and `['one','other']` in ICU 79 (Node 26, newer browsers).
+ */
+const OPTIONAL_PLURALS: Partial<Record<Locale, string[]>> = { vi: ['one'] };
 
 type Variant = { text: string; match: Record<string, string> };
 type Parsed = { variants: Variant[]; pluralSelectors: string[] };
@@ -93,9 +99,12 @@ function checkMessage(key: string, ruMessage: unknown, message: unknown, locale:
 	if (ru.pluralSelectors.length === 0) {
 		if (parsed.pluralSelectors.length > 0) errors.push(`${key}: unexpected plural`);
 	} else {
-		const need = new Intl.PluralRules(locale).resolvedOptions().pluralCategories as string[];
+		const optional = OPTIONAL_PLURALS[locale] ?? [];
+		const intl = new Intl.PluralRules(locale).resolvedOptions().pluralCategories as string[];
+		const need = intl.filter((c) => !optional.includes(c));
+		const allowed = [...new Set([...intl, ...optional])];
 		for (const c of need) if (!have.includes(c)) errors.push(`${key}: missing plural category ${c}`);
-		for (const c of have) if (!need.includes(c)) errors.push(`${key}: extra plural category ${c}`);
+		for (const c of have) if (!allowed.includes(c)) errors.push(`${key}: extra plural category ${c}`);
 	}
 
 	const texts = parsed.variants.map((v) => v.text);
