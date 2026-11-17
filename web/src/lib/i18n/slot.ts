@@ -5,8 +5,11 @@
  */
 export const SLOT = '';
 
-/** Text before and after the slot; the whole text and '' when the translation has no slot. */
+/**
+ * Text before and after the slot; the whole text and '' when the translation has no slot.
+ * A translation that repeats the placeholder still has one slot: the later ones are dropped.
+ */
 export function aroundSlot(text: string): [before: string, after: string] {
 	const i = text.indexOf(SLOT);
-	return i < 0 ? [text, ''] : [text.slice(0, i), text.slice(i + 1)];
+	return i < 0 ? [text, ''] : [text.slice(0, i), text.slice(i + SLOT.length).replaceAll(SLOT, '')];
 }

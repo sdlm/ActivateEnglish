@@ -392,5 +392,71 @@
 	"cloze_choice_wrong": "{choice} — неверно",
 	"cloze_onboarding_note": "Можно поменять в любой момент: ⚙︎ в сессии или «Настройки › Cloze».",
 	"cloze_start": "Начать",
-	"word_not_found": "Слово не найдено"
+	"word_not_found": "Слово не найдено",
+	"add_title": "Добавить",
+	"add_empty": "Ничего не найдено",
+	"add_count_added": [
+		{
+			"declarations": [
+				"input count",
+				"input added",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} слово\u00a0· добавлено {added}",
+				"countPlural=few": "{count} слова\u00a0· добавлено {added}",
+				"countPlural=many": "{count} слов\u00a0· добавлено {added}",
+				"countPlural=*": "{count} слова\u00a0· добавлено {added}"
+			}
+		}
+	],
+	"add_word_card_label": "Карточка {word}",
+	"add_search_open": "Поиск",
+	"filter_levels": "Уровень",
+	"filter_pos": "Часть речи",
+	"filter_all_open": "Все фильтры",
+	"filter_title_all": "Фильтры",
+	"filter_multi_hint": "Можно выбрать несколько",
+	"filter_register": "Регистр",
+	"filter_only_new": "Только новые слова",
+	"filter_sort": "Сортировка",
+	"filter_show": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "Показать {count} слово",
+				"countPlural=few": "Показать {count} слова",
+				"countPlural=many": "Показать {count} слов",
+				"countPlural=*": "Показать {count} слова"
+			}
+		}
+	],
+	"sheet_reset": "Сбросить",
+	"search_close": "Закрыть поиск",
+	"search_placeholder": "Слово",
+	"search_label": "Поиск слова",
+	"search_clear": "Очистить",
+	"stepper_less": "Меньше",
+	"stepper_more": "Больше",
+	"link_opens_new_tab": "(откроется в новой вкладке)",
+	"learn_add": "Учить",
+	"learn_in_progress": "✓ В изучении · убрать",
+	"word_back_add": "Добавить",
+	"word_back_my_words": "Мои слова",
+	"word_template_label": "Шаблон карточки",
+	"tab_add": "Добавить",
+	"tab_forward": "Слово → перевод",
+	"tab_cloze": "Cloze → слово",
+	"tab_settings": "Настройки",
+	"settings_language": "Язык",
+	"language_title": "Язык"
 }

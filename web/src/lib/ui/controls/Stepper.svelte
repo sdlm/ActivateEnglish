@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { m } from '$lib/paraglide/messages';
 	import { stepValue } from './step';
 
 	let {
@@ -24,9 +25,9 @@
 </script>
 
 <div class="stepper" role="group" aria-label={label}>
-	<button type="button" aria-label="Меньше" aria-disabled={value <= min} onclick={() => change(-step)}>−</button>
+	<button type="button" aria-label={m.stepper_less()} aria-disabled={value <= min} onclick={() => change(-step)}>−</button>
 	<span class="value" aria-live="polite">{format(value)}</span>
-	<button type="button" aria-label="Больше" aria-disabled={value >= max} onclick={() => change(step)}>+</button>
+	<button type="button" aria-label={m.stepper_more()} aria-disabled={value >= max} onclick={() => change(step)}>+</button>
 </div>
 
 <style>

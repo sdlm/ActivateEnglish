@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { wordById } from '$lib/content';
 	import { href } from '$lib/nav';
+	import { m } from '$lib/paraglide/messages';
 	import { toggleWord } from '$lib/state/search.svelte';
 	import { toggleLearning } from '$lib/state/store.svelte';
 	import LearnButton from '$lib/ui/card/LearnButton.svelte';
@@ -18,12 +19,12 @@
 
 <main class="page">
 	<NavBar
-		backLabel={fromMyWords ? 'Мои слова' : 'Добавить'}
+		backLabel={fromMyWords ? m.word_back_my_words() : m.word_back_add()}
 		fallback={fromMyWords ? '/settings/stats/words' : '/add'}
 		title={headerHidden ? (word?.word ?? '') : ''}
 	>
 		{#snippet right()}
-			<a href={href(`/word/${page.params.id}/template`)} aria-label="Шаблон карточки"><Settings size={20} /></a>
+			<a href={href(`/word/${page.params.id}/template`)} aria-label={m.word_template_label()}><Settings size={20} /></a>
 		{/snippet}
 	</NavBar>
 	{#if word}
@@ -31,6 +32,6 @@
 		<!-- From «Добавить» it goes through the search state, so the word stays in that list on return. -->
 		<LearnButton wordId={word.id} onToggle={() => (fromMyWords ? toggleLearning(word.id) : toggleWord(word.id))} />
 	{:else}
-		<p>Слово не найдено</p>
+		<p>{m.word_not_found()}</p>
 	{/if}
 </main>

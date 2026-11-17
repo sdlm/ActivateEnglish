@@ -2,6 +2,7 @@
 	import type { Component, Snippet } from 'svelte';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import ExternalLink from '@lucide/svelte/icons/external-link';
+	import { m } from '$lib/paraglide/messages';
 
 	let {
 		label,
@@ -11,6 +12,7 @@
 		tone = 'plain',
 		href,
 		external = false,
+		onclick,
 		children
 	}: {
 		label: string;
@@ -24,6 +26,8 @@
 		/** A link row with › (or ↗ when `external`); otherwise `children` is the control on the right. */
 		href?: string;
 		external?: boolean;
+		/** A tappable row without a destination: `children` is what shows on the right, e.g. a checkmark. */
+		onclick?: () => void;
 		children?: Snippet;
 	} = $props();
 </script>
@@ -32,7 +36,7 @@
 	{#if Icon}<span class="icon {tone}"><Icon size={16} /></span>{/if}
 	<span class="text">
 		{label}
-		{#if external}<span class="sr-only">(откроется в новой вкладке)</span>{/if}
+		{#if external}<span class="sr-only">{m.link_opens_new_tab()}</span>{/if}
 		{#if note}<small>{note}</small>{/if}
 	</span>
 	{#if value}<span class="value">{value}</span>{/if}
@@ -48,6 +52,8 @@
 	<a class="row" class:external {href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
 		{@render body()}
 	</a>
+{:else if onclick}
+	<button type="button" class="row action" {onclick}>{@render body()}</button>
 {:else}
 	<div class="row">{@render body()}</div>
 {/if}
@@ -61,7 +67,13 @@
 		padding: 8px 12px 8px 16px;
 		color: var(--text);
 	}
-	a.row:active {
+	.action {
+		width: 100%;
+		text-align: left;
+		touch-action: manipulation;
+	}
+	a.row:active,
+	.action:active {
 		background: var(--surface-2);
 	}
 	.external .text {

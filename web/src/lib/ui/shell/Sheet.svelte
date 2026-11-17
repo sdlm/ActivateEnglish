@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
+	import { m } from '$lib/paraglide/messages';
 
 	let {
 		title,
@@ -91,7 +92,7 @@
 		<div class="grab"></div>
 		<div class="title">
 			<b>{title}</b>
-			{#if onReset}<button type="button" class="reset" onclick={onReset}>Сбросить</button>{/if}
+			{#if onReset}<button type="button" class="reset" onclick={onReset}>{m.sheet_reset()}</button>{/if}
 		</div>
 		{#if subtitle}<p class="sub">{subtitle}</p>{/if}
 	</div>

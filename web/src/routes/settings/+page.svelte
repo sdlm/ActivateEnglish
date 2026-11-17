@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Coffee from '@lucide/svelte/icons/coffee';
 	import Flame from '@lucide/svelte/icons/flame';
+	import Languages from '@lucide/svelte/icons/languages';
 	import LayoutList from '@lucide/svelte/icons/layout-list';
 	import SunMoon from '@lucide/svelte/icons/sun-moon';
 	import Target from '@lucide/svelte/icons/target';
@@ -9,6 +10,8 @@
 	import { streakInfo } from '$lib/domain/streak';
 	import { dayKey } from '$lib/domain/time';
 	import { daysCount } from '$lib/format';
+	import { locale } from '$lib/i18n/boot';
+	import { LOCALE_NAMES } from '$lib/i18n/locale';
 	import { href } from '$lib/nav';
 	import { m } from '$lib/paraglide/messages';
 	import type { Theme } from '$lib/state/schema';
@@ -57,6 +60,7 @@
 		<ListRow icon={SunMoon} label={m.settings_theme()}>
 			<Segmented compact label={m.settings_theme()} options={themes} bind:value={app.settings.theme} />
 		</ListRow>
+		<ListRow icon={Languages} label={m.settings_language()} value={LOCALE_NAMES[locale]} href={href('/settings/language')} />
 		<ListRow icon={Coffee} tone="warning" label={m.settings_support()} href="https://buymeacoffee.com/vocabroutine" external />
 	</Group>
 	<Group label={m.settings_group_prototype()}>

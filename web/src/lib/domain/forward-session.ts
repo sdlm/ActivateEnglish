@@ -57,7 +57,7 @@ export function gradeStep(s: ForwardSession, grade: ForwardGrade, now: number): 
 /** «Дальше» on «Новое слово» (recorded as an introduction) or on «Повтор» (not recorded). */
 export function passStep(s: ForwardSession, now: number): ForwardSession {
 	const [step, ...rest] = s.queue;
-	if (!step || step.kind === 'review') throw new Error('passStep: the current screen has no «Дальше»');
+	if (!step || step.kind === 'review') throw new Error('passStep: the current screen has no "Next" button');
 	return {
 		...s,
 		...touch(s, now),

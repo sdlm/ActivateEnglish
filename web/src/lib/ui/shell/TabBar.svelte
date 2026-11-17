@@ -4,14 +4,15 @@
 	import TextCursorInput from '@lucide/svelte/icons/text-cursor-input';
 	import Settings from '@lucide/svelte/icons/settings';
 	import { href } from '$lib/nav';
+	import { m } from '$lib/paraglide/messages';
 	import type { TabId } from '$lib/state/ui.svelte';
 
 	// Temporary icons until §9.1 of the UI spec is decided.
 	const tabs = [
-		{ id: 'add', path: '/add', icon: BookPlus, label: 'Добавить' },
-		{ id: 'forward', path: '/review/forward', icon: Layers, label: 'Слово → перевод' },
-		{ id: 'cloze', path: '/review/cloze', icon: TextCursorInput, label: 'Cloze → слово' },
-		{ id: 'settings', path: '/settings', icon: Settings, label: 'Настройки' }
+		{ id: 'add', path: '/add', icon: BookPlus, label: () => m.tab_add() },
+		{ id: 'forward', path: '/review/forward', icon: Layers, label: () => m.tab_forward() },
+		{ id: 'cloze', path: '/review/cloze', icon: TextCursorInput, label: () => m.tab_cloze() },
+		{ id: 'settings', path: '/settings', icon: Settings, label: () => m.tab_settings() }
 	] as const;
 
 	let { active, badges }: { active: TabId; badges: { forward: number; cloze: number } } = $props();
@@ -24,7 +25,7 @@
 <nav class="tabbar">
 	{#each tabs as tab (tab.id)}
 		{@const n = badge(tab.id)}
-		<a class="tab" class:act={active === tab.id} href={href(tab.path)} aria-label={tab.label}>
+		<a class="tab" class:act={active === tab.id} href={href(tab.path)} aria-label={tab.label()}>
 			<tab.icon size={22} strokeWidth={1.8} />
 			{#if n > 0}<span class="badge">{n}</span>{/if}
 		</a>

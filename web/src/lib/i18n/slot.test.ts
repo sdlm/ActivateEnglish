@@ -14,4 +14,8 @@ describe('aroundSlot', () => {
 	test('no slot: the text stays before', () => {
 		expect(aroundSlot('Sin hueco')).toEqual(['Sin hueco', '']);
 	});
+
+	test('a repeated slot is dropped after the first split', () => {
+		expect(aroundSlot(`a ${SLOT} b ${SLOT} c`)).toEqual(['a ', ' b  c']);
+	});
 });

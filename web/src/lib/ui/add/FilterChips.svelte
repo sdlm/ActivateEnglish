@@ -4,6 +4,7 @@
 	import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
 	import { levelsLabel, posChipValue } from '$lib/content/labels';
 	import { sheetOnlyChanges, type SheetPart } from '$lib/domain/search';
+	import { m } from '$lib/paraglide/messages';
 	import { search } from '$lib/state/search.svelte';
 
 	let { onSearch, onSheet }: { onSearch: () => void; onSheet: (part: SheetPart) => void } = $props();
@@ -15,15 +16,15 @@
 
 <div class="chips">
 	{#if !search.open}
-		<button type="button" class="round" aria-label="Поиск" onclick={onSearch}><Search size={16} strokeWidth={2.4} /></button>
+		<button type="button" class="round" aria-label={m.add_search_open()} onclick={onSearch}><Search size={16} strokeWidth={2.4} /></button>
 	{/if}
 	<button type="button" class="chip" class:on={levels} onclick={() => onSheet('levels')}>
-		{levels ?? 'Уровень'}<ChevronDown size={14} />
+		{levels ?? m.filter_levels()}<ChevronDown size={14} />
 	</button>
 	<button type="button" class="chip" class:on={pos} onclick={() => onSheet('pos')}>
-		{pos ?? 'Часть речи'}<ChevronDown size={14} />
+		{pos ?? m.filter_pos()}<ChevronDown size={14} />
 	</button>
-	<button type="button" class="round" aria-label="Все фильтры" onclick={() => onSheet('all')}>
+	<button type="button" class="round" aria-label={m.filter_all_open()} onclick={() => onSheet('all')}>
 		<SlidersHorizontal size={16} />
 		{#if changes > 0}<span class="dot">{changes}</span>{/if}
 	</button>

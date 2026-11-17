@@ -2,14 +2,14 @@
 	import { posChip, registerChip, sortLabel } from '$lib/content/labels';
 	import { LEVELS, POS_LIST, REGISTERS } from '$lib/content/types';
 	import { toggleValue, type SheetPart, type SortOrder } from '$lib/domain/search';
-	import { wordsCount } from '$lib/format';
+	import { m } from '$lib/paraglide/messages';
 	import { resetFilters, search, searchResults, setSort } from '$lib/state/search.svelte';
 	import Toggle from '$lib/ui/controls/Toggle.svelte';
 	import Sheet from '$lib/ui/shell/Sheet.svelte';
 
 	let { part, onClose }: { part: SheetPart; onClose: () => void } = $props();
 
-	const TITLE: Record<SheetPart, string> = { all: 'Фильтры', levels: 'Уровень', pos: 'Часть речи' };
+	const title = $derived({ all: m.filter_title_all(), levels: m.filter_levels(), pos: m.filter_pos() }[part]);
 	const SORTS: SortOrder[] = ['freq', 'alpha', 'random'];
 
 	// Filters apply at once; the button only closes the sheet.
@@ -24,9 +24,9 @@
 	}
 </script>
 
-<Sheet title={TITLE[part]} subtitle={part === 'all' ? undefined : 'Можно выбрать несколько'} onClose={close} onReset={() => resetFilters(part)}>
+<Sheet {title} subtitle={part === 'all' ? undefined : m.filter_multi_hint()} onClose={close} onReset={() => resetFilters(part)}>
 	{#if part !== 'pos'}
-		{#if part === 'all'}<div class="label">Уровень</div>{/if}
+		{#if part === 'all'}<div class="label">{m.filter_levels()}</div>{/if}
 		<div class="levels">
 			{#each LEVELS as l (l)}
 				<button
@@ -38,7 +38,7 @@
 		</div>
 	{/if}
 	{#if part !== 'levels'}
-		{#if part === 'all'}<div class="label">Часть речи</div>{/if}
+		{#if part === 'all'}<div class="label">{m.filter_pos()}</div>{/if}
 		<div class="wrap">
 			{#each POS_LIST as p (p)}
 				<button
@@ -50,7 +50,7 @@
 		</div>
 	{/if}
 	{#if part === 'all'}
-		<div class="label">Регистр</div>
+		<div class="label">{m.filter_register()}</div>
 		<div class="wrap">
 			{#each REGISTERS as r (r)}
 				<button
@@ -60,15 +60,15 @@
 				>
 			{/each}
 		</div>
-		<div class="toggle"><Toggle label="Только новые слова" bind:checked={search.filters.onlyNew} /></div>
-		<div class="label">Сортировка</div>
-		<div class="wrap" role="radiogroup" aria-label="Сортировка">
+		<div class="toggle"><Toggle label={m.filter_only_new()} bind:checked={search.filters.onlyNew} /></div>
+		<div class="label">{m.filter_sort()}</div>
+		<div class="wrap" role="radiogroup" aria-label={m.filter_sort()}>
 			{#each SORTS as s (s)}
 				<button type="button" role="radio" aria-checked={search.filters.sort === s} onclick={() => setSort(s)}>{sortLabel(s)}</button>
 			{/each}
 		</div>
 	{/if}
-	<button type="button" class="show" onclick={close}>Показать {wordsCount(count)}</button>
+	<button type="button" class="show" onclick={close}>{m.filter_show({ count })}</button>
 </Sheet>
 
 <style>

@@ -1,27 +1,10 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CYRILLIC = /[А-Яа-яЁё]/;
-
-/** Files whose Russian texts have not moved to the catalog yet; tasks 5–8 remove theirs. */
-export const PENDING: string[] = [
-	'src/lib/domain/forward-session.ts',
-	'src/lib/ui/add/FilterChips.svelte',
-	'src/lib/ui/add/FilterSheet.svelte',
-	'src/lib/ui/add/SearchBar.svelte',
-	'src/lib/ui/add/WordRow.svelte',
-	'src/lib/ui/card/LearnButton.svelte',
-	'src/lib/ui/controls/ListRow.svelte',
-	'src/lib/ui/controls/SearchField.svelte',
-	'src/lib/ui/controls/Stepper.svelte',
-	'src/lib/ui/shell/Sheet.svelte',
-	'src/lib/ui/shell/TabBar.svelte',
-	'src/routes/add/+page.svelte',
-	'src/routes/word/[id]/+page.svelte'
-];
 
 /** All source files are scanned except tests and generated code. */
 function sourceFiles(dir: string): string[] {
@@ -58,14 +41,7 @@ const scanned = [...sourceFiles(join(ROOT, 'src')), join(ROOT, 'src/app.html')];
 
 describe('no Cyrillic outside the message catalog', () => {
 	test('source files', () => {
-		const offenders = scanned.filter((f) => !PENDING.includes(relative(ROOT, f))).flatMap(cyrillicIn);
+		const offenders = scanned.flatMap(cyrillicIn);
 		expect(offenders).toEqual([]);
-	});
-
-	test('every PENDING file exists and still has Cyrillic', () => {
-		for (const rel of PENDING) {
-			expect(existsSync(join(ROOT, rel)), `${rel} does not exist`).toBe(true);
-			expect(cyrillicIn(join(ROOT, rel)), `${rel} has no Cyrillic: remove it from PENDING`).not.toEqual([]);
-		}
 	});
 });

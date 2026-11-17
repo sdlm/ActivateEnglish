@@ -5,6 +5,7 @@
 	import type { SheetPart } from '$lib/domain/search';
 	import { wordsCount } from '$lib/format';
 	import { href } from '$lib/nav';
+	import { m } from '$lib/paraglide/messages';
 	import {
 		saveScroll,
 		savedScroll,
@@ -84,7 +85,7 @@
 
 <main class="page">
 	{#if !search.open}
-		<LargeTitle title="Добавить" pinned={false} />
+		<LargeTitle title={m.add_title()} pinned={false} />
 	{/if}
 	<div bind:this={top} class="top" class:stuck class:notch={!search.open}>
 		{#if search.open}
@@ -93,12 +94,12 @@
 		<FilterChips onSearch={openSearch} onSheet={openSheet} />
 	</div>
 	<p class="count">
-		{wordsCount(results.length)}{#if added > 0}&nbsp;· добавлено {added}{/if}
+		{#if added > 0}{m.add_count_added({ count: results.length, added })}{:else}{wordsCount(results.length)}{/if}
 	</p>
 	{#each visible as w (w.id)}
 		<WordRow word={w} query={search.query} added={isLearning(w.id)} onToggle={() => toggleWord(w.id)} />
 	{:else}
-		<p class="empty">Ничего не найдено</p>
+		<p class="empty">{m.add_empty()}</p>
 	{/each}
 	{#if visible.length < results.length}
 		<div bind:this={more} class="more" aria-hidden="true"></div>

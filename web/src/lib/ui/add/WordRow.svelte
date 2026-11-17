@@ -4,6 +4,7 @@
 	import type { Word } from '$lib/content/types';
 	import { matchIndex } from '$lib/domain/search';
 	import { href } from '$lib/nav';
+	import { m } from '$lib/paraglide/messages';
 
 	let { word, query, added, onToggle }: { word: Word; query: string; added: boolean; onToggle: () => void } = $props();
 
@@ -20,7 +21,7 @@
 		<small class="pos">{POS_ABBR[word.pos]}</small>
 		<small class="sub">{word.translations[0].text} · {word.level}</small>
 	</button>
-	<a class="more" href={href(`/word/${word.id}`)} aria-label="Карточка {word.word}"><ChevronRight size={18} /></a>
+	<a class="more" href={href(`/word/${word.id}`)} aria-label={m.add_word_card_label({ word: word.word })}><ChevronRight size={18} /></a>
 </div>
 
 <style>

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import CircleX from '@lucide/svelte/icons/circle-x';
 	import Search from '@lucide/svelte/icons/search';
+	import { m } from '$lib/paraglide/messages';
 
 	let {
 		value = $bindable(),
@@ -38,7 +39,7 @@
 		<button
 			type="button"
 			class="clear"
-			aria-label="Очистить"
+			aria-label={m.search_clear()}
 			onpointerdown={(e) => e.preventDefault()}
 			onmousedown={(e) => e.preventDefault()}
 			onclick={() => (value = '')}><CircleX size={18} /></button

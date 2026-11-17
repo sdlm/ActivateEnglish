@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { m } from '$lib/paraglide/messages';
 	import { isLearning } from '$lib/state/store.svelte';
 
 	/** `onToggle` adds or removes the word; the page picks how, depending on where the card was opened. */
@@ -9,7 +10,7 @@
 
 <div class="fade" aria-hidden="true"></div>
 <button type="button" class="learn" class:on={learning} onclick={onToggle}>
-	{learning ? '✓ В изучении · убрать' : 'Учить'}
+	{learning ? m.learn_in_progress() : m.learn_add()}
 </button>
 <div class="spacer" aria-hidden="true"></div>
 

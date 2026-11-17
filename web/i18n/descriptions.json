@@ -529,7 +529,7 @@
 		"where": "Bold heading of the card preview under the template editor; the preview text follows on the next line."
 	},
 	"nav_back": {
-		"where": "«Back» label: fallback in the navigation bar when the word title is unknown, the back button of the first-run Cloze settings, and the accessible label of the back arrow in the session bar.",
+		"where": "«Back» label: fallback in the navigation bar when the word title is unknown, the back button of the first-run Cloze settings, the back button of the language screen, and the accessible label of the back arrow in the session bar.",
 		"maxLength": 8
 	},
 	"nav_session": {
@@ -840,7 +840,8 @@
 		"where": "Link under a closed Cloze sentence: opens the dictionary card of the word.",
 		"params": {
 			"word": "The English word."
-		}
+		},
+		"maxLength": 25
 	},
 	"cloze_confirm": {
 		"where": "Cloze button, shown once the typed word is right: confirms it.",
@@ -871,5 +872,129 @@
 	},
 	"word_not_found": {
 		"where": "Text on a word card screen when the word id in the address does not exist."
+	},
+	"add_title": {
+		"where": "Large title of the «Add» tab, where the learner searches the dictionary and adds words."
+	},
+	"add_empty": {
+		"where": "Empty state of the «Add» word list when no word fits the search and the filters."
+	},
+	"add_count_added": {
+		"where": "Small line above the «Add» word list: how many words the search found and how many of them the learner has already added. Shown only when at least one found word is added; otherwise the line is just words_count. The space before the dot is a non-breaking space.",
+		"params": {
+			"count": "How many words were found; it also picks the plural form.",
+			"added": "How many of the found words are already added."
+		}
+	},
+	"add_word_card_label": {
+		"where": "Accessible label of the arrow at the end of a word row on «Add»: opens the dictionary card of that word.",
+		"params": {
+			"word": "The English word."
+		}
+	},
+	"add_search_open": {
+		"where": "Accessible label of the round loupe button on «Add» that opens the search field."
+	},
+	"filter_levels": {
+		"where": "Filter chip, section label and sheet title for the language level (A1–C2) on «Add».",
+		"maxLength": 10
+	},
+	"filter_pos": {
+		"where": "Filter chip, section label and sheet title for the part of speech on «Add».",
+		"maxLength": 13
+	},
+	"filter_all_open": {
+		"where": "Accessible label of the round button on «Add» that opens the sheet with all filters."
+	},
+	"filter_title_all": {
+		"where": "Title of the filter sheet on «Add» when it shows all filters.",
+		"maxLength": 10
+	},
+	"filter_multi_hint": {
+		"where": "Line under the title of the level and part-of-speech filter sheets: several values may be picked."
+	},
+	"filter_register": {
+		"where": "Section label in the filter sheet on «Add»: the register of a word (neutral, formal, informal, slang).",
+		"maxLength": 10
+	},
+	"filter_only_new": {
+		"where": "Switch in the filter sheet on «Add»: hide the words the learner has already added.",
+		"maxLength": 24
+	},
+	"filter_sort": {
+		"where": "Section label in the filter sheet on «Add» and accessible label of its sort-order group.",
+		"maxLength": 13
+	},
+	"filter_show": {
+		"where": "Wide button at the bottom of the filter sheet on «Add»: closes the sheet and shows the found words. Filters apply at once.",
+		"params": {
+			"count": "How many words the filters leave; it also picks the plural form."
+		},
+		"maxLength": 20
+	},
+	"sheet_reset": {
+		"where": "Button next to the title of the filter sheet on «Add»: clears the filters of that sheet.",
+		"maxLength": 11
+	},
+	"search_close": {
+		"where": "Accessible label of the arrow button that closes the search bar on «Add»."
+	},
+	"search_placeholder": {
+		"where": "Placeholder of the word search field on «Add».",
+		"maxLength": 8
+	},
+	"search_label": {
+		"where": "Accessible name of the word search field on «Add»."
+	},
+	"search_clear": {
+		"where": "Accessible label of the round button that clears a search field."
+	},
+	"stepper_less": {
+		"where": "Accessible label of the «−» button of a number stepper."
+	},
+	"stepper_more": {
+		"where": "Accessible label of the «+» button of a number stepper."
+	},
+	"link_opens_new_tab": {
+		"where": "Hidden text after the title of a settings row that opens an external page; read aloud only. Keep the parentheses."
+	},
+	"learn_add": {
+		"where": "Button at the bottom of a word card: adds the word to learning.",
+		"maxLength": 8
+	},
+	"learn_in_progress": {
+		"where": "Button at the bottom of a word card whose word is already being learned: tapping it removes the word.",
+		"maxLength": 28
+	},
+	"word_back_add": {
+		"where": "Back button label on a word card opened from «Add»; the app draws the arrow itself.",
+		"maxLength": 11
+	},
+	"word_back_my_words": {
+		"where": "Back button label on a word card opened from «My words»; the app draws the arrow itself.",
+		"maxLength": 12
+	},
+	"word_template_label": {
+		"where": "Accessible label of the gear icon on a word card: opens the card template of that word."
+	},
+	"tab_add": {
+		"where": "Accessible label of the «Add» icon in the bottom tab bar."
+	},
+	"tab_forward": {
+		"where": "Accessible label of the Forward icon (word to translation) in the bottom tab bar."
+	},
+	"tab_cloze": {
+		"where": "Accessible label of the Cloze icon (sentence to word) in the bottom tab bar."
+	},
+	"tab_settings": {
+		"where": "Accessible label of the settings icon in the bottom tab bar."
+	},
+	"settings_language": {
+		"where": "Settings row that opens the language screen; its value is the current language.",
+		"maxLength": 8
+	},
+	"language_title": {
+		"where": "Title of the language screen: a list of interface languages, each named in itself.",
+		"maxLength": 8
 	}
 }

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import { closeSearch, search } from '$lib/state/search.svelte';
+	import { m } from '$lib/paraglide/messages';
 	import SearchField from '$lib/ui/controls/SearchField.svelte';
 
 	/** The page focuses it inside the loupe tap, so the keyboard opens on iOS. */
@@ -8,8 +9,8 @@
 </script>
 
 <div class="sbar">
-	<button type="button" class="back" aria-label="Закрыть поиск" onclick={closeSearch}><ArrowLeft size={22} /></button>
-	<SearchField bind:value={search.query} bind:input placeholder="Слово" label="Поиск слова" />
+	<button type="button" class="back" aria-label={m.search_close()} onclick={closeSearch}><ArrowLeft size={22} /></button>
+	<SearchField bind:value={search.query} bind:input placeholder={m.search_placeholder()} label={m.search_label()} />
 </div>
 
 <style>
