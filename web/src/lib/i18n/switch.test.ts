@@ -40,6 +40,18 @@ describe('saveLanguage', () => {
 		expect(JSON.parse(storage.value!).settings.language).toBe('hi');
 	});
 
+	test.each([
+		['missing', undefined],
+		['null', null],
+		['a string', 'dark'],
+		['an array', []]
+	])('a blob whose settings are %s gets a settings object with the language', (_, settings) => {
+		const { settings: _unused, ...rest } = blob;
+		const storage = cell(JSON.stringify(settings === undefined ? rest : { ...rest, settings }));
+		saveLanguage('es', storage);
+		expect(JSON.parse(storage.value!)).toEqual({ ...rest, settings: { language: 'es' } });
+	});
+
 	test('nothing saved: nothing is written and nothing throws', () => {
 		const storage = cell(null);
 		expect(() => saveLanguage('tr', storage)).not.toThrow();

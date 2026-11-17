@@ -3,7 +3,7 @@
  * that placeholder; the markup then splits the finished text around it. The phrase stays one message, so a
  * translation may put the part anywhere in it. A private-use character never appears in real texts.
  */
-export const SLOT = '';
+export const SLOT = '\uE000';
 
 /**
  * Text before and after the slot; the whole text and '' when the translation has no slot.
