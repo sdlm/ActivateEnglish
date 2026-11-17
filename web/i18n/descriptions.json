@@ -1,0 +1,8 @@
+{
+	"boot_loading": {
+		"where": "Boot screen, shown before the app bundle loads while the dictionary downloads."
+	},
+	"boot_retry": {
+		"where": "Boot screen, shown when the dictionary download failed and is being retried."
+	}
+}
