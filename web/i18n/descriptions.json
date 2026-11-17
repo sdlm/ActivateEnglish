@@ -129,11 +129,11 @@
 	},
 	"block_collocations": {
 		"where": "Title of the «collocations» block on the word card and in the card template editor.",
-		"maxLength": 19
+		"maxLength": 14
 	},
 	"block_similar": {
 		"where": "Title of the «similar» block on the word card and in the card template editor.",
-		"maxLength": 17
+		"maxLength": 16
 	},
 	"block_inline_translations": {
 		"where": "Name of the «translations» block inside a sentence («tap to show …», the template summary), so lower case where the language has case.",
@@ -302,7 +302,7 @@
 	},
 	"day_fact_goal_done": {
 		"where": "Fact under the activity calendar: the day goal was reached.",
-		"maxLength": 8
+		"maxLength": 10
 	},
 	"day_fact_to_goal": {
 		"where": "Fact under the activity calendar for today: how many words are left to reach the day goal.",
