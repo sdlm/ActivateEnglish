@@ -1,7 +1,8 @@
-import { expect, test, vi } from 'vitest';
+import { beforeEach, expect, test, vi } from 'vitest';
 import { locale, resolveLocale } from './boot';
 
 const choose = vi.fn(async () => 'vi' as const);
+beforeEach(() => choose.mockClear());
 
 test('saved language wins, no chooser', async () => {
 	expect(await resolveLocale({ read: () => '{"settings":{"language":"hi"}}', languages: ['ru'], choose })).toBe('hi');
