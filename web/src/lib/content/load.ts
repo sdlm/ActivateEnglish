@@ -1,7 +1,7 @@
 import { decompress } from 'brotli/decompress';
+import { m } from '$lib/paraglide/messages';
 import type { Word } from './types';
 
-const RETRY_TEXT = 'Не удалось загрузить словарь, пробуем ещё раз…';
 const RELOADED_KEY = 'vocabroutine:words-reloaded';
 
 export interface LoadDeps {
@@ -28,7 +28,7 @@ const browserDeps: LoadDeps = {
 		}),
 	onRetry: () => {
 		const boot = document.getElementById('boot');
-		if (boot) boot.textContent = RETRY_TEXT;
+		if (boot) boot.textContent = m.boot_retry();
 	},
 	reloadOnce: (url) => {
 		try {

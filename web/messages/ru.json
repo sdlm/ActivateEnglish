@@ -1,0 +1,5 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"boot_loading": "Загружаем словарь…",
+	"boot_retry": "Не удалось загрузить словарь, пробуем ещё раз…"
+}

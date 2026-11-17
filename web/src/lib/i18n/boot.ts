@@ -1,0 +1,70 @@
+import { LOCALES, LOCALE_NAMES, detectLocale, savedLanguage, type Locale } from './locale';
+import { setLocale } from '$lib/paraglide/runtime';
+import { m } from '$lib/paraglide/messages';
+
+/** Mirrors STORAGE_KEY in state/persist.ts, which cannot be imported here: it leads back through content to this module. */
+const STORAGE_KEY = 'vocabroutine:v1';
+
+export interface BootDeps {
+	/** The raw saved app state; may throw where storage is blocked. */
+	read(): string | null;
+	languages: readonly string[] | undefined;
+	/** Asks the user: nothing was saved and the browser language is not one of ours. */
+	choose(): Promise<Locale>;
+}
+
+/** Saved language, else the browser's, else the user's pick. */
+export async function resolveLocale(deps: BootDeps): Promise<Locale> {
+	let json: string | null = null;
+	try {
+		json = deps.read();
+	} catch {
+		// Private mode: the same as nothing saved.
+	}
+	return detectLocale(savedLanguage(json), deps.languages) ?? (await deps.choose());
+}
+
+/** Lucide «languages», inlined: this runs before any component exists. */
+const ICON =
+	'<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+	'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>';
+
+/** Draws the language list into `#boot`; resolves on a tap and puts the loading text back. */
+function chooseInPage(): Promise<Locale> {
+	const boot = document.getElementById('boot');
+	if (!boot) return Promise.resolve('ru');
+	return new Promise((resolve) => {
+		boot.className = 'lang-choice';
+		boot.innerHTML = ICON;
+		for (const code of LOCALES) {
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.textContent = LOCALE_NAMES[code];
+			button.lang = code;
+			button.addEventListener('click', () => {
+				boot.className = '';
+				boot.textContent = m.boot_loading({}, { locale: code });
+				resolve(code);
+			});
+			boot.append(button);
+		}
+	});
+}
+
+const browserDeps: BootDeps = {
+	read: () => localStorage.getItem(STORAGE_KEY),
+	get languages() {
+		return navigator.languages;
+	},
+	choose: chooseInPage
+};
+
+/** The language of this page: fixed for its lifetime, a change reloads. */
+export const locale: Locale = typeof document === 'undefined' ? 'ru' : await resolveLocale(browserDeps);
+
+if (typeof document !== 'undefined') {
+	setLocale(locale, { reload: false });
+	document.documentElement.lang = locale;
+	const boot = document.getElementById('boot');
+	if (boot && !boot.className) boot.textContent = m.boot_loading();
+}

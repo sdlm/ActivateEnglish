@@ -3,3 +3,4 @@ node_modules/
 build/
 dev-dist/
 README.md
+src/lib/paraglide/

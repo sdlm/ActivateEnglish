@@ -18,6 +18,43 @@
 				}
 			} catch {}
 		</script>
+		<style>
+			/* The language chooser lib/i18n/boot.ts draws into #boot before the app's own CSS is guaranteed to be here; tokens come with light fallbacks. */
+			#boot {
+				margin: 40vh 16px 0;
+				text-align: center;
+				font: 15px/1.4 system-ui, sans-serif;
+				color: #8e8e93;
+			}
+			#boot.lang-choice {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 10px;
+				max-width: 320px;
+				margin: 12vh auto 0;
+				padding: 0 16px;
+				color: var(--text-2, #666666);
+			}
+			.lang-choice svg {
+				margin-bottom: 8px;
+			}
+			.lang-choice button {
+				width: 100%;
+				min-height: 48px;
+				padding: 0 16px;
+				border: 1px solid var(--border, #e5e5e5);
+				border-radius: var(--radius, 12px);
+				background: var(--surface, #ffffff);
+				color: var(--text, #1d1d1f);
+				font: inherit;
+				font-size: 17px;
+				cursor: pointer;
+			}
+			.lang-choice button:active {
+				background: var(--surface-2, #f0f0f3);
+			}
+		</style>
 		<meta name="mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-title" content="VocabRoutine" />
@@ -28,9 +65,7 @@
 	</head>
 	<body data-sveltekit-preload-data="tap">
 		<!-- Shown while the dictionary loads; load.ts rewrites it on a failed attempt, +layout.svelte removes it. -->
-		<p id="boot" style="margin: 40vh 16px 0; text-align: center; font: 15px/1.4 system-ui, sans-serif; color: #8e8e93">
-			Загружаем словарь…
-		</p>
+		<p id="boot">Загружаем словарь…</p>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>

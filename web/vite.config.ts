@@ -1,3 +1,4 @@
+import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { SvelteKitPWA } from '@vite-pwa/sveltekit';
 import { readFileSync } from 'node:fs';
@@ -41,7 +42,7 @@ function wordsSource(mode: string, command: 'build' | 'serve'): Plugin {
 				}
 			});
 			const ref = this.emitFile({ type: 'asset', name: 'words.br', source });
-			return `import { loadWords } from '$lib/content/load';\nexport default await loadWords(import.meta.ROLLUP_FILE_URL_${ref});`;
+			return `import '$lib/i18n/boot';\nimport { loadWords } from '$lib/content/load';\nexport default await loadWords(import.meta.ROLLUP_FILE_URL_${ref});`;
 		}
 	};
 }
@@ -50,6 +51,13 @@ export default defineConfig(({ mode, command }) => ({
 	define: { __APP_VERSION__: JSON.stringify(version) },
 	plugins: [
 		wordsSource(mode, command),
+		paraglideVitePlugin({
+			project: './project.inlang',
+			outdir: './src/lib/paraglide',
+			emitTsDeclarations: true,
+			// The locale is chosen once at boot (lib/i18n/boot.ts) and kept in a global; the hash router has no URL locale.
+			strategy: ['globalVariable', 'baseLocale']
+		}),
 		sveltekit(),
 		SvelteKitPWA({
 			registerType: 'autoUpdate',

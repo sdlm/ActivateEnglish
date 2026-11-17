@@ -1,3 +1,4 @@
+import '$lib/i18n/boot'; // first: the dictionary loads once the language is known
 import raw from './words.json';
 import type { Word } from './types';
 

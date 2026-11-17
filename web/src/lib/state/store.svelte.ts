@@ -1,3 +1,4 @@
+import { locale } from '$lib/i18n/boot';
 import { newEntry } from '$lib/domain/learning';
 import { bumpActivity, streakInfo } from '$lib/domain/streak';
 import { dayKey } from '$lib/domain/time';
@@ -14,6 +15,8 @@ function read(): string | null {
 }
 
 export const app: AppState = $state(parseState(read(), Date.now()));
+// The language of this page is the saved one: a first run or a chooser pick is written down here.
+app.settings.language = locale;
 
 /** The day the app opened on, if its goal was already reached then: «Стрик засчитан» greets only a goal reached in this run. */
 export const reachedAtLaunch: string | null = (() => {
@@ -76,5 +79,6 @@ export function slotsUsedToday(now: number = Date.now()): number {
 /** «Прототип: сбросить данные». */
 export function resetDemo(): void {
 	Object.assign(app, makeSeed(Date.now()));
+	app.settings.language = locale;
 	lastToggle = { wordId: '', at: 0 };
 }
