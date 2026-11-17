@@ -31,9 +31,9 @@
 		const s = clozeSummary(session);
 		return [
 			{ value: String(s.reviewed), label: m.summary_words_reviewed({ count: s.reviewed }) },
-			{ value: `${s.correct} / ${s.wrong}`, label: 'верно / неверно' },
+			{ value: `${s.correct} / ${s.wrong}`, label: m.summary_correct_wrong() },
 			{ value: String(s.fresh), label: m.summary_words_new({ count: s.fresh }) },
-			{ value: formatDuration(s.elapsedMs), label: 'времени' }
+			{ value: formatDuration(s.elapsedMs), label: m.summary_time() }
 		];
 	});
 
@@ -58,14 +58,14 @@
 	</main>
 {:else if mode === 'onboarding'}
 	<main class="page grouped">
-		<NavBar backLabel="Назад" fallback="/add" />
-		<h1 class="screen-title">Настройки Cloze</h1>
-		<p class="screen-sub">Можно поменять в любой момент: ⚙︎ в сессии или «Настройки › Cloze».</p>
+		<NavBar backLabel={m.nav_back()} fallback="/add" />
+		<h1 class="screen-title">{m.cloze_settings_title()}</h1>
+		<p class="screen-sub">{m.cloze_onboarding_note()}</p>
 		<ClozeSettingsForm />
-		<button class="cta" onclick={start}>Начать</button>
+		<button class="cta" onclick={start}>{m.cloze_start()}</button>
 	</main>
 {:else}
 	<main class="page">
-		<EmptyToday title="Cloze → слово" {dueAts} />
+		<EmptyToday title={m.cloze_title()} {dueAts} />
 	</main>
 {/if}

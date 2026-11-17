@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Word } from '$lib/content/types';
+	import { m } from '$lib/paraglide/messages';
 	import { app } from '$lib/state/store.svelte';
 	import { enabledBlocks } from '$lib/state/template';
 	import CardBlocks from '$lib/ui/card/CardBlocks.svelte';
@@ -7,7 +8,7 @@
 	let { word, kind }: { word: Word; kind: 'new' | 'repeat' } = $props();
 </script>
 
-<span class="lab" class:repeat={kind === 'repeat'}>{kind === 'new' ? 'Новое слово' : 'Повтор'}</span>
+<span class="lab" class:repeat={kind === 'repeat'}>{kind === 'new' ? m.forward_label_new() : m.forward_label_repeat()}</span>
 <h1 class="word">{word.word}</h1>
 <CardBlocks {word} blocks={enabledBlocks(app.settings.template)} />
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { daysCount } from '$lib/format';
+	import { m } from '$lib/paraglide/messages';
 	import { streakInfo } from '$lib/domain/streak';
 	import { dayKey } from '$lib/domain/time';
 	import { app } from '$lib/state/store.svelte';
@@ -12,15 +12,15 @@
 <div class="summary">
 	<div class="head">
 		<div class="emoji">🎉</div>
-		<h2>Сессия завершена</h2>
-		<p>Стрик: {daysCount(streak)} 🔥</p>
+		<h2>{m.session_done_title()}</h2>
+		<p>{m.session_streak({ count: streak })}</p>
 	</div>
 	<div class="stats">
 		{#each stats as s (s.label)}
 			<div class="stat"><b>{s.value}</b><span>{s.label}</span></div>
 		{/each}
 	</div>
-	<button class="done" onclick={onDone}>Готово</button>
+	<button class="done" onclick={onDone}>{m.session_done_button()}</button>
 </div>
 
 <style>

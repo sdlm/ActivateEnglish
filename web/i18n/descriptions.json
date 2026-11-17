@@ -17,12 +17,6 @@
 			"count": "A whole number."
 		}
 	},
-	"words_noun": {
-		"where": "Only the noun «word» in the plural form that agrees with the number shown next to it in bold: «still 3 [words] to the streak». The number is not part of the text.",
-		"params": {
-			"count": "The number shown next to the noun; it only picks the plural form."
-		}
-	},
 	"streak_days_in_a_row": {
 		"where": "Caption next to the big streak number on the statistics screen: «days in a row». The number is shown separately, to the left.",
 		"params": {
@@ -535,7 +529,7 @@
 		"where": "Bold heading of the card preview under the template editor; the preview text follows on the next line."
 	},
 	"nav_back": {
-		"where": "Fallback «back» label in the navigation bar when the word title is unknown.",
+		"where": "«Back» label: fallback in the navigation bar when the word title is unknown, the back button of the first-run Cloze settings, and the accessible label of the back arrow in the session bar.",
 		"maxLength": 8
 	},
 	"nav_session": {
@@ -711,5 +705,171 @@
 		"params": {
 			"mode": "Mode name."
 		}
+	},
+	"streak_goal_remaining": {
+		"where": "Banner above a session card: how many more words are needed to reach the day goal (the streak). The number is shown in bold: the app puts it in place of {number}.",
+		"params": {
+			"count": "The number of words left; it only picks the plural form.",
+			"number": "Where the bold number goes. Keep the placeholder as it is and place it where the number reads naturally; do not write the number yourself."
+		}
+	},
+	"streak_goal_reached": {
+		"where": "Banner above a session card, shown for a few seconds after the day goal was reached."
+	},
+	"session_streak": {
+		"where": "Line under the title of the session summary: the current streak in days, with the 🔥 emoji.",
+		"params": {
+			"count": "A whole number of days."
+		}
+	},
+	"session_done_title": {
+		"where": "Title of the session summary screen (after Forward or Cloze)."
+	},
+	"session_done_button": {
+		"where": "Button at the bottom of the session summary: closes it.",
+		"maxLength": 8
+	},
+	"summary_remember_forgot": {
+		"where": "Caption under the Forward session summary figure «remembered / forgot», e.g. «7 / 2». The figure is shown separately, above.",
+		"maxLength": 21
+	},
+	"summary_correct_wrong": {
+		"where": "Caption under the Cloze session summary figure «correct / wrong», e.g. «7 / 2». The figure is shown separately, above.",
+		"maxLength": 20
+	},
+	"summary_time": {
+		"where": "Caption under the session summary figure with the time spent, e.g. «4:12». The figure is shown separately, above.",
+		"maxLength": 10
+	},
+	"session_settings_label": {
+		"where": "Accessible label of the gear icon in the session bar: opens the settings of the current mode."
+	},
+	"empty_today_title": {
+		"where": "Title of the screen shown when nothing is left to review today."
+	},
+	"empty_next_soon": {
+		"where": "Line on the «nothing left today» screen: the next words to review come within an hour. «Next 3 words — in less than an hour». The Russian text has an extra variant for exactly 1; other languages only need the plural categories of their language.",
+		"params": {
+			"count": "A whole number of words (at least 1)."
+		}
+	},
+	"empty_next_in": {
+		"where": "Line on the «nothing left today» screen: the next words to review come later today, after a given time. «Next 3 words — in 3 h». The Russian text has an extra variant for exactly 1; other languages only need the plural categories of their language.",
+		"params": {
+			"count": "A whole number of words (at least 1).",
+			"interval": "The wait, already formatted with its unit, e.g. «3 ч»."
+		}
+	},
+	"empty_tomorrow": {
+		"where": "Line on the «nothing left today» screen: how many words are queued for tomorrow.",
+		"params": {
+			"count": "A whole number."
+		}
+	},
+	"empty_add_words": {
+		"where": "Link on the «nothing left today» screen: opens the «Добавить» tab.",
+		"maxLength": 29
+	},
+	"forward_title": {
+		"where": "Title of the Forward mode (word to translation) on the «nothing left today» screen."
+	},
+	"cloze_title": {
+		"where": "Title of the Cloze mode (sentence to word) on the «nothing left today» screen."
+	},
+	"forward_label_new": {
+		"where": "Label above a word the learner meets for the first time in a Forward session.",
+		"maxLength": 15
+	},
+	"forward_label_repeat": {
+		"where": "Label above a word shown again at the end of a Forward session because the learner forgot it.",
+		"maxLength": 8
+	},
+	"forward_remember": {
+		"where": "Forward session button: the learner remembers the word.",
+		"maxLength": 8
+	},
+	"forward_forgot": {
+		"where": "Forward session button: the learner does not remember the word.",
+		"maxLength": 11
+	},
+	"session_next": {
+		"where": "Session button: move on to the next word. Forward (after a new word or a repeat) and Cloze (after an answer).",
+		"maxLength": 8
+	},
+	"forward_tap_hint": {
+		"where": "Dashed hint under a Forward card: a tap opens the next hidden block of the card. «tap — show examples (1 / 2)».",
+		"params": {
+			"block": "The block name inside a sentence (block_inline_*).",
+			"opened": "Number of the block that the tap opens, starting from 1.",
+			"total": "How many blocks open on tap in the card template."
+		},
+		"maxLength": 28
+	},
+	"cloze_hint_translation": {
+		"where": "Cloze hint chip: shows the translation of the sentence.",
+		"maxLength": 10
+	},
+	"cloze_hint_letter_first": {
+		"where": "Cloze hint chip: reveals the first letter of the missing word.",
+		"maxLength": 12
+	},
+	"cloze_hint_letter_second": {
+		"where": "Cloze hint chip: reveals one more letter (the second) of the missing word, shown after the first hint.",
+		"maxLength": 12
+	},
+	"cloze_hint_meta": {
+		"where": "Cloze hint chip: shows the part of speech, level and register of the missing word.",
+		"maxLength": 8
+	},
+	"cloze_field_label": {
+		"where": "Accessible label of the field where the missing word of a Cloze sentence is typed."
+	},
+	"cloze_ruled_out": {
+		"where": "Line under a Cloze sentence: words that are definitely not the answer, because they also fit the gap. The words are shown in bold in place of {words}.",
+		"params": {
+			"words": "Where the list of bold words goes. Keep the placeholder as it is and place it where the list reads naturally."
+		}
+	},
+	"cloze_right_answer": {
+		"where": "Line under a Cloze sentence after a wrong typed answer: the right word, shown in bold in place of {answer}.",
+		"params": {
+			"answer": "Where the bold word goes. Keep the placeholder as it is."
+		}
+	},
+	"cloze_open_card": {
+		"where": "Link under a closed Cloze sentence: opens the dictionary card of the word.",
+		"params": {
+			"word": "The English word."
+		}
+	},
+	"cloze_confirm": {
+		"where": "Cloze button, shown once the typed word is right: confirms it.",
+		"maxLength": 15
+	},
+	"cloze_give_up": {
+		"where": "Cloze button: the learner gives up and wants to see the answer.",
+		"maxLength": 10
+	},
+	"cloze_choice_correct": {
+		"where": "Accessible label of the right option among the four words of a closed Cloze question.",
+		"params": {
+			"choice": "The option."
+		}
+	},
+	"cloze_choice_wrong": {
+		"where": "Accessible label of the wrong option the learner picked among the four words of a closed Cloze question.",
+		"params": {
+			"choice": "The option."
+		}
+	},
+	"cloze_onboarding_note": {
+		"where": "Text under the title of the first-run Cloze settings screen. «Settings › Cloze» is the path in the settings tab; ⚙︎ is the gear icon of the session bar."
+	},
+	"cloze_start": {
+		"where": "Button under the first-run Cloze settings: starts the first Cloze session.",
+		"maxLength": 8
+	},
+	"word_not_found": {
+		"where": "Text on a word card screen when the word id in the address does not exist."
 	}
 }

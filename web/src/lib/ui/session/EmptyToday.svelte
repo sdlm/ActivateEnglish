@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { intervalText, wordsCount } from '$lib/format';
+	import { intervalText } from '$lib/format';
 	import { HOUR } from '$lib/domain/time';
 	import { upcoming } from '$lib/domain/queue';
 	import { formatInterval } from '$lib/domain/srs';
 	import { href } from '$lib/nav';
+	import { m } from '$lib/paraglide/messages';
 	import LargeTitle from '$lib/ui/shell/LargeTitle.svelte';
 
 	let {
@@ -24,16 +25,16 @@
 <LargeTitle {title} />
 <div class="empty">
 	<div class="check">✓</div>
-	<h2>На сегодня всё</h2>
+	<h2>{m.empty_today_title()}</h2>
 	{#if next.laterToday}
 		<p>
-			{next.laterToday.count === 1 ? 'Следующее' : 'Следующие'}
-			{wordsCount(next.laterToday.count)} —
-			{next.laterToday.inMs < HOUR ? 'меньше чем через час' : `через ${intervalText(formatInterval(next.laterToday.inMs))}`}
+			{next.laterToday.inMs < HOUR
+				? m.empty_next_soon({ count: next.laterToday.count })
+				: m.empty_next_in({ count: next.laterToday.count, interval: intervalText(formatInterval(next.laterToday.inMs)) })}
 		</p>
 	{/if}
-	<p>Завтра в очереди: {next.tomorrow + extraTomorrow}</p>
-	<a class="link" href={href('/add')}>Добавить новые слова →</a>
+	<p>{m.empty_tomorrow({ count: next.tomorrow + extraTomorrow })}</p>
+	<a class="link" href={href('/add')}>{m.empty_add_words()}</a>
 </div>
 
 <style>

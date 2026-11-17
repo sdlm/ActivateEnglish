@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Word } from '$lib/content/types';
 	import { blockInline } from '$lib/content/labels';
+	import { m } from '$lib/paraglide/messages';
 	import { app } from '$lib/state/store.svelte';
 	import { forwardBlocks } from '$lib/state/template';
 	import CardBlocks from '$lib/ui/card/CardBlocks.svelte';
@@ -16,7 +17,7 @@
 	<CardBlocks {word} blocks={blocks.visible} />
 	{#if blocks.next}
 		<button type="button" class="ghost">
-			тап — показать {blockInline(blocks.next.id)} ({blocks.opened + 1} / {blocks.tapCount})
+			{m.forward_tap_hint({ block: blockInline(blocks.next.id), opened: blocks.opened + 1, total: blocks.tapCount })}
 		</button>
 	{/if}
 </div>

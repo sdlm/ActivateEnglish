@@ -36,23 +36,6 @@
 			}
 		}
 	],
-	"words_noun": [
-		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
-			"match": {
-				"countPlural=one": "слово",
-				"countPlural=few": "слова",
-				"countPlural=many": "слов",
-				"countPlural=*": "слова"
-			}
-		}
-	],
 	"streak_days_in_a_row": [
 		{
 			"declarations": [
@@ -300,5 +283,114 @@
 	"my_words_mode_forward": "Слово → перевод",
 	"my_words_mode_cloze": "Cloze → слово",
 	"my_words_pill_interval": "{mode}: {interval}",
-	"my_words_pill_never": "{mode}: ещё не повторялось"
+	"my_words_pill_never": "{mode}: ещё не повторялось",
+	"streak_goal_remaining": [
+		{
+			"declarations": [
+				"input count",
+				"input number",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "🔥 ещё {number} слово до стрика",
+				"countPlural=few": "🔥 ещё {number} слова до стрика",
+				"countPlural=many": "🔥 ещё {number} слов до стрика",
+				"countPlural=*": "🔥 ещё {number} слова до стрика"
+			}
+		}
+	],
+	"streak_goal_reached": "🔥 Стрик на сегодня засчитан",
+	"session_streak": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "Стрик: {count} день 🔥",
+				"countPlural=few": "Стрик: {count} дня 🔥",
+				"countPlural=many": "Стрик: {count} дней 🔥",
+				"countPlural=*": "Стрик: {count} дня 🔥"
+			}
+		}
+	],
+	"session_done_title": "Сессия завершена",
+	"session_done_button": "Готово",
+	"summary_remember_forgot": "помню / не помню",
+	"summary_correct_wrong": "верно / неверно",
+	"summary_time": "времени",
+	"session_settings_label": "Настройки режима",
+	"empty_today_title": "На сегодня всё",
+	"empty_next_soon": [
+		{
+			"declarations": [
+				"input count",
+				"local countPluralExact = count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPluralExact",
+				"countPlural"
+			],
+			"match": {
+				"countPluralExact=1,countPlural=*": "Следующее {count} слово — меньше чем через час",
+				"countPluralExact=*,countPlural=one": "Следующие {count} слово — меньше чем через час",
+				"countPluralExact=*,countPlural=few": "Следующие {count} слова — меньше чем через час",
+				"countPluralExact=*,countPlural=many": "Следующие {count} слов — меньше чем через час",
+				"countPluralExact=*,countPlural=*": "Следующие {count} слова — меньше чем через час"
+			}
+		}
+	],
+	"empty_next_in": [
+		{
+			"declarations": [
+				"input count",
+				"input interval",
+				"local countPluralExact = count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPluralExact",
+				"countPlural"
+			],
+			"match": {
+				"countPluralExact=1,countPlural=*": "Следующее {count} слово — через {interval}",
+				"countPluralExact=*,countPlural=one": "Следующие {count} слово — через {interval}",
+				"countPluralExact=*,countPlural=few": "Следующие {count} слова — через {interval}",
+				"countPluralExact=*,countPlural=many": "Следующие {count} слов — через {interval}",
+				"countPluralExact=*,countPlural=*": "Следующие {count} слова — через {interval}"
+			}
+		}
+	],
+	"empty_tomorrow": "Завтра в очереди: {count}",
+	"empty_add_words": "Добавить новые слова →",
+	"forward_title": "Слово → перевод",
+	"cloze_title": "Cloze → слово",
+	"forward_label_new": "Новое слово",
+	"forward_label_repeat": "Повтор",
+	"forward_remember": "Помню",
+	"forward_forgot": "Не помню",
+	"session_next": "Дальше",
+	"forward_tap_hint": "тап — показать {block} ({opened} / {total})",
+	"cloze_hint_translation": "Перевод",
+	"cloze_hint_letter_first": "1-я буква",
+	"cloze_hint_letter_second": "2-я буква",
+	"cloze_hint_meta": "Мета",
+	"cloze_field_label": "Пропущенное слово",
+	"cloze_ruled_out": "Точно не: {words}",
+	"cloze_right_answer": "Правильно: {answer}",
+	"cloze_open_card": "Открыть карточку {word} ›",
+	"cloze_confirm": "Подтвердить",
+	"cloze_give_up": "Сдаться",
+	"cloze_choice_correct": "{choice} — верно",
+	"cloze_choice_wrong": "{choice} — неверно",
+	"cloze_onboarding_note": "Можно поменять в любой момент: ⚙︎ в сессии или «Настройки › Cloze».",
+	"cloze_start": "Начать",
+	"word_not_found": "Слово не найдено"
 }

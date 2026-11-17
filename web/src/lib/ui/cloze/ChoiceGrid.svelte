@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { m } from '$lib/paraglide/messages';
+
 	let {
 		choices,
 		answer,
@@ -16,8 +18,8 @@
 
 	function label(choice: string): string | undefined {
 		if (!closed) return undefined;
-		if (choice === answer) return `${choice} — верно`;
-		return choice === picked ? `${choice} — неверно` : undefined;
+		if (choice === answer) return m.cloze_choice_correct({ choice });
+		return choice === picked ? m.cloze_choice_wrong({ choice }) : undefined;
 	}
 
 	function state(choice: string): string {

@@ -2,6 +2,7 @@
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import Settings from '@lucide/svelte/icons/settings';
 	import { back, href } from '$lib/nav';
+	import { m } from '$lib/paraglide/messages';
 
 	let {
 		done,
@@ -22,10 +23,10 @@
 </script>
 
 <header class="sbar">
-	<button aria-label="Назад" onclick={() => back('/add')}><ArrowLeft size={22} /></button>
+	<button aria-label={m.nav_back()} onclick={() => back('/add')}><ArrowLeft size={22} /></button>
 	<div class="bar"><i style:width="{pct}%"></i></div>
 	<span class="cnt">{position} / {total}</span>
-	<a href={href(settingsPath)} aria-label="Настройки режима"><Settings size={20} /></a>
+	<a href={href(settingsPath)} aria-label={m.session_settings_label()}><Settings size={20} /></a>
 </header>
 
 <style>

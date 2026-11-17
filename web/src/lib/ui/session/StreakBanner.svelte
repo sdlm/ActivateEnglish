@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
+	import { aroundSlot, SLOT } from '$lib/i18n/slot';
 	import { m } from '$lib/paraglide/messages';
 	import { streakInfo } from '$lib/domain/streak';
 	import { dayKey } from '$lib/domain/time';
@@ -10,6 +11,8 @@
 	let { card }: { card: unknown } = $props();
 
 	const info = $derived(streakInfo(app.activity, app.settings.dailyGoal, dayKey(Date.now())));
+	/** The text around the bold number. */
+	const remaining = $derived(aroundSlot(m.streak_goal_remaining({ count: info.remainingToday, number: SLOT })));
 
 	$effect.pre(() => {
 		const c = card;
@@ -19,9 +22,9 @@
 </script>
 
 {#if !info.goalReachedToday}
-	<div class="goal">🔥 ещё <b>{info.remainingToday}</b> {m.words_noun({ count: info.remainingToday })} до стрика</div>
+	<div class="goal">{remaining[0]}<b>{info.remainingToday}</b>{remaining[1]}</div>
 {:else if greetingVisible()}
-	<div class="goal done">🔥 Стрик на сегодня засчитан</div>
+	<div class="goal done">{m.streak_goal_reached()}</div>
 {/if}
 
 <style>

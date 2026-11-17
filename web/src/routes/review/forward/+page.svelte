@@ -25,9 +25,9 @@
 		const s = forwardSummary(session);
 		return [
 			{ value: String(s.reviewed), label: m.summary_words_reviewed({ count: s.reviewed }) },
-			{ value: `${s.remember} / ${s.forgot}`, label: 'помню / не помню' },
+			{ value: `${s.remember} / ${s.forgot}`, label: m.summary_remember_forgot() },
 			{ value: String(s.fresh), label: m.summary_words_new({ count: s.fresh }) },
-			{ value: formatDuration(s.elapsedMs), label: 'времени' }
+			{ value: formatDuration(s.elapsedMs), label: m.summary_time() }
 		];
 	});
 
@@ -48,6 +48,6 @@
 	</main>
 {:else}
 	<main class="page">
-		<EmptyToday title="Слово → перевод" {dueAts} extraTomorrow={freshTomorrow} />
+		<EmptyToday title={m.forward_title()} {dueAts} extraTomorrow={freshTomorrow} />
 	</main>
 {/if}

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { wordById } from '$lib/content';
 	import type { ForwardSession } from '$lib/domain/forward-session';
+	import { m } from '$lib/paraglide/messages';
 	import { gradeForwardWord, passForwardWord, revealForwardBlock } from '$lib/state/forward.svelte';
 	import { tapGuard } from '$lib/ui/tap-guard.svelte';
 	import ForwardCard from './ForwardCard.svelte';
@@ -26,13 +27,13 @@
 {#if step.kind === 'review'}
 	<ForwardCard {word} revealed={session.revealed} onReveal={revealForwardBlock} />
 	<div class="bottom">
-		<button class="no" onclick={() => act(() => gradeForwardWord('forgot'))}>Не помню</button>
-		<button class="yes" onclick={() => act(() => gradeForwardWord('remember'))}>Помню</button>
+		<button class="no" onclick={() => act(() => gradeForwardWord('forgot'))}>{m.forward_forgot()}</button>
+		<button class="yes" onclick={() => act(() => gradeForwardWord('remember'))}>{m.forward_remember()}</button>
 	</div>
 {:else}
 	<IntroCard {word} kind={step.kind} />
 	<div class="bottom">
-		<button class="next" onclick={() => act(passForwardWord)}>Дальше</button>
+		<button class="next" onclick={() => act(passForwardWord)}>{m.session_next()}</button>
 	</div>
 {/if}
 

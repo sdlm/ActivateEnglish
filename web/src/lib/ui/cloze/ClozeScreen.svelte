@@ -3,7 +3,9 @@
 	import { formIndex, wordById } from '$lib/content';
 	import { metaTags } from '$lib/content/labels';
 	import { isCorrect, knownLetters, linkWords, maxHintLetters, parseCloze, typingState } from '$lib/domain/cloze';
+	import { aroundSlot, SLOT } from '$lib/i18n/slot';
 	import { href } from '$lib/nav';
+	import { m } from '$lib/paraglide/messages';
 	import { answerCloze, nextCloze, noteRuledOut, useHint, useLetterHint, type ClozeView } from '$lib/state/cloze.svelte';
 	import { app } from '$lib/state/store.svelte';
 	import { keyboardInset } from '$lib/ui/keyboard.svelte';
@@ -32,7 +34,7 @@
 	const hints: Hint[] = $derived.by(() => {
 		const list: Hint[] = [];
 		if (!settings.showTranslation) {
-			list.push({ id: 'translation', label: 'Перевод', used: view.hints.translation, onUse: use(() => useHint('translation')) });
+			list.push({ id: 'translation', label: m.cloze_hint_translation(), used: view.hints.translation, onUse: use(() => useHint('translation')) });
 		}
 		if (typing) {
 			const max = maxHintLetters(gap.answer);
@@ -40,14 +42,14 @@
 			const known = knownLetters(gap.answer, view.prefix + view.typed);
 			list.push({
 				id: 'letter',
-				label: known === 0 || max < 2 ? '1-я буква' : '2-я буква',
+				label: known === 0 || max < 2 ? m.cloze_hint_letter_first() : m.cloze_hint_letter_second(),
 				used: known >= max,
 				onUse: use(useLetterHint)
 			});
 		}
 		if (!settings.showMeta) {
 			// Nothing left to hint once the whole word is typed correctly.
-			list.push({ id: 'meta', label: 'Мета', used: view.hints.meta || ready, onUse: use(() => useHint('meta')) });
+			list.push({ id: 'meta', label: m.cloze_hint_meta(), used: view.hints.meta || ready, onUse: use(() => useHint('meta')) });
 		}
 		return list;
 	});
@@ -134,7 +136,7 @@
 				autocapitalize="none"
 				{...{ autocorrect: 'off' } /* Safari-only; missing from Svelte's textarea types */}
 				spellcheck="false"
-				aria-label="Пропущенное слово"
+				aria-label={m.cloze_field_label()}
 				onkeydown={(e) => {
 					if (e.isComposing) return;
 					if (e.key === 'Enter') {
@@ -161,7 +163,8 @@
 	</div>
 {/if}
 {#if typing && view.ruledOut.length}
-	<p class="ruled">Точно не: {#each view.ruledOut as w, i (w)}{#if i}{', '}{/if}<b>{w}</b>{/each}</p>
+	{@const ruledOut = aroundSlot(m.cloze_ruled_out({ words: SLOT }))}
+	<p class="ruled">{ruledOut[0]}{#each view.ruledOut as w, i (w)}{#if i}{', '}{/if}<b>{w}</b>{/each}{ruledOut[1]}</p>
 {/if}
 
 {#if view.closed}
@@ -169,10 +172,11 @@
 		{#if !typing}
 			<ChoiceGrid choices={view.choices} answer={gap.answer} picked={view.closed.picked} closed onPick={() => {}} />
 		{:else if view.closed.outcome === 'wrong'}
-			<p class="right">Правильно: <b>{gap.answer}</b></p>
+			{@const right = aroundSlot(m.cloze_right_answer({ answer: SLOT }))}
+			<p class="right">{right[0]}<b>{gap.answer}</b>{right[1]}</p>
 		{/if}
-		<a class="cardlink" href={href(`/review/cloze/word/${word.id}`)}>Открыть карточку {word.word} ›</a>
-		<button class="primary" onclick={next}>Дальше</button>
+		<a class="cardlink" href={href(`/review/cloze/word/${word.id}`)}>{m.cloze_open_card({ word: word.word })}</a>
+		<button class="primary" onclick={next}>{m.session_next()}</button>
 	</div>
 {:else if typing}
 	<!-- pointerdown/mousedown are cancelled so taps in the dock keep the input focused and the keyboard open -->
@@ -191,7 +195,7 @@
 					class="pill {ready ? 'confirm' : 'give'}"
 					onpointerdown={(e) => e.preventDefault()}
 					onmousedown={(e) => e.preventDefault()}
-					onclick={ready ? check : gaveUp}>{ready ? 'Подтвердить' : 'Сдаться'}</button
+					onclick={ready ? check : gaveUp}>{ready ? m.cloze_confirm() : m.cloze_give_up()}</button
 				>
 			{/snippet}
 		</HintsRow>
@@ -210,7 +214,7 @@
 			}}
 		/>
 		<div class="btns">
-			<button class="give" onclick={gaveUp}>Сдаться</button>
+			<button class="give" onclick={gaveUp}>{m.cloze_give_up()}</button>
 		</div>
 	</div>
 {/if}
