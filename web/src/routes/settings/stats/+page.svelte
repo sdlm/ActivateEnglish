@@ -19,25 +19,25 @@
 </script>
 
 <main class="page">
-	<NavBar backLabel="Настройки" fallback="/settings" />
-	<h1 class="screen-title">Статистика</h1>
+	<NavBar backLabel={m.settings_title()} fallback="/settings" />
+	<h1 class="screen-title">{m.stats_title()}</h1>
 
 	<section class="card">
 		<div class="streak">
 			<span class="n">🔥 {streak.current}</span>
-			<span class="t">{m.streak_days_in_a_row({ count: streak.current })}<br />рекорд: {streak.record}</span>
+			<span class="t">{m.streak_days_in_a_row({ count: streak.current })}<br />{m.stats_streak_record({ record: streak.record })}</span>
 		</div>
 		<ActivityCalendar {cal} goal={app.settings.dailyGoal} />
 	</section>
 
 	<div class="kpis">
 		<div class="kpi"><b>{totals.days}</b><span>{m.stats_days_of_practice({ count: totals.days })}</span></div>
-		<div class="kpi"><b>{formatTotalTime(totals.seconds)}</b><span>в приложении</span></div>
-		<div class="kpi"><b>{formatMinutes(totals.avgSeconds)}</b><span>в среднем/день</span></div>
+		<div class="kpi"><b>{formatTotalTime(totals.seconds)}</b><span>{m.stats_in_app()}</span></div>
+		<div class="kpi"><b>{formatMinutes(totals.avgSeconds)}</b><span>{m.stats_avg_per_day()}</span></div>
 	</div>
 
 	<section class="card">
-		<h2>Слова</h2>
+		<h2>{m.stats_words_heading()}</h2>
 		<WordsBars {counts} />
 	</section>
 </main>

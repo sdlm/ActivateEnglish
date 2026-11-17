@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { wordById } from '$lib/content';
 	import type { WordsFilter } from '$lib/domain/stats';
+	import { m } from '$lib/paraglide/messages';
 	import { myWords, myWordsResults } from '$lib/state/my-words.svelte';
 	import { app } from '$lib/state/store.svelte';
 	import { hideTabBarWhile } from '$lib/state/ui.svelte';
@@ -16,29 +17,29 @@
 	hideTabBarWhile(() => keyboard.open);
 
 	const filters: { value: WordsFilter; label: string }[] = [
-		{ value: 'all', label: 'Все' },
-		{ value: 'forward', label: 'Узнаю ≥7' },
-		{ value: 'cloze', label: 'Вспоминаю ≥7' }
+		{ value: 'all', label: m.my_words_filter_all() },
+		{ value: 'forward', label: m.my_words_filter_forward() },
+		{ value: 'cloze', label: m.my_words_filter_cloze() }
 	];
 
 	const total = $derived(Object.keys(app.learning).filter((id) => wordById.has(id)).length);
 	const list = $derived(myWordsResults());
 	const empty = $derived(
 		total === 0
-			? 'Слов пока нет. Их можно добавить в разделе «Добавить».'
+			? m.my_words_empty_none()
 			: myWords.query.trim() || myWords.filter === 'all'
-				? 'Ничего не найдено'
-				: 'Пока нет слов с интервалом от 7 дней'
+				? m.my_words_empty_search()
+				: m.my_words_empty_filtered()
 	);
 </script>
 
 <main class="page">
-	<NavBar backLabel="Статистика" fallback="/settings/stats" />
-	<h1 class="screen-title">Мои слова · {total}</h1>
+	<NavBar backLabel={m.stats_title()} fallback="/settings/stats" />
+	<h1 class="screen-title">{m.my_words_title({ total })}</h1>
 	<div class="search">
-		<SearchField bind:value={myWords.query} placeholder="Найти среди моих…" label="Поиск среди моих слов" />
+		<SearchField bind:value={myWords.query} placeholder={m.my_words_search_placeholder()} label={m.my_words_search_label()} />
 	</div>
-	<Segmented label="Фильтр" options={filters} bind:value={myWords.filter} />
+	<Segmented label={m.my_words_filter_label()} options={filters} bind:value={myWords.filter} />
 	{#each list as w (w.id)}
 		<MyWordRow word={w} entry={app.learning[w.id]} />
 	{:else}

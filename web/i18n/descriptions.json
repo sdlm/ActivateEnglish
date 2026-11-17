@@ -331,5 +331,385 @@
 	"all_in_streak_visible": {
 		"where": "Line over the activity calendar when every day shown on the calendar is in the streak.",
 		"maxLength": 41
+	},
+	"settings_title": {
+		"where": "Title of the settings screen; also the «back» label on the settings sub-screens."
+	},
+	"stats_title": {
+		"where": "Title of the statistics screen; also the settings row that opens it and the «back» label on «My words».",
+		"maxLength": 13
+	},
+	"settings_group_sessions": {
+		"where": "Group heading on the settings screen: daily goal and queue."
+	},
+	"settings_daily_goal": {
+		"where": "Settings row title and the accessible label of its stepper: how many words a day count for the streak.",
+		"maxLength": 16
+	},
+	"settings_daily_goal_note": {
+		"where": "Small note under the daily goal row title."
+	},
+	"queue_title": {
+		"where": "Title of the queue settings screen and the settings row that opens it.",
+		"maxLength": 10
+	},
+	"settings_group_modes": {
+		"where": "Group heading on the settings screen: card template and cloze."
+	},
+	"template_title": {
+		"where": "Title of the card template screen and the settings row that opens it.",
+		"maxLength": 20
+	},
+	"settings_cloze_value_typing": {
+		"where": "Value shown at the right of the Cloze settings row when the answer is typed.",
+		"maxLength": 8
+	},
+	"cloze_mode_choice": {
+		"where": "Cloze answer mode: pick one of four words. Segmented tab on the Cloze settings and the value of the Cloze row in settings.",
+		"maxLength": 10
+	},
+	"settings_group_app": {
+		"where": "Group heading on the settings screen: theme and support."
+	},
+	"settings_theme": {
+		"where": "Settings row title and accessible label of the theme switch.",
+		"maxLength": 8
+	},
+	"theme_light": {
+		"where": "Theme switch tab: light theme.",
+		"maxLength": 10
+	},
+	"theme_dark": {
+		"where": "Theme switch tab: dark theme.",
+		"maxLength": 8
+	},
+	"theme_auto": {
+		"where": "Theme switch tab: follow the device theme.",
+		"maxLength": 8
+	},
+	"settings_support": {
+		"where": "Settings row that opens the donation page in a new tab.",
+		"maxLength": 23
+	},
+	"settings_group_prototype": {
+		"where": "Group heading on the settings screen for the demo-data reset."
+	},
+	"settings_reset": {
+		"where": "Button that erases progress and settings and re-seeds the demo data.",
+		"maxLength": 20
+	},
+	"settings_reset_confirm": {
+		"where": "Confirmation dialog text before the demo data is reset."
+	},
+	"settings_version": {
+		"where": "Line at the bottom of the settings screen with the app version.",
+		"params": {
+			"version": "App version, for example 0.4.2."
+		}
+	},
+	"queue_group_daily": {
+		"where": "Group heading on the queue screen: daily limits."
+	},
+	"queue_new_per_day": {
+		"where": "Queue row title and accessible label of its stepper: how many new words are introduced a day.",
+		"maxLength": 23
+	},
+	"queue_new_order": {
+		"where": "Title and accessible label of the switch that decides where new words go in the queue.",
+		"maxLength": 15
+	},
+	"queue_order_first": {
+		"where": "Tab: new words come first in the queue.",
+		"maxLength": 10
+	},
+	"queue_order_mixed": {
+		"where": "Tab: new words are mixed with repetitions.",
+		"maxLength": 13
+	},
+	"queue_order_last": {
+		"where": "Tab: new words come last in the queue.",
+		"maxLength": 10
+	},
+	"queue_cloze_words": {
+		"where": "Title and accessible label of the switch that decides when a word enters the Cloze mode.",
+		"maxLength": 17
+	},
+	"queue_entry_after_forward": {
+		"where": "Tab: a word enters Cloze after the forward mode has taught it.",
+		"maxLength": 17
+	},
+	"queue_entry_on_add": {
+		"where": "Tab: a word enters Cloze right after it is added.",
+		"maxLength": 8
+	},
+	"queue_cloze_note": {
+		"where": "Note under the Cloze entry switch; it explains the two tabs «After forward» and «Immediately» by their names, so keep their wording consistent."
+	},
+	"queue_group_intervals": {
+		"where": "Group heading on the queue screen: how the repetition interval changes."
+	},
+	"queue_on_success": {
+		"where": "Row title and accessible label of its stepper: the factor applied to the interval after a correct answer.",
+		"maxLength": 13
+	},
+	"queue_on_fail": {
+		"where": "Row title and accessible label of its stepper: the factor applied to the interval after a failed answer.",
+		"maxLength": 15
+	},
+	"queue_factor_note": {
+		"where": "Small note under the success and fail rows: new interval = interval times a factor."
+	},
+	"queue_min_interval": {
+		"where": "Row title and accessible label of the switch for the smallest interval.",
+		"maxLength": 26
+	},
+	"queue_min_interval_note": {
+		"where": "Small note under the minimum interval row."
+	},
+	"queue_min_1h": {
+		"where": "Tab: minimum interval of 1 hour.",
+		"maxLength": 8
+	},
+	"queue_min_4h": {
+		"where": "Tab: minimum interval of 4 hours.",
+		"maxLength": 8
+	},
+	"queue_min_1d": {
+		"where": "Tab: minimum interval of 1 day.",
+		"maxLength": 8
+	},
+	"queue_group_demo": {
+		"where": "Group heading over the interactive demo of the queue."
+	},
+	"queue_demo_note": {
+		"where": "Note under the demo: it follows the settings above and never touches real words."
+	},
+	"queue_demo_forgot": {
+		"where": "Demo button: simulate a failed answer.",
+		"maxLength": 15
+	},
+	"queue_demo_recalled": {
+		"where": "Demo button: simulate a correct answer.",
+		"maxLength": 11
+	},
+	"queue_demo_reset": {
+		"where": "Accessible label of the round «reset» button of the demo.",
+		"maxLength": 17
+	},
+	"queue_demo_added": {
+		"where": "First line of the demo: the moment the word is added.",
+		"maxLength": 12
+	},
+	"queue_demo_step": {
+		"where": "Label of the n-th simulated answer in the demo, for example «1st», «2nd».",
+		"params": {
+			"n": "Ordinal number of the answer, from 1."
+		},
+		"maxLength": 8
+	},
+	"queue_demo_hint": {
+		"where": "Hint shown under the empty demo. The quoted names must match the two demo buttons."
+	},
+	"template_mode_shown": {
+		"where": "Tab of a card block: shown at once.",
+		"maxLength": 8
+	},
+	"template_mode_tap": {
+		"where": "Tab of a card block: opens on tap.",
+		"maxLength": 10
+	},
+	"template_mode_off": {
+		"where": "Tab of a card block: switched off.",
+		"maxLength": 8
+	},
+	"template_intro": {
+		"where": "Intro text on the card template screen; «≡» is the drag handle icon."
+	},
+	"template_move_block": {
+		"where": "Accessible label of the drag handle of a block row.",
+		"params": {
+			"block": "Name of the block, for example «Examples»."
+		}
+	},
+	"template_preview_title": {
+		"where": "Bold heading of the card preview under the template editor; the preview text follows on the next line."
+	},
+	"nav_back": {
+		"where": "Fallback «back» label in the navigation bar when the word title is unknown.",
+		"maxLength": 8
+	},
+	"nav_session": {
+		"where": "«Back» label in the navigation bar of screens opened from a paused session.",
+		"maxLength": 8
+	},
+	"cloze_settings_title": {
+		"where": "Title of the Cloze settings screen opened from a session."
+	},
+	"cloze_settings_paused": {
+		"where": "Intro text under the Cloze settings title opened from a session."
+	},
+	"cloze_group_answer": {
+		"where": "Group heading and accessible label of the answer mode switch in the Cloze settings.",
+		"maxLength": 17
+	},
+	"cloze_mode_typing": {
+		"where": "Cloze answer mode tab: type the word; the keyboard icon is part of the text.",
+		"maxLength": 10
+	},
+	"cloze_group_always": {
+		"where": "Group heading in the Cloze settings: what is always visible."
+	},
+	"cloze_show_translation": {
+		"where": "Toggle title in the Cloze settings.",
+		"maxLength": 25
+	},
+	"cloze_show_translation_note": {
+		"where": "Note under the translation toggle."
+	},
+	"cloze_show_meta": {
+		"where": "Toggle title in the Cloze settings: part of speech, level, register.",
+		"maxLength": 13
+	},
+	"cloze_show_meta_note": {
+		"where": "Note under the word meta toggle."
+	},
+	"cloze_group_transition": {
+		"where": "Group heading in the Cloze settings for moving between words."
+	},
+	"cloze_auto_advance": {
+		"where": "Toggle title in the Cloze settings.",
+		"maxLength": 41
+	},
+	"cloze_auto_advance_note": {
+		"where": "Note under the auto-advance toggle."
+	},
+	"stats_streak_record": {
+		"where": "Second line of the streak caption on the statistics screen: the longest streak ever.",
+		"params": {
+			"record": "The record streak length in days."
+		}
+	},
+	"stats_in_app": {
+		"where": "Caption under the total time spent in the app (statistics tile)."
+	},
+	"stats_avg_per_day": {
+		"where": "Caption under the average time per day (statistics tile)."
+	},
+	"stats_words_heading": {
+		"where": "Small heading of the words card on the statistics screen."
+	},
+	"stats_bar_added": {
+		"where": "Label of the bar with the number of added words.",
+		"maxLength": 12
+	},
+	"stats_bar_forward": {
+		"where": "Label of the bar with the number of words recognised in the forward mode with an interval of at least 7 days.",
+		"maxLength": 16
+	},
+	"stats_bar_cloze": {
+		"where": "Label of the bar with the number of words recalled in the Cloze mode with an interval of at least 7 days.",
+		"maxLength": 21
+	},
+	"calendar_label": {
+		"where": "Accessible label of the activity calendar."
+	},
+	"weekday_initial_mon": {
+		"where": "One-letter column header of the activity calendar: Monday."
+	},
+	"weekday_initial_tue": {
+		"where": "One-letter column header of the activity calendar: Tuesday."
+	},
+	"weekday_initial_wed": {
+		"where": "One-letter column header of the activity calendar: Wednesday."
+	},
+	"weekday_initial_thu": {
+		"where": "One-letter column header of the activity calendar: Thursday."
+	},
+	"weekday_initial_fri": {
+		"where": "One-letter column header of the activity calendar: Friday."
+	},
+	"weekday_initial_sat": {
+		"where": "One-letter column header of the activity calendar: Saturday."
+	},
+	"weekday_initial_sun": {
+		"where": "One-letter column header of the activity calendar: Sunday."
+	},
+	"calendar_day_label": {
+		"where": "Accessible label of one day of the activity calendar: the date and the time spent.",
+		"params": {
+			"day": "The date with the weekday, for example «Sat, 24 Oct».",
+			"time": "The time spent that day, for example «12 min»."
+		}
+	},
+	"calendar_day_today": {
+		"where": "Bold caption under the calendar when today is picked: the date and a note that it is today.",
+		"params": {
+			"day": "The date with the weekday, for example «Sat, 24 Oct»."
+		}
+	},
+	"calendar_legend_max": {
+		"where": "Last item of the calendar legend: twenty minutes or more.",
+		"maxLength": 10
+	},
+	"calendar_legend_streak": {
+		"where": "Calendar legend item for the streak highlight.",
+		"maxLength": 8
+	},
+	"my_words_title": {
+		"where": "Title of the «My words» screen with the number of words.",
+		"params": {
+			"total": "How many words the user has added."
+		}
+	},
+	"my_words_filter_label": {
+		"where": "Accessible label of the filter switch on «My words».",
+		"maxLength": 8
+	},
+	"my_words_filter_all": {
+		"where": "Filter tab on «My words»: all words.",
+		"maxLength": 8
+	},
+	"my_words_filter_forward": {
+		"where": "Filter tab on «My words»: forward mode, interval of at least 7 days.",
+		"maxLength": 11
+	},
+	"my_words_filter_cloze": {
+		"where": "Filter tab on «My words»: Cloze mode, interval of at least 7 days.",
+		"maxLength": 16
+	},
+	"my_words_search_placeholder": {
+		"where": "Placeholder of the search field on «My words».",
+		"maxLength": 23
+	},
+	"my_words_search_label": {
+		"where": "Accessible label of the search field on «My words»."
+	},
+	"my_words_empty_none": {
+		"where": "Empty state of «My words» when no word was added; the quoted name is the «Add» tab."
+	},
+	"my_words_empty_search": {
+		"where": "Empty state of «My words» when the search or the «All» filter finds nothing."
+	},
+	"my_words_empty_filtered": {
+		"where": "Empty state of «My words» when no word has an interval of 7 days yet."
+	},
+	"my_words_mode_forward": {
+		"where": "Name of the forward mode in the pill of a word row (accessible text)."
+	},
+	"my_words_mode_cloze": {
+		"where": "Name of the Cloze mode in the pill of a word row (accessible text)."
+	},
+	"my_words_pill_interval": {
+		"where": "Accessible text of the pill of a word row: the mode and the current interval.",
+		"params": {
+			"mode": "Mode name.",
+			"interval": "Interval, for example «3 d»."
+		}
+	},
+	"my_words_pill_never": {
+		"where": "Accessible text of the pill of a word row when the word was never reviewed in that mode.",
+		"params": {
+			"mode": "Mode name."
+		}
 	}
 }

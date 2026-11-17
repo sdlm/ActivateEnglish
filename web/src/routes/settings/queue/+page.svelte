@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { formatFactor } from '$lib/domain/srs';
 	import { DAY, HOUR } from '$lib/domain/time';
+	import { m } from '$lib/paraglide/messages';
 	import type { ClozeEntry, NewOrder } from '$lib/domain/types';
 	import { app } from '$lib/state/store.svelte';
 	import Group from '$lib/ui/controls/Group.svelte';
@@ -13,56 +14,56 @@
 	const q = $derived(app.settings.queue);
 
 	const orders: { value: NewOrder; label: string }[] = [
-		{ value: 'first', label: 'Сначала' },
-		{ value: 'mixed', label: 'Вперемешку' },
-		{ value: 'last', label: 'В конце' }
+		{ value: 'first', label: m.queue_order_first() },
+		{ value: 'mixed', label: m.queue_order_mixed() },
+		{ value: 'last', label: m.queue_order_last() }
 	];
 	const clozeEntries: { value: ClozeEntry; label: string }[] = [
-		{ value: 'afterForward', label: 'После прямого' },
-		{ value: 'onAdd', label: 'Сразу' }
+		{ value: 'afterForward', label: m.queue_entry_after_forward() },
+		{ value: 'onAdd', label: m.queue_entry_on_add() }
 	];
 	const minimums = [
-		{ value: HOUR, label: '1 ч' },
-		{ value: 4 * HOUR, label: '4 ч' },
-		{ value: DAY, label: '1 д' }
+		{ value: HOUR, label: m.queue_min_1h() },
+		{ value: 4 * HOUR, label: m.queue_min_4h() },
+		{ value: DAY, label: m.queue_min_1d() }
 	];
 </script>
 
 <main class="page grouped">
-	<NavBar backLabel="Настройки" fallback="/settings" />
-	<h1 class="screen-title">Очередь</h1>
-	<Group label="Каждый день">
-		<ListRow label="Новых слов в день">
-			<Stepper bind:value={q.newPerDay} min={0} max={50} label="Новых слов в день" />
+	<NavBar backLabel={m.settings_title()} fallback="/settings" />
+	<h1 class="screen-title">{m.queue_title()}</h1>
+	<Group label={m.queue_group_daily()}>
+		<ListRow label={m.queue_new_per_day()}>
+			<Stepper bind:value={q.newPerDay} min={0} max={50} label={m.queue_new_per_day()} />
 		</ListRow>
 		<!-- Three long labels do not fit next to the title on a phone: the control goes under it. -->
 		<div class="stacked">
-			<span>Новые слова</span>
-			<Segmented label="Новые слова" options={orders} bind:value={q.newOrder} />
+			<span>{m.queue_new_order()}</span>
+			<Segmented label={m.queue_new_order()} options={orders} bind:value={q.newOrder} />
 		</div>
 	</Group>
 	<Group label="Cloze">
 		<div class="stacked">
-			<span>Слова в Cloze</span>
-			<Segmented label="Слова в Cloze" options={clozeEntries} bind:value={q.clozeEntry} />
+			<span>{m.queue_cloze_words()}</span>
+			<Segmented label={m.queue_cloze_words()} options={clozeEntries} bind:value={q.clozeEntry} />
 		</div>
 	</Group>
-	<p class="note">После прямого — когда интервал повторения достигнет 7 дней. Сразу — после добавления; новые слова делят дневной лимит с прямым режимом.</p>
-	<Group label="Интервалы">
-		<ListRow label="При успехе" note="интервал × коэффициент">
-			<Stepper bind:value={q.successFactor} min={1.1} max={5} step={0.1} decimals={1} format={formatFactor} label="При успехе" />
+	<p class="note">{m.queue_cloze_note()}</p>
+	<Group label={m.queue_group_intervals()}>
+		<ListRow label={m.queue_on_success()} note={m.queue_factor_note()}>
+			<Stepper bind:value={q.successFactor} min={1.1} max={5} step={0.1} decimals={1} format={formatFactor} label={m.queue_on_success()} />
 		</ListRow>
-		<ListRow label="При провале" note="интервал × коэффициент">
-			<Stepper bind:value={q.failFactor} min={0.1} max={1} step={0.1} decimals={1} format={formatFactor} label="При провале" />
+		<ListRow label={m.queue_on_fail()} note={m.queue_factor_note()}>
+			<Stepper bind:value={q.failFactor} min={0.1} max={1} step={0.1} decimals={1} format={formatFactor} label={m.queue_on_fail()} />
 		</ListRow>
-		<ListRow label="Минимальный интервал" note="интервал не опускается ниже">
-			<Segmented compact label="Минимальный интервал" options={minimums} bind:value={q.minIntervalMs} />
+		<ListRow label={m.queue_min_interval()} note={m.queue_min_interval_note()}>
+			<Segmented compact label={m.queue_min_interval()} options={minimums} bind:value={q.minIntervalMs} />
 		</ListRow>
 	</Group>
-	<Group label="Как это работает">
+	<Group label={m.queue_group_demo()}>
 		<QueueDemo settings={q} />
 	</Group>
-	<p class="note">Демо пересчитывается при смене настроек. На реальные слова не влияет.</p>
+	<p class="note">{m.queue_demo_note()}</p>
 </main>
 
 <style>

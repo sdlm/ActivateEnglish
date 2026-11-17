@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { intervalText } from '$lib/format';
+	import { m } from '$lib/paraglide/messages';
 	import { demoPipeline, formatFactor, formatInterval } from '$lib/domain/srs';
 	import type { SrsSettings } from '$lib/domain/types';
 
@@ -27,20 +28,20 @@
 
 <div class="demo">
 	<div class="buttons">
-		<button type="button" class="no" aria-disabled={full} onclick={() => answer(false)}>Не вспомнил</button>
-		<button type="button" class="yes" aria-disabled={full} onclick={() => answer(true)}>Вспомнил</button>
-		<button type="button" class="reset" aria-label="Сбросить демо" onclick={() => (answers = [])}>↺</button>
+		<button type="button" class="no" aria-disabled={full} onclick={() => answer(false)}>{m.queue_demo_forgot()}</button>
+		<button type="button" class="yes" aria-disabled={full} onclick={() => answer(true)}>{m.queue_demo_recalled()}</button>
+		<button type="button" class="reset" aria-label={m.queue_demo_reset()} onclick={() => (answers = [])}>↺</button>
 	</div>
 	<ol class="pipe" bind:this={pipe}>
 		<li class="step">
 			<span class="dot start">●</span>
-			<span class="label">Добавлено</span>
+			<span class="label">{m.queue_demo_added()}</span>
 			<span class="iv">{intervalText(formatInterval(demo.startMs))}</span>
 		</li>
 		{#each demo.steps as st, i (i)}
 			<li class="step">
 				<span class="dot" class:yes={st.ok} class:no={!st.ok}>{st.ok ? '✓' : '✗'}</span>
-				<span class="label">{i + 1}-е</span>
+				<span class="label">{m.queue_demo_step({ n: i + 1 })}</span>
 				<span class="prev">{intervalText(formatInterval(st.prevMs))}</span>
 				<span class="arrow">›</span>
 				<span class="factor" class:yes={st.ok} class:no={!st.ok}>{formatFactor(st.factor)}</span>
@@ -49,7 +50,7 @@
 			</li>
 		{/each}
 	</ol>
-	{#if demo.steps.length === 0}<p class="empty">Нажми «Вспомнил» или «Не вспомнил»</p>{/if}
+	{#if demo.steps.length === 0}<p class="empty">{m.queue_demo_hint()}</p>{/if}
 </div>
 
 <style>

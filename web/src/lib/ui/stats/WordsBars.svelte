@@ -1,15 +1,16 @@
 <script lang="ts">
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import type { WordsFilter } from '$lib/domain/stats';
+	import { m } from '$lib/paraglide/messages';
 	import { href } from '$lib/nav';
 	import { openMyWords } from '$lib/state/my-words.svelte';
 
 	let { counts }: { counts: { added: number; forward: number; cloze: number } } = $props();
 
 	const rows: { filter: WordsFilter; label: string; key: keyof typeof counts; color: string }[] = [
-		{ filter: 'all', label: 'Добавлено', key: 'added', color: 'var(--accent)' },
-		{ filter: 'forward', label: 'Узнаю ≥ 7 дн', key: 'forward', color: 'var(--success)' },
-		{ filter: 'cloze', label: 'Вспоминаю ≥ 7 дн', key: 'cloze', color: 'var(--warning)' }
+		{ filter: 'all', label: m.stats_bar_added(), key: 'added', color: 'var(--accent)' },
+		{ filter: 'forward', label: m.stats_bar_forward(), key: 'forward', color: 'var(--success)' },
+		{ filter: 'cloze', label: m.stats_bar_cloze(), key: 'cloze', color: 'var(--warning)' }
 	];
 
 	/** Bars are measured against the added words. */

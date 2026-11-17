@@ -1,11 +1,20 @@
 <script lang="ts">
 	import type { Calendar, CalendarDay } from '$lib/domain/calendar';
+	import { m } from '$lib/paraglide/messages';
 	import { formatMinutes } from '$lib/format';
 	import { allInStreakText, dayFacts, dayName, shortDate } from './calendar-text';
 
 	let { cal, goal }: { cal: Calendar; goal: number } = $props();
 
-	const WEEK = ['П', 'В', 'С', 'Ч', 'П', 'С', 'В'];
+	const WEEK = [
+		m.weekday_initial_mon(),
+		m.weekday_initial_tue(),
+		m.weekday_initial_wed(),
+		m.weekday_initial_thu(),
+		m.weekday_initial_fri(),
+		m.weekday_initial_sat(),
+		m.weekday_initial_sun()
+	];
 	/** The streak pill is --streak-0 on the first day of the run and fades to --streak-3 by the fourth. */
 	const FADE_DAYS = 3;
 	const fade = (n: number) => `var(--streak-${Math.min(n, FADE_DAYS)})`;
@@ -24,7 +33,7 @@
 	const pillStyle = (d: CalendarDay) => (inPill(d) ? `--h1: ${fade(d.streakDay!)}; --h2: ${fade(d.streakDay! + 1)}` : undefined);
 </script>
 
-<div class="cal" role="group" aria-label="Календарь занятий">
+<div class="cal" role="group" aria-label={m.calendar_label()}>
 	<span></span>
 	{#each [0, 1] as half (half)}
 		{#if half}<span></span>{/if}
@@ -46,7 +55,7 @@
 					class:join={joins(row.days, i)}
 					class:joined={joined(row.days, i)}
 					style={pillStyle(d)}
-					aria-label="{dayName(d.key)}: {formatMinutes(d.seconds)}"
+					aria-label={m.calendar_day_label({ day: dayName(d.key), time: formatMinutes(d.seconds) })}
 					aria-pressed={d.key === picked}
 					onclick={() => (picked = picked === d.key ? null : d.key)}
 				></button>
@@ -59,7 +68,7 @@
 
 {#if shown}
 	<p class="day" aria-live="polite">
-		<b>{dayName(shown.key)}{shown.state === 'today' ? ', сегодня' : ''}</b>{#each dayFacts(shown, goal) as f (f.text)}{' · '}<span
+		<b>{shown.state === 'today' ? m.calendar_day_today({ day: dayName(shown.key) }) : dayName(shown.key)}</b>{#each dayFacts(shown, goal) as f (f.text)}{' · '}<span
 				class={f.tone}>{f.text}</span
 			>{/each}
 	</p>
@@ -70,9 +79,9 @@
 		<i style:background="var(--heat-0)"></i><span>0</span>
 		<i style:background="var(--heat-1)"></i><span>&lt;10</span>
 		<i style:background="var(--heat-2)"></i><span>10–20</span>
-		<i style:background="var(--heat-3)"></i><span>20+ мин</span>
+		<i style:background="var(--heat-3)"></i><span>{m.calendar_legend_max()}</span>
 	</span>
-	{#if pill}<span class="mark"><i></i>стрик</span>{/if}
+	{#if pill}<span class="mark"><i></i>{m.calendar_legend_streak()}</span>{/if}
 </div>
 
 <style>

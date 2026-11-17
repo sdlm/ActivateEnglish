@@ -2,6 +2,7 @@
 	import Layers from '@lucide/svelte/icons/layers';
 	import TextCursorInput from '@lucide/svelte/icons/text-cursor-input';
 	import type { Word } from '$lib/content/types';
+	import { m } from '$lib/paraglide/messages';
 	import { formatInterval } from '$lib/domain/srs';
 	import { intervalText } from '$lib/format';
 	import { isSolid, type Mode } from '$lib/domain/stats';
@@ -12,8 +13,8 @@
 
 	// Mode marks are the tab icons for now, until §9.1 of the UI spec picks the icons.
 	const modes = [
-		{ mode: 'forward' as Mode, icon: Layers, label: 'Слово → перевод' },
-		{ mode: 'cloze' as Mode, icon: TextCursorInput, label: 'Cloze → слово' }
+		{ mode: 'forward' as Mode, icon: Layers, label: m.my_words_mode_forward() },
+		{ mode: 'cloze' as Mode, icon: TextCursorInput, label: m.my_words_mode_cloze() }
 	];
 
 	/** The card learns where it was opened from the history entry, so Back from another tab still labels «‹» right. */
@@ -29,12 +30,13 @@
 		<span class="w">{word.word}</span>
 		<small>{word.translations[0].text} · {word.level}</small>
 	</span>
-	{#each modes as m (m.mode)}
-		{@const p = entry[m.mode]}
-		<span class="pill" class:ok={isSolid(entry, m.mode)}>
-			<m.icon size={12} strokeWidth={2.2} />
-			<span aria-hidden="true">{p ? intervalText(formatInterval(p.intervalMs)) : '—'}</span>
-			<span class="sr-only">{m.label}: {p ? intervalText(formatInterval(p.intervalMs)) : 'ещё не повторялось'}</span>
+	{#each modes as md (md.mode)}
+		{@const p = entry[md.mode]}
+		{@const interval = p ? intervalText(formatInterval(p.intervalMs)) : ''}
+		<span class="pill" class:ok={isSolid(entry, md.mode)}>
+			<md.icon size={12} strokeWidth={2.2} />
+			<span aria-hidden="true">{p ? interval : '—'}</span>
+			<span class="sr-only">{p ? m.my_words_pill_interval({ mode: md.label, interval }) : m.my_words_pill_never({ mode: md.label })}</span>
 		</span>
 	{/each}
 </a>

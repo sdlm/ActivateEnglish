@@ -16,7 +16,6 @@ export const PENDING: string[] = [
 	'src/lib/ui/card/LearnButton.svelte',
 	'src/lib/ui/cloze/ChoiceGrid.svelte',
 	'src/lib/ui/cloze/ClozeScreen.svelte',
-	'src/lib/ui/cloze/ClozeSettingsForm.svelte',
 	'src/lib/ui/controls/ListRow.svelte',
 	'src/lib/ui/controls/SearchField.svelte',
 	'src/lib/ui/controls/Stepper.svelte',
@@ -27,27 +26,13 @@ export const PENDING: string[] = [
 	'src/lib/ui/session/SessionBar.svelte',
 	'src/lib/ui/session/SessionSummary.svelte',
 	'src/lib/ui/session/StreakBanner.svelte',
-	'src/lib/ui/settings/QueueDemo.svelte',
 	'src/lib/ui/shell/Sheet.svelte',
 	'src/lib/ui/shell/TabBar.svelte',
-	'src/lib/ui/stats/ActivityCalendar.svelte',
-	'src/lib/ui/stats/MyWordRow.svelte',
-	'src/lib/ui/stats/WordsBars.svelte',
-	'src/lib/ui/template/TemplateEditor.svelte',
 	'src/routes/add/+page.svelte',
 	'src/routes/review/cloze/+page.svelte',
-	'src/routes/review/cloze/settings/+page.svelte',
 	'src/routes/review/cloze/word/[id]/+page.svelte',
 	'src/routes/review/forward/+page.svelte',
-	'src/routes/review/forward/template/+page.svelte',
-	'src/routes/settings/+page.svelte',
-	'src/routes/settings/cloze/+page.svelte',
-	'src/routes/settings/queue/+page.svelte',
-	'src/routes/settings/stats/+page.svelte',
-	'src/routes/settings/stats/words/+page.svelte',
-	'src/routes/settings/template/+page.svelte',
-	'src/routes/word/[id]/+page.svelte',
-	'src/routes/word/[id]/template/+page.svelte'
+	'src/routes/word/[id]/+page.svelte'
 ];
 
 /** All source files are scanned except tests and generated code. */

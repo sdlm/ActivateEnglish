@@ -10,6 +10,7 @@
 	import { dayKey } from '$lib/domain/time';
 	import { daysCount } from '$lib/format';
 	import { href } from '$lib/nav';
+	import { m } from '$lib/paraglide/messages';
 	import type { Theme } from '$lib/state/schema';
 	import { app, resetDemo } from '$lib/state/store.svelte';
 	import Group from '$lib/ui/controls/Group.svelte';
@@ -21,47 +22,47 @@
 	const streak = $derived(streakInfo(app.activity, app.settings.dailyGoal, dayKey(Date.now())).current);
 
 	const themes: { value: Theme; label: string }[] = [
-		{ value: 'light', label: 'Светлая' },
-		{ value: 'dark', label: 'Тёмная' },
-		{ value: 'auto', label: 'Авто' }
+		{ value: 'light', label: m.theme_light() },
+		{ value: 'dark', label: m.theme_dark() },
+		{ value: 'auto', label: m.theme_auto() }
 	];
 
 	function reset() {
-		if (confirm('Стереть прогресс и настройки и засеять демо-данные заново?')) resetDemo();
+		if (confirm(m.settings_reset_confirm())) resetDemo();
 	}
 </script>
 
 <main class="page grouped">
-	<LargeTitle title="Настройки" />
+	<LargeTitle title={m.settings_title()} />
 	<Group>
-		<ListRow icon={Flame} tone="warning" label="Статистика" value={daysCount(streak)} href={href('/settings/stats')} />
+		<ListRow icon={Flame} tone="warning" label={m.stats_title()} value={daysCount(streak)} href={href('/settings/stats')} />
 	</Group>
-	<Group label="Занятия">
-		<ListRow icon={Target} tone="danger" label="Цель на день" note="Слов в день для стрика, оба режима">
-			<Stepper bind:value={app.settings.dailyGoal} min={1} max={100} label="Цель на день" />
+	<Group label={m.settings_group_sessions()}>
+		<ListRow icon={Target} tone="danger" label={m.settings_daily_goal()} note={m.settings_daily_goal_note()}>
+			<Stepper bind:value={app.settings.dailyGoal} min={1} max={100} label={m.settings_daily_goal()} />
 		</ListRow>
-		<ListRow icon={Timer} tone="accent" label="Очередь" value="SRS" href={href('/settings/queue')} />
+		<ListRow icon={Timer} tone="accent" label={m.queue_title()} value="SRS" href={href('/settings/queue')} />
 	</Group>
-	<Group label="Режимы">
-		<ListRow icon={LayoutList} tone="success" label="Шаблон карточки" href={href('/settings/template')} />
+	<Group label={m.settings_group_modes()}>
+		<ListRow icon={LayoutList} tone="success" label={m.template_title()} href={href('/settings/template')} />
 		<ListRow
 			icon={TextCursorInput}
 			tone="accent"
 			label="Cloze"
-			value={app.settings.cloze.answerMode === 'typing' ? 'Набор' : '4 слова'}
+			value={app.settings.cloze.answerMode === 'typing' ? m.settings_cloze_value_typing() : m.cloze_mode_choice()}
 			href={href('/settings/cloze')}
 		/>
 	</Group>
-	<Group label="Приложение">
-		<ListRow icon={SunMoon} label="Тема">
-			<Segmented compact label="Тема" options={themes} bind:value={app.settings.theme} />
+	<Group label={m.settings_group_app()}>
+		<ListRow icon={SunMoon} label={m.settings_theme()}>
+			<Segmented compact label={m.settings_theme()} options={themes} bind:value={app.settings.theme} />
 		</ListRow>
-		<ListRow icon={Coffee} tone="warning" label="Поддержать проект" href="https://buymeacoffee.com/vocabroutine" external />
+		<ListRow icon={Coffee} tone="warning" label={m.settings_support()} href="https://buymeacoffee.com/vocabroutine" external />
 	</Group>
-	<Group label="Прототип">
-		<button type="button" class="danger" onclick={reset}>Сбросить данные</button>
+	<Group label={m.settings_group_prototype()}>
+		<button type="button" class="danger" onclick={reset}>{m.settings_reset()}</button>
 	</Group>
-	<p class="version">Версия {__APP_VERSION__}</p>
+	<p class="version">{m.settings_version({ version: __APP_VERSION__ })}</p>
 </main>
 
 <style>

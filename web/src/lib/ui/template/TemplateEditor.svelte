@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { blockLabel } from '$lib/content/labels';
+	import { m } from '$lib/paraglide/messages';
 	import type { BlockMode } from '$lib/state/schema';
 	import { app } from '$lib/state/store.svelte';
 	import { moveBlock, templatePreview } from '$lib/state/template';
@@ -8,9 +9,9 @@
 	import Segmented from '$lib/ui/controls/Segmented.svelte';
 
 	const MODES: { value: BlockMode; label: string }[] = [
-		{ value: 'shown', label: 'Сразу' },
-		{ value: 'tap', label: 'По тапу' },
-		{ value: 'off', label: 'Выкл' }
+		{ value: 'shown', label: m.template_mode_shown() },
+		{ value: 'tap', label: m.template_mode_tap() },
+		{ value: 'off', label: m.template_mode_off() }
 	];
 
 	function move(from: number, to: number) {
@@ -71,7 +72,7 @@
 	}
 </script>
 
-<p class="screen-sub">Порядок блоков (≡ перетащить) и их поведение в прямом повторении. Вне повторения раскрыты все включённые блоки.</p>
+<p class="screen-sub">{m.template_intro()}</p>
 
 <Group>
 	{#each app.settings.template as b, i (b.id)}
@@ -84,7 +85,7 @@
 			<button
 				type="button"
 				class="handle"
-				aria-label="Переместить «{blockLabel(b.id)}» (стрелки вверх и вниз)"
+				aria-label={m.template_move_block({ block: blockLabel(b.id) })}
 				onpointerdown={(e) => onDown(e, i)}
 				onkeydown={(e) => onKey(e, i)}>≡</button
 			>
@@ -94,7 +95,7 @@
 	{/each}
 </Group>
 
-<div class="preview"><b>Как будет в повторении:</b><br />{templatePreview(app.settings.template)}</div>
+<div class="preview"><b>{m.template_preview_title()}</b><br />{templatePreview(app.settings.template)}</div>
 
 <style>
 	.screen-sub {
