@@ -103,4 +103,15 @@ describe('parseState', () => {
 		expect(t[0]).toEqual({ id: 'examples', mode: 'shown' });
 		expect(t.map((b) => b.id).sort()).toEqual(['collocations', 'definition', 'examples', 'similar', 'translations']);
 	});
+
+	test('a saved language is kept; junk is dropped, never defaulted', () => {
+		const withLanguage = (language: unknown) => {
+			const saved = makeSeed(NOW);
+			return parseState(JSON.stringify({ ...saved, settings: { ...saved.settings, language } }), NOW).settings;
+		};
+		expect(withLanguage('tr').language).toBe('tr');
+		for (const bad of ['en', 5, null, 'PT']) expect('language' in withLanguage(bad)).toBe(false);
+		expect('language' in defaultSettings()).toBe(false);
+		expect('language' in parseState(JSON.stringify({ version: 1, learning: {}, activity: {} }), NOW).settings).toBe(false);
+	});
 });

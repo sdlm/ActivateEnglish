@@ -1,4 +1,5 @@
 import { wordById } from '$lib/content';
+import { isLocale } from '$lib/i18n/locale';
 import { defaultSettings, type AppState } from './schema';
 import type { ClozeSession } from '$lib/domain/cloze-session';
 import type { ForwardSession, ForwardStepKind } from '$lib/domain/forward-session';
@@ -55,16 +56,19 @@ export function parseState(json: string | null, now: number): AppState {
 		for (const [key, value] of Object.entries(raw.learning)) {
 			if (wordById.has(key) && isObj(value) && value.wordId === key) learning[key] = value as unknown as LearningEntry;
 		}
+		const settings: AppState['settings'] = {
+			...d,
+			...s,
+			cloze: { ...d.cloze, ...s.cloze },
+			queue: { ...d.queue, ...s.queue },
+			template: normalizeTemplate(s.template)
+		};
+		// No default language: absent means the user has not picked one yet.
+		if (!isLocale(s.language)) delete settings.language;
 		return {
 			version: 1,
 			learning,
-			settings: {
-				...d,
-				...s,
-				cloze: { ...d.cloze, ...s.cloze },
-				queue: { ...d.queue, ...s.queue },
-				template: normalizeTemplate(s.template)
-			},
+			settings,
 			activity: raw.activity as AppState['activity'],
 			sessions: {
 				forward: isForwardSession(sessions.forward) ? sessions.forward : null,

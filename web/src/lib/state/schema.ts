@@ -1,5 +1,6 @@
 import type { ClozeSession } from '$lib/domain/cloze-session';
 import type { ForwardSession } from '$lib/domain/forward-session';
+import type { Locale } from '$lib/i18n/locale';
 import { DAY } from '$lib/domain/time';
 import type { Activity, LearningEntry, QueueSettings } from '$lib/domain/types';
 
@@ -29,6 +30,8 @@ export interface Settings {
 	cloze: ClozeSettings;
 	queue: QueueSettings;
 	theme: Theme;
+	/** Interface and dictionary language; absent until the user picks one. */
+	language?: Locale;
 }
 
 /** Active review sessions; null when there is none. */
