@@ -56,6 +56,28 @@
 				font: 15px/1.4 system-ui, sans-serif;
 				color: #8e8e93;
 			}
+			#boot:empty::after {
+				content: '';
+				display: inline-block;
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background: currentColor;
+				box-shadow:
+					16px 0 currentColor,
+					-16px 0 currentColor;
+				animation: boot-dots 1.2s ease-in-out infinite;
+			}
+			@keyframes boot-dots {
+				50% {
+					opacity: 0.3;
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				#boot:empty::after {
+					animation: none;
+				}
+			}
 			#boot.lang-choice {
 				display: flex;
 				flex-direction: column;
@@ -94,8 +116,44 @@
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="tap">
-		<!-- Shown while the dictionary loads; load.ts rewrites it on a failed attempt, +layout.svelte removes it. -->
-		<p id="boot">Загружаем словарь…</p>
+		<!-- Shown while the dictionary loads; load.ts rewrites it on a failed attempt, +layout.svelte removes it.
+		     Empty until the script below knows the language, so it shows dots (CSS) instead of a wrong-language text. -->
+		<p id="boot"></p>
+		<script id="boot-locale">
+			// The saved language, else the browser's, so the loading text and <html lang> are right before the bundle loads.
+			// Same rules as detectLocale in lib/i18n/locale.ts; the table equals the boot_loading message of every catalog.
+			// When the language is unknown, #boot stays empty and lang stays as in the markup: boot.ts asks the user.
+			{
+				const text = /* boot-text */ {
+					ru: 'Загружаем словарь…',
+					hi: 'Загружаем словарь…',
+					id: 'Загружаем словарь…',
+					es: 'Загружаем словарь…',
+					pt: 'Загружаем словарь…',
+					vi: 'Загружаем словарь…',
+					tr: 'Загружаем словарь…'
+				} /* /boot-text */;
+				const known = (v) => typeof v === 'string' && Object.prototype.hasOwnProperty.call(text, v);
+				let locale = null;
+				try {
+					const saved = JSON.parse(localStorage.getItem('vocabroutine:v1') || 'null')?.settings?.language;
+					if (known(saved)) locale = saved;
+				} catch {}
+				try {
+					for (const tag of locale ? [] : (navigator.languages ?? [])) {
+						const primary = typeof tag === 'string' ? tag.split('-')[0].toLowerCase() : '';
+						if (known(primary)) {
+							locale = primary;
+							break;
+						}
+					}
+				} catch {}
+				if (locale) {
+					document.documentElement.lang = locale;
+					document.getElementById('boot').textContent = text[locale];
+				}
+			}
+		</script>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>
