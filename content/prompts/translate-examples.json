@@ -112,7 +112,7 @@
   "output": {
     "hi": {
       "house": {
-        "translations": [{ "text": "घर", "share": 70 }, { "text": "मकान", "share": 30 }],
+        "translations": [{ "text": "घर", "share": 100 }],
         "examples": [
           "उन्होंने समुद्र के पास एक छोटा घर खरीदा।",
           "हमारे घर में तीन बेडरूम हैं।",
@@ -214,7 +214,7 @@
         ]
       },
       "find": {
-        "translations": [{ "text": "menemukan", "share": 75 }, { "text": "menganggap", "share": 15 }, { "text": "mendapati", "share": 10 }],
+        "translations": [{ "text": "menemukan", "share": 80 }, { "text": "menganggap", "share": 20 }],
         "examples": [
           "Aku tidak bisa menemukan kunciku di mana pun.",
           "Dia menemukan dompet di jalan.",
@@ -266,7 +266,7 @@
     },
     "es": {
       "house": {
-        "translations": [{ "text": "casa", "share": 90 }, { "text": "vivienda", "share": 10 }],
+        "translations": [{ "text": "casa", "share": 100 }],
         "examples": [
           "Compraron una casa pequeña cerca del mar.",
           "Nuestra casa tiene tres dormitorios.",
@@ -291,7 +291,7 @@
         ]
       },
       "find": {
-        "translations": [{ "text": "encontrar", "share": 70 }, { "text": "parecer", "share": 20 }, { "text": "hallar", "share": 10 }],
+        "translations": [{ "text": "encontrar", "share": 80 }, { "text": "parecer", "share": 20 }],
         "examples": [
           "No encuentro mis llaves por ningún lado.",
           "Encontró una billetera en la calle.",
@@ -445,7 +445,7 @@
         ]
       },
       "find": {
-        "translations": [{ "text": "tìm thấy", "share": 70 }, { "text": "thấy", "share": 20 }, { "text": "phát hiện", "share": 10 }],
+        "translations": [{ "text": "tìm thấy", "share": 80 }, { "text": "thấy", "share": 20 }],
         "examples": [
           "Tôi không tìm thấy chìa khóa ở đâu cả.",
           "Cô ấy nhặt được một chiếc ví trên đường.",

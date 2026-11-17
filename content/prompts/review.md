@@ -25,9 +25,9 @@ If the validator prints `error:` about anything other than your draft, stop with
 
 - **Meaning.** A sentence that says something else than the English one; something added or lost; a Cloze sentence translated with the wrong sense of the word.
 - **Unnatural wording.** Word-for-word English syntax, a word nobody would use here, the wrong register for an everyday sentence. Rewrite it the way a native speaker would say the same thing.
-- **Translations and shares.** A translation of another part of speech; a meaning that is rare or missing in the examples placed first; a common meaning left out; two entries that are one meaning; shares that do not match how often the English word means each one.
+- **Translations and shares.** A translation of another part of speech; a meaning that is rare or missing in the examples placed first; a common meaning left out; two entries that are one meaning: words that fit the same sentences, such as a loanword next to a native word (keep the one people say most often in the word's register, remove the other and add its share to the one you keep); shares that do not match how often the English word means each one.
 - **Similar-word notes.** A note that explains the difference loosely or wrongly, or says only what the similar word means and not when to choose which. The note must be true of both English words.
-- **Variant and address.** The language variant and the form of address from the table in `translate.md`: one country's words in neutral Spanish, European Portuguese forms, a formal or other pronoun, Latin-script loanwords in Hindi.
+- **Variant and address.** The language variant and the form of address from the table in `translate.md`: one country's words in neutral Spanish, European Portuguese forms, a formal or other pronoun, Latin-script loanwords in Hindi. The form from the table is for sentences that speak to the reader; leave the polite form where the sentence itself shows someone speaking politely to another person (a customer to a shop, an employee to a boss, a speaker to a group, an announcement).
 
 ## How to fix
 
