@@ -137,8 +137,7 @@ describe('descriptions', () => {
 describe('message files', () => {
 	for (const locale of LOCALES.filter((l): l is Exclude<Locale, 'ru'> => l !== 'ru')) {
 		const catalog = read(`messages/${locale}.json`);
-		// Until the translations land (Task 9) the files are `{}`.
-		test.skipIf(keys(catalog).length === 0)(`${locale}.json is valid`, () => {
+		test(`${locale}.json is valid`, () => {
 			expect(checkCatalog(ru, catalog, locale, descriptions as Descriptions)).toEqual([]);
 		});
 	}

@@ -1,0 +1,202 @@
+{
+	"cloze": {
+		"ru": "Cloze",
+		"note": "cloze_title is «Cloze → слово». Name of the exercise: a proper name, written «Cloze» in every language, in Latin script even in Hindi.",
+		"hi": "Cloze",
+		"id": "Cloze",
+		"es": "Cloze",
+		"pt": "Cloze",
+		"vi": "Cloze",
+		"tr": "Cloze"
+	},
+	"streak": {
+		"ru": "стрик",
+		"note": "calendar_legend_streak. The streak: days in a row on which the daily goal was reached. Also «в стрике» (day_fact_in_streak) and «до стрика» (streak_goal_remaining): the same word.",
+		"hi": "स्ट्रीक",
+		"id": "runtunan",
+		"es": "racha",
+		"pt": "ofensiva",
+		"vi": "chuỗi",
+		"tr": "seri"
+	},
+	"remember": {
+		"ru": "Помню",
+		"note": "forward_remember. Forward session button: the learner remembers the word. Pair of «forgot».",
+		"hi": "याद है",
+		"id": "Ingat",
+		"es": "Lo sé",
+		"pt": "Lembro",
+		"vi": "Nhớ",
+		"tr": "Bildim"
+	},
+	"forgot": {
+		"ru": "Не помню",
+		"note": "forward_forgot. Forward session button: the learner does not remember the word. Pair of «remember».",
+		"hi": "याद नहीं",
+		"id": "Lupa",
+		"es": "No lo sé",
+		"pt": "Esqueci",
+		"vi": "Không nhớ",
+		"tr": "Bilemedim"
+	},
+	"next": {
+		"ru": "Дальше",
+		"note": "session_next. Session button: move on to the next word.",
+		"hi": "आगे",
+		"id": "Lanjut",
+		"es": "Seguir",
+		"pt": "Próximo",
+		"vi": "Tiếp",
+		"tr": "Devam"
+	},
+	"on_tap": {
+		"ru": "По тапу",
+		"note": "template_mode_tap. Tab of a card block: opens on tap.",
+		"hi": "टैप पर",
+		"id": "Ketuk",
+		"es": "Al tocar",
+		"pt": "Ao tocar",
+		"vi": "Khi chạm",
+		"tr": "Dokununca"
+	},
+	"at_once": {
+		"ru": "Сразу",
+		"note": "template_mode_shown (a card block is shown at once) and queue_entry_on_add (a word enters Cloze right after it is added; queue_cloze_note quotes it by name). One word that reads naturally in both places.",
+		"hi": "तुरंत",
+		"id": "Langsung",
+		"es": "Directo",
+		"pt": "Na hora",
+		"vi": "Ngay",
+		"tr": "Hemen"
+	},
+	"off": {
+		"ru": "Выкл",
+		"note": "template_mode_off. Tab of a card block: switched off. Short, the state of a switch.",
+		"hi": "बंद",
+		"id": "Mati",
+		"es": "Apagado",
+		"pt": "Inativo",
+		"vi": "Tắt",
+		"tr": "Kapalı"
+	},
+	"queue": {
+		"ru": "Очередь",
+		"note": "queue_title. The queue of words to review: title of the queue settings screen and of the settings row that opens it.",
+		"hi": "क़तार",
+		"id": "Antrean",
+		"es": "Cola",
+		"pt": "Fila",
+		"vi": "Hàng đợi",
+		"tr": "Sıra"
+	},
+	"goal": {
+		"ru": "Цель на день",
+		"note": "settings_daily_goal. The daily goal: how many words a day count for the streak. «цель ✓» (day_fact_goal_done) and «цель не выполнена» (day_fact_goal_missed) use the same word for «goal».",
+		"hi": "रोज़ का लक्ष्य",
+		"id": "Target harian",
+		"es": "Meta diaria",
+		"pt": "Meta diária",
+		"vi": "Mục tiêu ngày",
+		"tr": "Günlük hedef"
+	},
+	"new_word": {
+		"ru": "Новое слово",
+		"note": "forward_label_new. Label above a word the learner meets for the first time in a Forward session.",
+		"hi": "नया शब्द",
+		"id": "Kata baru",
+		"es": "Palabra nueva",
+		"pt": "Palavra nova",
+		"vi": "Từ mới",
+		"tr": "Yeni kelime"
+	},
+	"repeat": {
+		"ru": "Повтор",
+		"note": "forward_label_repeat. Label above a word shown again at the end of a Forward session because the learner forgot it.",
+		"hi": "दोहराव",
+		"id": "Diulang",
+		"es": "Repaso",
+		"pt": "Revisão",
+		"vi": "Ôn lại",
+		"tr": "Tekrar"
+	},
+	"block_translations": {
+		"ru": "Переводы",
+		"note": "block_translations. Title of the block on the word card and in the template editor. block_inline_translations («переводы») is the same word in lower case where the language has case.",
+		"hi": "अनुवाद",
+		"id": "Terjemahan",
+		"es": "Traducción",
+		"pt": "Traduções",
+		"vi": "Bản dịch",
+		"tr": "Çeviriler"
+	},
+	"block_definition": {
+		"ru": "Определение",
+		"note": "block_definition. Title of the block. block_inline_definition («определение») is the lower-case form.",
+		"hi": "परिभाषा",
+		"id": "Definisi",
+		"es": "Definición",
+		"pt": "Definição",
+		"vi": "Định nghĩa",
+		"tr": "Tanım"
+	},
+	"block_examples": {
+		"ru": "Примеры",
+		"note": "block_examples. Title of the block. block_inline_examples («примеры») is the lower-case form.",
+		"hi": "उदाहरण",
+		"id": "Contoh",
+		"es": "Ejemplos",
+		"pt": "Exemplos",
+		"vi": "Ví dụ",
+		"tr": "Örnekler"
+	},
+	"block_collocations": {
+		"ru": "Словосочетания",
+		"note": "block_collocations. Title of the block. block_inline_collocations («словосочетания») is the lower-case form.",
+		"hi": "शब्द-युग्म",
+		"id": "Kolokasi",
+		"es": "Combinaciones",
+		"pt": "Colocações",
+		"vi": "Cụm từ",
+		"tr": "Kelime grupları"
+	},
+	"block_similar": {
+		"ru": "Похожие слова",
+		"note": "block_similar. Title of the block. block_inline_similar («похожие слова») is the lower-case form.",
+		"hi": "मिलते-जुलते शब्द",
+		"id": "Kata mirip",
+		"es": "Similares",
+		"pt": "Similares",
+		"vi": "Từ tương tự",
+		"tr": "Benzer kelimeler"
+	},
+	"my_words": {
+		"ru": "Мои слова",
+		"note": "word_back_my_words (back button on a word card); my_words_title is «Мои слова · {total}». The learner's list of added words.",
+		"hi": "मेरे शब्द",
+		"id": "Kata saya",
+		"es": "Mis palabras",
+		"pt": "Minha lista",
+		"vi": "Từ của tôi",
+		"tr": "Kelimelerim"
+	},
+	"add": {
+		"ru": "Добавить",
+		"note": "add_title, tab_add, word_back_add. The section where the learner adds words, also the bottom tab. Sentences point to it by name: my_words_empty_none says «в разделе «Добавить»».",
+		"hi": "जोड़ो",
+		"id": "Tambah",
+		"es": "Agregar",
+		"pt": "Adicionar",
+		"vi": "Thêm",
+		"tr": "Ekle"
+	},
+	"learn": {
+		"ru": "Учить",
+		"note": "learn_add. Button at the bottom of a word card: adds the word to learning.",
+		"hi": "सीखो",
+		"id": "Pelajari",
+		"es": "Aprender",
+		"pt": "Aprender",
+		"vi": "Học",
+		"tr": "Öğren"
+	}
+}

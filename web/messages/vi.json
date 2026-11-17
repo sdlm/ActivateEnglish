@@ -1,1 +1,417 @@
-{}
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"boot_loading": "Đang tải từ điển…",
+	"boot_retry": "Không tải được từ điển, đang thử lại…",
+	"words_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "{count} từ"
+			}
+		}
+	],
+	"days_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "{count} ngày"
+			}
+		}
+	],
+	"streak_days_in_a_row": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "ngày liên tiếp"
+			}
+		}
+	],
+	"stats_days_of_practice": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "ngày học"
+			}
+		}
+	],
+	"summary_words_reviewed": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "từ đã ôn"
+			}
+		}
+	],
+	"summary_words_new": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "từ mới"
+			}
+		}
+	],
+	"time_hours": "{count} giờ",
+	"time_minutes": "{count} phút",
+	"interval_h": "{value} giờ",
+	"interval_d": "{value} ngày",
+	"interval_mo": "{value} tháng",
+	"interval_y": "{value} năm",
+	"pos_noun": "danh từ",
+	"pos_verb": "động từ",
+	"pos_adjective": "tính từ",
+	"pos_adverb": "trạng từ",
+	"register_neutral": "trung tính",
+	"register_formal": "trang trọng",
+	"register_informal": "thân mật",
+	"register_slang": "từ lóng",
+	"block_translations": "Bản dịch",
+	"block_definition": "Định nghĩa",
+	"block_examples": "Ví dụ",
+	"block_collocations": "Cụm từ",
+	"block_similar": "Từ tương tự",
+	"block_inline_translations": "bản dịch",
+	"block_inline_definition": "định nghĩa",
+	"block_inline_examples": "ví dụ",
+	"block_inline_collocations": "cụm từ",
+	"block_inline_similar": "từ tương tự",
+	"pos_chip_noun": "Danh từ",
+	"pos_chip_verb": "Động từ",
+	"pos_chip_adjective": "Tính từ",
+	"pos_chip_adverb": "Trạng từ",
+	"register_chip_neutral": "Trung tính",
+	"register_chip_formal": "Trang trọng",
+	"register_chip_informal": "Thân mật",
+	"register_chip_slang": "Từ lóng",
+	"sort_freq": "Theo tần suất",
+	"sort_alpha": "A–Z",
+	"sort_random": "Ngẫu nhiên",
+	"template_summary_word": "từ",
+	"template_summary_tap": "chạm: {block}",
+	"month_short_1": "thg 1",
+	"month_short_2": "thg 2",
+	"month_short_3": "thg 3",
+	"month_short_4": "thg 4",
+	"month_short_5": "thg 5",
+	"month_short_6": "thg 6",
+	"month_short_7": "thg 7",
+	"month_short_8": "thg 8",
+	"month_short_9": "thg 9",
+	"month_short_10": "thg 10",
+	"month_short_11": "thg 11",
+	"month_short_12": "thg 12",
+	"weekday_short_0": "CN",
+	"weekday_short_1": "T2",
+	"weekday_short_2": "T3",
+	"weekday_short_3": "T4",
+	"weekday_short_4": "T5",
+	"weekday_short_5": "T6",
+	"weekday_short_6": "T7",
+	"date_short": "{day} {month}",
+	"date_with_weekday": "{weekday}, {date}",
+	"day_fact_goal_done": "đã đạt ✓",
+	"day_fact_to_goal": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "còn {count} từ nữa là đạt mục tiêu"
+			}
+		}
+	],
+	"day_fact_goal_missed": "chưa đạt mục tiêu",
+	"day_fact_in_streak": "trong chuỗi",
+	"all_in_streak_from_start": "Không bỏ lỡ ngày nào từ buổi học đầu tiên",
+	"all_in_streak_visible": "Mọi ngày trên lịch đều trong chuỗi",
+	"settings_title": "Cài đặt",
+	"stats_title": "Thống kê",
+	"settings_group_sessions": "Luyện tập",
+	"settings_daily_goal": "Mục tiêu ngày",
+	"settings_daily_goal_note": "Số từ mỗi ngày để giữ chuỗi, cả hai chế độ",
+	"queue_title": "Hàng đợi",
+	"settings_group_modes": "Chế độ",
+	"template_title": "Mẫu thẻ",
+	"settings_cloze_value_typing": "Gõ từ",
+	"cloze_mode_choice": "4 từ",
+	"settings_group_app": "Ứng dụng",
+	"settings_theme": "Chủ đề",
+	"theme_light": "Sáng",
+	"theme_dark": "Tối",
+	"theme_auto": "Tự động",
+	"settings_support": "Ủng hộ dự án",
+	"settings_group_prototype": "Bản thử nghiệm",
+	"settings_reset": "Đặt lại dữ liệu",
+	"settings_reset_confirm": "Xóa tiến độ và cài đặt rồi tạo lại dữ liệu mẫu?",
+	"settings_version": "Phiên bản {version}",
+	"queue_group_daily": "Mỗi ngày",
+	"queue_new_per_day": "Từ mới mỗi ngày",
+	"queue_new_order": "Từ mới",
+	"queue_order_first": "Trước",
+	"queue_order_mixed": "Xen kẽ",
+	"queue_order_last": "Sau cùng",
+	"queue_cloze_words": "Từ vào Cloze",
+	"queue_entry_after_forward": "Sau chế độ thuận",
+	"queue_entry_on_add": "Ngay",
+	"queue_cloze_note": "Sau chế độ thuận — khi khoảng cách ôn đạt 7 ngày. Ngay — sau khi thêm từ; từ mới dùng chung giới hạn hằng ngày với chế độ thuận.",
+	"queue_group_intervals": "Khoảng cách ôn",
+	"queue_on_success": "Khi đúng",
+	"queue_on_fail": "Khi sai",
+	"queue_factor_note": "khoảng cách × hệ số",
+	"queue_min_interval": "Khoảng cách tối thiểu",
+	"queue_min_interval_note": "khoảng cách không giảm dưới mức này",
+	"queue_min_1h": "1 giờ",
+	"queue_min_4h": "4 giờ",
+	"queue_min_1d": "1 ngày",
+	"queue_group_demo": "Cách hoạt động",
+	"queue_demo_note": "Bản demo được tính lại khi bạn đổi cài đặt. Không ảnh hưởng đến từ thật.",
+	"queue_demo_forgot": "Không nhớ ra",
+	"queue_demo_recalled": "Nhớ ra",
+	"queue_demo_reset": "Đặt lại demo",
+	"queue_demo_added": "Đã thêm",
+	"queue_demo_step": "Lần {n}",
+	"queue_demo_hint": "Nhấn “Nhớ ra” hoặc “Không nhớ ra”",
+	"template_mode_shown": "Ngay",
+	"template_mode_tap": "Khi chạm",
+	"template_mode_off": "Tắt",
+	"template_intro": "Thứ tự các khối (≡ để kéo) và cách chúng hiện khi ôn ở chế độ thuận. Ngoài lúc ôn, mọi khối đang bật đều mở sẵn.",
+	"template_move_block": "Di chuyển “{block}” (phím mũi tên lên và xuống)",
+	"template_preview_title": "Khi ôn sẽ trông thế này:",
+	"nav_back": "Quay lại",
+	"nav_session": "Buổi học",
+	"cloze_settings_title": "Cài đặt Cloze",
+	"cloze_settings_paused": "Buổi học đang tạm dừng. Thay đổi được áp dụng ngay.",
+	"cloze_group_answer": "Cách trả lời",
+	"cloze_mode_typing": "⌨ Gõ từ",
+	"cloze_group_always": "Luôn hiện",
+	"cloze_show_translation": "Bản dịch câu",
+	"cloze_show_translation_note": "Nếu tắt, sẽ mở bằng gợi ý",
+	"cloze_show_meta": "Chi tiết từ",
+	"cloze_show_meta_note": "Từ loại, trình độ, văn phong. Nếu tắt, sẽ mở bằng gợi ý",
+	"cloze_group_transition": "Chuyển tiếp",
+	"cloze_auto_advance": "Tự động chuyển sang từ tiếp theo",
+	"cloze_auto_advance_note": "Khi trả lời đúng, từ tiếp theo mở ngay",
+	"stats_streak_record": "kỷ lục: {record}",
+	"stats_in_app": "trong ứng dụng",
+	"stats_avg_per_day": "trung bình/ngày",
+	"stats_words_heading": "Từ vựng",
+	"stats_bar_added": "Đã thêm",
+	"stats_bar_forward": "Nhận ra ≥ 7 ngày",
+	"stats_bar_cloze": "Nhớ ra ≥ 7 ngày",
+	"calendar_label": "Lịch học",
+	"weekday_initial_mon": "T2",
+	"weekday_initial_tue": "T3",
+	"weekday_initial_wed": "T4",
+	"weekday_initial_thu": "T5",
+	"weekday_initial_fri": "T6",
+	"weekday_initial_sat": "T7",
+	"weekday_initial_sun": "CN",
+	"calendar_day_label": "{day}: {time}",
+	"calendar_day_today": "{day}, hôm nay",
+	"calendar_legend_max": "20+ phút",
+	"calendar_legend_streak": "chuỗi",
+	"my_words_title": "Từ của tôi · {total}",
+	"my_words_filter_label": "Bộ lọc",
+	"my_words_filter_all": "Tất cả",
+	"my_words_filter_forward": "Nhận ra ≥7",
+	"my_words_filter_cloze": "Nhớ ra ≥7",
+	"my_words_search_placeholder": "Tìm trong từ của tôi…",
+	"my_words_search_label": "Tìm trong từ của tôi",
+	"my_words_empty_none": "Chưa có từ nào. Bạn có thể thêm từ ở mục “Thêm”.",
+	"my_words_empty_search": "Không tìm thấy gì",
+	"my_words_empty_filtered": "Chưa có từ nào đạt khoảng cách 7 ngày",
+	"my_words_mode_forward": "Từ → bản dịch",
+	"my_words_mode_cloze": "Cloze → từ",
+	"my_words_pill_interval": "{mode}: {interval}",
+	"my_words_pill_never": "{mode}: chưa ôn lần nào",
+	"streak_goal_remaining": [
+		{
+			"declarations": [
+				"input count",
+				"input number",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "🔥 Còn {number} từ nữa để giữ chuỗi"
+			}
+		}
+	],
+	"streak_goal_reached": "🔥 Hôm nay đã được tính vào chuỗi",
+	"session_streak": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "Chuỗi: {count} ngày 🔥"
+			}
+		}
+	],
+	"session_done_title": "Hoàn thành buổi học",
+	"session_done_button": "Xong",
+	"summary_remember_forgot": "nhớ / không nhớ",
+	"summary_correct_wrong": "đúng / sai",
+	"summary_time": "thời gian",
+	"session_settings_label": "Cài đặt chế độ",
+	"empty_today_title": "Hôm nay xong rồi",
+	"empty_next_soon": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "{count} từ tiếp theo — chưa đầy một giờ nữa"
+			}
+		}
+	],
+	"empty_next_in": [
+		{
+			"declarations": [
+				"input count",
+				"input interval",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "{count} từ tiếp theo — sau {interval} nữa"
+			}
+		}
+	],
+	"empty_tomorrow": "Hàng đợi ngày mai: {count}",
+	"empty_add_words": "Thêm từ mới →",
+	"forward_title": "Từ → bản dịch",
+	"cloze_title": "Cloze → từ",
+	"forward_label_new": "Từ mới",
+	"forward_label_repeat": "Ôn lại",
+	"forward_remember": "Nhớ",
+	"forward_forgot": "Không nhớ",
+	"session_next": "Tiếp",
+	"forward_tap_hint": "chạm — hiện {block} ({opened} / {total})",
+	"cloze_hint_translation": "Bản dịch",
+	"cloze_hint_letter_first": "Chữ cái 1",
+	"cloze_hint_letter_second": "Chữ cái 2",
+	"cloze_hint_meta": "Chi tiết",
+	"cloze_field_label": "Từ còn thiếu",
+	"cloze_ruled_out": "Chắc chắn không phải: {words}",
+	"cloze_right_answer": "Đáp án đúng: {answer}",
+	"cloze_open_card": "Mở thẻ {word} ›",
+	"cloze_confirm": "Xác nhận",
+	"cloze_give_up": "Bỏ cuộc",
+	"cloze_choice_correct": "{choice} — đúng",
+	"cloze_choice_wrong": "{choice} — sai",
+	"cloze_onboarding_note": "Bạn có thể đổi bất cứ lúc nào: ⚙︎ trong buổi học hoặc “Cài đặt › Cloze”.",
+	"cloze_start": "Bắt đầu",
+	"word_not_found": "Không tìm thấy từ",
+	"add_title": "Thêm",
+	"add_empty": "Không tìm thấy gì",
+	"add_count_added": [
+		{
+			"declarations": [
+				"input count",
+				"input added",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "{count} từ · đã thêm {added}"
+			}
+		}
+	],
+	"add_word_card_label": "Thẻ {word}",
+	"add_search_open": "Tìm kiếm",
+	"filter_levels": "Trình độ",
+	"filter_pos": "Từ loại",
+	"filter_all_open": "Tất cả bộ lọc",
+	"filter_title_all": "Bộ lọc",
+	"filter_multi_hint": "Có thể chọn nhiều",
+	"filter_register": "Văn phong",
+	"filter_only_new": "Chỉ từ mới",
+	"filter_sort": "Sắp xếp",
+	"filter_show": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "Hiện {count} từ"
+			}
+		}
+	],
+	"sheet_reset": "Đặt lại",
+	"search_close": "Đóng tìm kiếm",
+	"search_placeholder": "Tìm từ",
+	"search_label": "Tìm từ",
+	"search_clear": "Xóa",
+	"stepper_less": "Giảm",
+	"stepper_more": "Tăng",
+	"link_opens_new_tab": "(mở trong tab mới)",
+	"learn_add": "Học",
+	"learn_in_progress": "✓ Đang học · bỏ",
+	"word_back_add": "Thêm",
+	"word_back_my_words": "Từ của tôi",
+	"word_template_label": "Mẫu thẻ",
+	"tab_add": "Thêm",
+	"tab_forward": "Từ → bản dịch",
+	"tab_cloze": "Cloze → từ",
+	"tab_settings": "Cài đặt",
+	"settings_language": "Ngôn ngữ",
+	"language_title": "Ngôn ngữ"
+}

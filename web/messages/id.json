@@ -1,1 +1,417 @@
-{}
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"boot_loading": "Memuat kamus…",
+	"boot_retry": "Gagal memuat kamus, mencoba lagi…",
+	"words_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "{count} kata"
+			}
+		}
+	],
+	"days_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "{count} hari"
+			}
+		}
+	],
+	"streak_days_in_a_row": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "hari berturut-turut"
+			}
+		}
+	],
+	"stats_days_of_practice": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "hari latihan"
+			}
+		}
+	],
+	"summary_words_reviewed": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "kata diulang"
+			}
+		}
+	],
+	"summary_words_new": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "kata baru"
+			}
+		}
+	],
+	"time_hours": "{count} jam",
+	"time_minutes": "{count} mnt",
+	"interval_h": "{value} jam",
+	"interval_d": "{value} hr",
+	"interval_mo": "{value} bln",
+	"interval_y": "{value} thn",
+	"pos_noun": "nomina",
+	"pos_verb": "verba",
+	"pos_adjective": "adjektiva",
+	"pos_adverb": "adverbia",
+	"register_neutral": "netral",
+	"register_formal": "formal",
+	"register_informal": "informal",
+	"register_slang": "gaul",
+	"block_translations": "Terjemahan",
+	"block_definition": "Definisi",
+	"block_examples": "Contoh",
+	"block_collocations": "Kolokasi",
+	"block_similar": "Kata mirip",
+	"block_inline_translations": "terjemahan",
+	"block_inline_definition": "definisi",
+	"block_inline_examples": "contoh",
+	"block_inline_collocations": "kolokasi",
+	"block_inline_similar": "kata mirip",
+	"pos_chip_noun": "Nomina",
+	"pos_chip_verb": "Verba",
+	"pos_chip_adjective": "Adj.",
+	"pos_chip_adverb": "Adverbia",
+	"register_chip_neutral": "Netral",
+	"register_chip_formal": "Formal",
+	"register_chip_informal": "Informal",
+	"register_chip_slang": "Gaul",
+	"sort_freq": "Menurut frekuensi",
+	"sort_alpha": "A–Z",
+	"sort_random": "Acak",
+	"template_summary_word": "kata",
+	"template_summary_tap": "ketuk: {block}",
+	"month_short_1": "jan",
+	"month_short_2": "feb",
+	"month_short_3": "mar",
+	"month_short_4": "apr",
+	"month_short_5": "mei",
+	"month_short_6": "jun",
+	"month_short_7": "jul",
+	"month_short_8": "agu",
+	"month_short_9": "sep",
+	"month_short_10": "okt",
+	"month_short_11": "nov",
+	"month_short_12": "des",
+	"weekday_short_0": "Min",
+	"weekday_short_1": "Sen",
+	"weekday_short_2": "Sel",
+	"weekday_short_3": "Rab",
+	"weekday_short_4": "Kam",
+	"weekday_short_5": "Jum",
+	"weekday_short_6": "Sab",
+	"date_short": "{day} {month}",
+	"date_with_weekday": "{weekday}, {date}",
+	"day_fact_goal_done": "target ✓",
+	"day_fact_to_goal": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "{count} kata lagi menuju target"
+			}
+		}
+	],
+	"day_fact_goal_missed": "target tidak tercapai",
+	"day_fact_in_streak": "di runtunan",
+	"all_in_streak_from_start": "Tak ada hari terlewat sejak latihan pertama",
+	"all_in_streak_visible": "Semua hari di kalender masuk runtunan",
+	"settings_title": "Pengaturan",
+	"stats_title": "Statistik",
+	"settings_group_sessions": "Latihan",
+	"settings_daily_goal": "Target harian",
+	"settings_daily_goal_note": "Kata per hari untuk runtunan, kedua mode",
+	"queue_title": "Antrean",
+	"settings_group_modes": "Mode",
+	"template_title": "Templat kartu",
+	"settings_cloze_value_typing": "Ketik",
+	"cloze_mode_choice": "4 kata",
+	"settings_group_app": "Aplikasi",
+	"settings_theme": "Tema",
+	"theme_light": "Terang",
+	"theme_dark": "Gelap",
+	"theme_auto": "Otomatis",
+	"settings_support": "Dukung proyek",
+	"settings_group_prototype": "Prototipe",
+	"settings_reset": "Atur ulang data",
+	"settings_reset_confirm": "Hapus kemajuan dan pengaturan, lalu isi ulang data demo?",
+	"settings_version": "Versi {version}",
+	"queue_group_daily": "Setiap hari",
+	"queue_new_per_day": "Kata baru per hari",
+	"queue_new_order": "Kata baru",
+	"queue_order_first": "Di awal",
+	"queue_order_mixed": "Campur",
+	"queue_order_last": "Di akhir",
+	"queue_cloze_words": "Kata di Cloze",
+	"queue_entry_after_forward": "Setelah mode kata",
+	"queue_entry_on_add": "Langsung",
+	"queue_cloze_note": "Setelah mode kata — saat interval pengulangan mencapai 7 hari. Langsung — setelah ditambahkan; kata baru berbagi batas harian dengan mode kata.",
+	"queue_group_intervals": "Interval",
+	"queue_on_success": "Jika berhasil",
+	"queue_on_fail": "Jika gagal",
+	"queue_factor_note": "interval × faktor",
+	"queue_min_interval": "Interval minimum",
+	"queue_min_interval_note": "interval tidak turun di bawah ini",
+	"queue_min_1h": "1 jam",
+	"queue_min_4h": "4 jam",
+	"queue_min_1d": "1 hari",
+	"queue_group_demo": "Cara kerjanya",
+	"queue_demo_note": "Demo dihitung ulang saat pengaturan berubah. Tidak memengaruhi kata sungguhan.",
+	"queue_demo_forgot": "Lupa",
+	"queue_demo_recalled": "Ingat",
+	"queue_demo_reset": "Atur ulang demo",
+	"queue_demo_added": "Ditambahkan",
+	"queue_demo_step": "ke-{n}",
+	"queue_demo_hint": "Ketuk “Ingat” atau “Lupa”",
+	"template_mode_shown": "Langsung",
+	"template_mode_tap": "Ketuk",
+	"template_mode_off": "Mati",
+	"template_intro": "Urutan blok (≡ untuk menyeret) dan perilakunya saat pengulangan mode kata. Di luar pengulangan, semua blok yang aktif ditampilkan terbuka.",
+	"template_move_block": "Pindahkan “{block}” (tombol panah atas dan bawah)",
+	"template_preview_title": "Tampilan saat pengulangan:",
+	"nav_back": "Kembali",
+	"nav_session": "Sesi",
+	"cloze_settings_title": "Pengaturan Cloze",
+	"cloze_settings_paused": "Sesi dijeda. Perubahan langsung berlaku.",
+	"cloze_group_answer": "Cara menjawab",
+	"cloze_mode_typing": "⌨ Ketik",
+	"cloze_group_always": "Selalu tampilkan",
+	"cloze_show_translation": "Terjemahan kalimat",
+	"cloze_show_translation_note": "Jika mati, dibuka lewat petunjuk",
+	"cloze_show_meta": "Info kata",
+	"cloze_show_meta_note": "Jenis kata, tingkat, ragam. Jika mati, dibuka lewat petunjuk",
+	"cloze_group_transition": "Perpindahan",
+	"cloze_auto_advance": "Otomatis lanjut ke kata berikutnya",
+	"cloze_auto_advance_note": "Jika jawaban benar, kata berikutnya langsung dibuka",
+	"stats_streak_record": "rekor: {record}",
+	"stats_in_app": "di aplikasi",
+	"stats_avg_per_day": "rata-rata/hari",
+	"stats_words_heading": "Kata",
+	"stats_bar_added": "Ditambahkan",
+	"stats_bar_forward": "Dikenali ≥ 7 hr",
+	"stats_bar_cloze": "Diingat ≥ 7 hr",
+	"calendar_label": "Kalender latihan",
+	"weekday_initial_mon": "S",
+	"weekday_initial_tue": "S",
+	"weekday_initial_wed": "R",
+	"weekday_initial_thu": "K",
+	"weekday_initial_fri": "J",
+	"weekday_initial_sat": "S",
+	"weekday_initial_sun": "M",
+	"calendar_day_label": "{day}: {time}",
+	"calendar_day_today": "{day}, hari ini",
+	"calendar_legend_max": "20+ mnt",
+	"calendar_legend_streak": "runtunan",
+	"my_words_title": "Kata saya · {total}",
+	"my_words_filter_label": "Filter",
+	"my_words_filter_all": "Semua",
+	"my_words_filter_forward": "Dikenali ≥7",
+	"my_words_filter_cloze": "Diingat ≥7",
+	"my_words_search_placeholder": "Cari di kata saya…",
+	"my_words_search_label": "Cari di kata saya",
+	"my_words_empty_none": "Belum ada kata. Kamu bisa menambahkannya di bagian “Tambah”.",
+	"my_words_empty_search": "Tidak ada hasil",
+	"my_words_empty_filtered": "Belum ada kata dengan interval 7 hari atau lebih",
+	"my_words_mode_forward": "Kata → terjemahan",
+	"my_words_mode_cloze": "Cloze → kata",
+	"my_words_pill_interval": "{mode}: {interval}",
+	"my_words_pill_never": "{mode}: belum pernah diulang",
+	"streak_goal_remaining": [
+		{
+			"declarations": [
+				"input count",
+				"input number",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "🔥 {number} kata lagi untuk runtunan"
+			}
+		}
+	],
+	"streak_goal_reached": "🔥 Runtunan hari ini tercapai",
+	"session_streak": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "Runtunan: {count} hari 🔥"
+			}
+		}
+	],
+	"session_done_title": "Sesi selesai",
+	"session_done_button": "Selesai",
+	"summary_remember_forgot": "ingat / lupa",
+	"summary_correct_wrong": "benar / salah",
+	"summary_time": "waktu",
+	"session_settings_label": "Pengaturan mode",
+	"empty_today_title": "Selesai untuk hari ini",
+	"empty_next_soon": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "{count} kata berikutnya — kurang dari satu jam lagi"
+			}
+		}
+	],
+	"empty_next_in": [
+		{
+			"declarations": [
+				"input count",
+				"input interval",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "{count} kata berikutnya — {interval} lagi"
+			}
+		}
+	],
+	"empty_tomorrow": "Antrean besok: {count}",
+	"empty_add_words": "Tambah kata baru →",
+	"forward_title": "Kata → terjemahan",
+	"cloze_title": "Cloze → kata",
+	"forward_label_new": "Kata baru",
+	"forward_label_repeat": "Diulang",
+	"forward_remember": "Ingat",
+	"forward_forgot": "Lupa",
+	"session_next": "Lanjut",
+	"forward_tap_hint": "ketuk — lihat {block} ({opened} / {total})",
+	"cloze_hint_translation": "Terjemahan",
+	"cloze_hint_letter_first": "Huruf ke-1",
+	"cloze_hint_letter_second": "Huruf ke-2",
+	"cloze_hint_meta": "Info",
+	"cloze_field_label": "Kata yang hilang",
+	"cloze_ruled_out": "Pasti bukan: {words}",
+	"cloze_right_answer": "Jawaban benar: {answer}",
+	"cloze_open_card": "Buka kartu {word} ›",
+	"cloze_confirm": "Konfirmasi",
+	"cloze_give_up": "Menyerah",
+	"cloze_choice_correct": "{choice} — benar",
+	"cloze_choice_wrong": "{choice} — salah",
+	"cloze_onboarding_note": "Kamu bisa mengubahnya kapan saja: ⚙︎ di sesi atau “Pengaturan › Cloze”.",
+	"cloze_start": "Mulai",
+	"word_not_found": "Kata tidak ditemukan",
+	"add_title": "Tambah",
+	"add_empty": "Tidak ada hasil",
+	"add_count_added": [
+		{
+			"declarations": [
+				"input count",
+				"input added",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "{count} kata · {added} sudah ditambahkan"
+			}
+		}
+	],
+	"add_word_card_label": "Kartu {word}",
+	"add_search_open": "Cari",
+	"filter_levels": "Tingkat",
+	"filter_pos": "Jenis kata",
+	"filter_all_open": "Semua filter",
+	"filter_title_all": "Filter",
+	"filter_multi_hint": "Bisa pilih lebih dari satu",
+	"filter_register": "Ragam",
+	"filter_only_new": "Hanya kata baru",
+	"filter_sort": "Urutan",
+	"filter_show": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=*": "Tampilkan {count} kata"
+			}
+		}
+	],
+	"sheet_reset": "Atur ulang",
+	"search_close": "Tutup pencarian",
+	"search_placeholder": "Kata",
+	"search_label": "Cari kata",
+	"search_clear": "Hapus",
+	"stepper_less": "Kurangi",
+	"stepper_more": "Tambah",
+	"link_opens_new_tab": "(terbuka di tab baru)",
+	"learn_add": "Pelajari",
+	"learn_in_progress": "✓ Sedang dipelajari · hapus",
+	"word_back_add": "Tambah",
+	"word_back_my_words": "Kata saya",
+	"word_template_label": "Templat kartu",
+	"tab_add": "Tambah",
+	"tab_forward": "Kata → terjemahan",
+	"tab_cloze": "Cloze → kata",
+	"tab_settings": "Pengaturan",
+	"settings_language": "Bahasa",
+	"language_title": "Bahasa"
+}

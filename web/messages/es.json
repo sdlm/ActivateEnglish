@@ -1,1 +1,443 @@
-{}
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"boot_loading": "Cargando el diccionario…",
+	"boot_retry": "No se pudo cargar el diccionario, reintentando…",
+	"words_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} palabra",
+				"countPlural=many": "{count} de palabras",
+				"countPlural=*": "{count} palabras"
+			}
+		}
+	],
+	"days_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} día",
+				"countPlural=many": "{count} de días",
+				"countPlural=*": "{count} días"
+			}
+		}
+	],
+	"streak_days_in_a_row": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "día seguido",
+				"countPlural=many": "de días seguidos",
+				"countPlural=*": "días seguidos"
+			}
+		}
+	],
+	"stats_days_of_practice": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "día de práctica",
+				"countPlural=many": "de días de práctica",
+				"countPlural=*": "días de práctica"
+			}
+		}
+	],
+	"summary_words_reviewed": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "palabra repasada",
+				"countPlural=many": "de palabras repasadas",
+				"countPlural=*": "palabras repasadas"
+			}
+		}
+	],
+	"summary_words_new": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "palabra nueva",
+				"countPlural=many": "de palabras nuevas",
+				"countPlural=*": "palabras nuevas"
+			}
+		}
+	],
+	"time_hours": "{count} h",
+	"time_minutes": "{count} min",
+	"interval_h": "{value} h",
+	"interval_d": "{value} d",
+	"interval_mo": "{value} mes",
+	"interval_y": "{value} a",
+	"pos_noun": "sustantivo",
+	"pos_verb": "verbo",
+	"pos_adjective": "adjetivo",
+	"pos_adverb": "adverbio",
+	"register_neutral": "neutro",
+	"register_formal": "formal",
+	"register_informal": "informal",
+	"register_slang": "jerga",
+	"block_translations": "Traducción",
+	"block_definition": "Definición",
+	"block_examples": "Ejemplos",
+	"block_collocations": "Combinaciones",
+	"block_similar": "Similares",
+	"block_inline_translations": "traducción",
+	"block_inline_definition": "definición",
+	"block_inline_examples": "ejemplos",
+	"block_inline_collocations": "combinaciones",
+	"block_inline_similar": "similares",
+	"pos_chip_noun": "Sust.",
+	"pos_chip_verb": "Verbo",
+	"pos_chip_adjective": "Adj.",
+	"pos_chip_adverb": "Adv.",
+	"register_chip_neutral": "Neutro",
+	"register_chip_formal": "Formal",
+	"register_chip_informal": "Informal",
+	"register_chip_slang": "Jerga",
+	"sort_freq": "Por frecuencia",
+	"sort_alpha": "A–Z",
+	"sort_random": "Aleatorio",
+	"template_summary_word": "palabra",
+	"template_summary_tap": "toque: {block}",
+	"month_short_1": "ene",
+	"month_short_2": "feb",
+	"month_short_3": "mar",
+	"month_short_4": "abr",
+	"month_short_5": "may",
+	"month_short_6": "jun",
+	"month_short_7": "jul",
+	"month_short_8": "ago",
+	"month_short_9": "sep",
+	"month_short_10": "oct",
+	"month_short_11": "nov",
+	"month_short_12": "dic",
+	"weekday_short_0": "Dom",
+	"weekday_short_1": "Lun",
+	"weekday_short_2": "Mar",
+	"weekday_short_3": "Mié",
+	"weekday_short_4": "Jue",
+	"weekday_short_5": "Vie",
+	"weekday_short_6": "Sáb",
+	"date_short": "{day} {month}",
+	"date_with_weekday": "{weekday}, {date}",
+	"day_fact_goal_done": "meta ✓",
+	"day_fact_to_goal": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "falta {count} palabra para la meta",
+				"countPlural=many": "faltan {count} de palabras para la meta",
+				"countPlural=*": "faltan {count} palabras para la meta"
+			}
+		}
+	],
+	"day_fact_goal_missed": "meta no cumplida",
+	"day_fact_in_streak": "en racha",
+	"all_in_streak_from_start": "Ni un día sin practicar desde que empezaste",
+	"all_in_streak_visible": "Cada día del calendario está en racha",
+	"settings_title": "Ajustes",
+	"stats_title": "Estadísticas",
+	"settings_group_sessions": "Práctica",
+	"settings_daily_goal": "Meta diaria",
+	"settings_daily_goal_note": "Palabras al día para la racha, en ambos modos",
+	"queue_title": "Cola",
+	"settings_group_modes": "Modos",
+	"template_title": "Plantilla de tarjeta",
+	"settings_cloze_value_typing": "Escribir",
+	"cloze_mode_choice": "4 palabras",
+	"settings_group_app": "Aplicación",
+	"settings_theme": "Tema",
+	"theme_light": "Claro",
+	"theme_dark": "Oscuro",
+	"theme_auto": "Auto",
+	"settings_support": "Apoyar el proyecto",
+	"settings_group_prototype": "Prototipo",
+	"settings_reset": "Borrar datos",
+	"settings_reset_confirm": "¿Borrar el progreso y los ajustes y volver a cargar los datos de demostración?",
+	"settings_version": "Versión {version}",
+	"queue_group_daily": "Cada día",
+	"queue_new_per_day": "Palabras nuevas al día",
+	"queue_new_order": "Palabras nuevas",
+	"queue_order_first": "Primero",
+	"queue_order_mixed": "Mezcladas",
+	"queue_order_last": "Al final",
+	"queue_cloze_words": "Palabras en Cloze",
+	"queue_entry_after_forward": "Tras aprenderla",
+	"queue_entry_on_add": "Directo",
+	"queue_cloze_note": "Tras aprenderla: cuando el intervalo de repaso llegue a 7 días. Directo: al agregarla; las palabras nuevas comparten el límite diario con el modo Palabra → traducción.",
+	"queue_group_intervals": "Intervalos",
+	"queue_on_success": "Si aciertas",
+	"queue_on_fail": "Si fallas",
+	"queue_factor_note": "intervalo × factor",
+	"queue_min_interval": "Intervalo mínimo",
+	"queue_min_interval_note": "el intervalo nunca baja de este valor",
+	"queue_min_1h": "1 h",
+	"queue_min_4h": "4 h",
+	"queue_min_1d": "1 d",
+	"queue_group_demo": "Cómo funciona",
+	"queue_demo_note": "La demo se recalcula al cambiar los ajustes. No afecta a tus palabras reales.",
+	"queue_demo_forgot": "No recordé",
+	"queue_demo_recalled": "Recordé",
+	"queue_demo_reset": "Reiniciar demo",
+	"queue_demo_added": "Agregada",
+	"queue_demo_step": "{n}.ª",
+	"queue_demo_hint": "Toca «Recordé» o «No recordé»",
+	"template_mode_shown": "Directo",
+	"template_mode_tap": "Al tocar",
+	"template_mode_off": "Apagado",
+	"template_intro": "Orden de los bloques (≡ para arrastrar) y cómo se muestran en el repaso Palabra → traducción. Fuera del repaso se ven todos los bloques activados.",
+	"template_move_block": "Mover «{block}» (flechas arriba y abajo)",
+	"template_preview_title": "Así se verá en el repaso:",
+	"nav_back": "Atrás",
+	"nav_session": "Sesión",
+	"cloze_settings_title": "Ajustes de Cloze",
+	"cloze_settings_paused": "La sesión está en pausa. Los cambios se aplican al instante.",
+	"cloze_group_answer": "Modo de respuesta",
+	"cloze_mode_typing": "⌨ Escribir",
+	"cloze_group_always": "Mostrar siempre",
+	"cloze_show_translation": "Traducción de la oración",
+	"cloze_show_translation_note": "Si está apagado, se abre como pista",
+	"cloze_show_meta": "Detalles",
+	"cloze_show_meta_note": "Categoría gramatical, nivel y registro. Si está apagado, se abre como pista",
+	"cloze_group_transition": "Avance",
+	"cloze_auto_advance": "Avance automático a la siguiente palabra",
+	"cloze_auto_advance_note": "Si respondes bien, se abre enseguida la siguiente palabra",
+	"stats_streak_record": "récord: {record}",
+	"stats_in_app": "en la app",
+	"stats_avg_per_day": "promedio/día",
+	"stats_words_heading": "Palabras",
+	"stats_bar_added": "Agregadas",
+	"stats_bar_forward": "Conozco ≥ 7 d",
+	"stats_bar_cloze": "Recuerdo ≥ 7 d",
+	"calendar_label": "Calendario de práctica",
+	"weekday_initial_mon": "L",
+	"weekday_initial_tue": "M",
+	"weekday_initial_wed": "M",
+	"weekday_initial_thu": "J",
+	"weekday_initial_fri": "V",
+	"weekday_initial_sat": "S",
+	"weekday_initial_sun": "D",
+	"calendar_day_label": "{day}: {time}",
+	"calendar_day_today": "{day}, hoy",
+	"calendar_legend_max": "20+ min",
+	"calendar_legend_streak": "racha",
+	"my_words_title": "Mis palabras · {total}",
+	"my_words_filter_label": "Filtro",
+	"my_words_filter_all": "Todas",
+	"my_words_filter_forward": "Conozco ≥7",
+	"my_words_filter_cloze": "Recuerdo ≥7",
+	"my_words_search_placeholder": "Buscar en mis palabras…",
+	"my_words_search_label": "Buscar en mis palabras",
+	"my_words_empty_none": "Aún no hay palabras. Puedes agregarlas en la sección «Agregar».",
+	"my_words_empty_search": "No se encontró nada",
+	"my_words_empty_filtered": "Aún no hay palabras con un intervalo de 7 días o más",
+	"my_words_mode_forward": "Palabra → traducción",
+	"my_words_mode_cloze": "Cloze → palabra",
+	"my_words_pill_interval": "{mode}: {interval}",
+	"my_words_pill_never": "{mode}: aún sin repasar",
+	"streak_goal_remaining": [
+		{
+			"declarations": [
+				"input count",
+				"input number",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "🔥 Falta {number} palabra para la racha",
+				"countPlural=many": "🔥 Faltan {number} de palabras para la racha",
+				"countPlural=*": "🔥 Faltan {number} palabras para la racha"
+			}
+		}
+	],
+	"streak_goal_reached": "🔥 Racha de hoy conseguida",
+	"session_streak": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "Racha: {count} día 🔥",
+				"countPlural=many": "Racha: {count} de días 🔥",
+				"countPlural=*": "Racha: {count} días 🔥"
+			}
+		}
+	],
+	"session_done_title": "Sesión terminada",
+	"session_done_button": "Listo",
+	"summary_remember_forgot": "lo sé / no lo sé",
+	"summary_correct_wrong": "aciertos / errores",
+	"summary_time": "tiempo",
+	"session_settings_label": "Ajustes del modo",
+	"empty_today_title": "Eso es todo por hoy",
+	"empty_next_soon": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "Siguiente repaso: {count} palabra en menos de una hora",
+				"countPlural=many": "Siguiente repaso: {count} de palabras en menos de una hora",
+				"countPlural=*": "Siguiente repaso: {count} palabras en menos de una hora"
+			}
+		}
+	],
+	"empty_next_in": [
+		{
+			"declarations": [
+				"input count",
+				"input interval",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "Siguiente repaso: {count} palabra en {interval}",
+				"countPlural=many": "Siguiente repaso: {count} de palabras en {interval}",
+				"countPlural=*": "Siguiente repaso: {count} palabras en {interval}"
+			}
+		}
+	],
+	"empty_tomorrow": "Mañana en la cola: {count}",
+	"empty_add_words": "Agregar palabras nuevas →",
+	"forward_title": "Palabra → traducción",
+	"cloze_title": "Cloze → palabra",
+	"forward_label_new": "Palabra nueva",
+	"forward_label_repeat": "Repaso",
+	"forward_remember": "Lo sé",
+	"forward_forgot": "No lo sé",
+	"session_next": "Seguir",
+	"forward_tap_hint": "toca para ver {block} ({opened} / {total})",
+	"cloze_hint_translation": "Traducción",
+	"cloze_hint_letter_first": "1.ª letra",
+	"cloze_hint_letter_second": "2.ª letra",
+	"cloze_hint_meta": "Detalles",
+	"cloze_field_label": "Palabra que falta",
+	"cloze_ruled_out": "Seguro que no: {words}",
+	"cloze_right_answer": "Respuesta correcta: {answer}",
+	"cloze_open_card": "Abrir tarjeta de {word} ›",
+	"cloze_confirm": "Confirmar",
+	"cloze_give_up": "Me rindo",
+	"cloze_choice_correct": "{choice}: correcta",
+	"cloze_choice_wrong": "{choice}: incorrecta",
+	"cloze_onboarding_note": "Puedes cambiarlo cuando quieras: ⚙︎ en la sesión o «Ajustes › Cloze».",
+	"cloze_start": "Empezar",
+	"word_not_found": "Palabra no encontrada",
+	"add_title": "Agregar",
+	"add_empty": "No se encontró nada",
+	"add_count_added": [
+		{
+			"declarations": [
+				"input count",
+				"input added",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} palabra · agregadas: {added}",
+				"countPlural=many": "{count} de palabras · agregadas: {added}",
+				"countPlural=*": "{count} palabras · agregadas: {added}"
+			}
+		}
+	],
+	"add_word_card_label": "Tarjeta de {word}",
+	"add_search_open": "Buscar",
+	"filter_levels": "Nivel",
+	"filter_pos": "Categoría",
+	"filter_all_open": "Todos los filtros",
+	"filter_title_all": "Filtros",
+	"filter_multi_hint": "Puedes elegir varios",
+	"filter_register": "Registro",
+	"filter_only_new": "Solo palabras nuevas",
+	"filter_sort": "Ordenar",
+	"filter_show": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "Mostrar {count} palabra",
+				"countPlural=many": "Mostrar {count} de palabras",
+				"countPlural=*": "Mostrar {count} palabras"
+			}
+		}
+	],
+	"sheet_reset": "Restablecer",
+	"search_close": "Cerrar búsqueda",
+	"search_placeholder": "Palabra",
+	"search_label": "Buscar palabra",
+	"search_clear": "Borrar",
+	"stepper_less": "Menos",
+	"stepper_more": "Más",
+	"link_opens_new_tab": "(se abre en una pestaña nueva)",
+	"learn_add": "Aprender",
+	"learn_in_progress": "✓ Aprendiendo · quitar",
+	"word_back_add": "Agregar",
+	"word_back_my_words": "Mis palabras",
+	"word_template_label": "Plantilla de tarjeta",
+	"tab_add": "Agregar",
+	"tab_forward": "Palabra → traducción",
+	"tab_cloze": "Cloze → palabra",
+	"tab_settings": "Ajustes",
+	"settings_language": "Idioma",
+	"language_title": "Idioma"
+}

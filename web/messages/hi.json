@@ -1,1 +1,430 @@
-{}
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"boot_loading": "शब्दकोश लोड हो रहा है…",
+	"boot_retry": "शब्दकोश लोड नहीं हुआ, फिर से कोशिश कर रहे हैं…",
+	"words_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} शब्द",
+				"countPlural=*": "{count} शब्द"
+			}
+		}
+	],
+	"days_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} दिन",
+				"countPlural=*": "{count} दिन"
+			}
+		}
+	],
+	"streak_days_in_a_row": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "दिन लगातार",
+				"countPlural=*": "दिन लगातार"
+			}
+		}
+	],
+	"stats_days_of_practice": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "अभ्यास का दिन",
+				"countPlural=*": "अभ्यास के दिन"
+			}
+		}
+	],
+	"summary_words_reviewed": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "शब्द दोहराया",
+				"countPlural=*": "शब्द दोहराए"
+			}
+		}
+	],
+	"summary_words_new": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "नया शब्द",
+				"countPlural=*": "नए शब्द"
+			}
+		}
+	],
+	"time_hours": "{count} घंटे",
+	"time_minutes": "{count} मिनट",
+	"interval_h": "{value} घंटे",
+	"interval_d": "{value} दिन",
+	"interval_mo": "{value} महीने",
+	"interval_y": "{value} साल",
+	"pos_noun": "संज्ञा",
+	"pos_verb": "क्रिया",
+	"pos_adjective": "विशेषण",
+	"pos_adverb": "क्रि.वि.",
+	"register_neutral": "सामान्य",
+	"register_formal": "औपचारिक",
+	"register_informal": "बोलचाल",
+	"register_slang": "स्लैंग",
+	"block_translations": "अनुवाद",
+	"block_definition": "परिभाषा",
+	"block_examples": "उदाहरण",
+	"block_collocations": "शब्द-युग्म",
+	"block_similar": "मिलते-जुलते शब्द",
+	"block_inline_translations": "अनुवाद",
+	"block_inline_definition": "परिभाषा",
+	"block_inline_examples": "उदाहरण",
+	"block_inline_collocations": "शब्द-युग्म",
+	"block_inline_similar": "मिलते-जुलते शब्द",
+	"pos_chip_noun": "संज्ञा",
+	"pos_chip_verb": "क्रिया",
+	"pos_chip_adjective": "विशेषण",
+	"pos_chip_adverb": "क्रि.वि.",
+	"register_chip_neutral": "सामान्य",
+	"register_chip_formal": "औपचारिक",
+	"register_chip_informal": "बोलचाल",
+	"register_chip_slang": "स्लैंग",
+	"sort_freq": "आवृत्ति के अनुसार",
+	"sort_alpha": "अ–ज्ञ",
+	"sort_random": "रैंडम",
+	"template_summary_word": "शब्द",
+	"template_summary_tap": "टैप: {block}",
+	"month_short_1": "जन॰",
+	"month_short_2": "फ़र॰",
+	"month_short_3": "मार्च",
+	"month_short_4": "अप्रैल",
+	"month_short_5": "मई",
+	"month_short_6": "जून",
+	"month_short_7": "जुल॰",
+	"month_short_8": "अग॰",
+	"month_short_9": "सित॰",
+	"month_short_10": "अक्तू॰",
+	"month_short_11": "नव॰",
+	"month_short_12": "दिस॰",
+	"weekday_short_0": "रवि",
+	"weekday_short_1": "सोम",
+	"weekday_short_2": "मंगल",
+	"weekday_short_3": "बुध",
+	"weekday_short_4": "गुरु",
+	"weekday_short_5": "शुक्र",
+	"weekday_short_6": "शनि",
+	"date_short": "{day} {month}",
+	"date_with_weekday": "{weekday}, {date}",
+	"day_fact_goal_done": "लक्ष्य ✓",
+	"day_fact_to_goal": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "लक्ष्य तक {count} शब्द बाकी",
+				"countPlural=*": "लक्ष्य तक {count} शब्द बाकी"
+			}
+		}
+	],
+	"day_fact_goal_missed": "लक्ष्य पूरा नहीं हुआ",
+	"day_fact_in_streak": "स्ट्रीक में",
+	"all_in_streak_from_start": "पहले अभ्यास से अब तक एक भी दिन नहीं छूटा",
+	"all_in_streak_visible": "कैलेंडर के सभी दिन स्ट्रीक में हैं",
+	"settings_title": "सेटिंग्स",
+	"stats_title": "आँकड़े",
+	"settings_group_sessions": "अभ्यास",
+	"settings_daily_goal": "रोज़ का लक्ष्य",
+	"settings_daily_goal_note": "स्ट्रीक के लिए रोज़ कितने शब्द, दोनों मोड में",
+	"queue_title": "क़तार",
+	"settings_group_modes": "मोड",
+	"template_title": "कार्ड टेम्पलेट",
+	"settings_cloze_value_typing": "टाइपिंग",
+	"cloze_mode_choice": "4 शब्द",
+	"settings_group_app": "ऐप",
+	"settings_theme": "थीम",
+	"theme_light": "लाइट",
+	"theme_dark": "डार्क",
+	"theme_auto": "ऑटो",
+	"settings_support": "प्रोजेक्ट का साथ दो",
+	"settings_group_prototype": "प्रोटोटाइप",
+	"settings_reset": "डेटा रीसेट करो",
+	"settings_reset_confirm": "प्रगति और सेटिंग्स मिटाकर डेमो डेटा फिर से डालना है?",
+	"settings_version": "संस्करण {version}",
+	"queue_group_daily": "हर दिन",
+	"queue_new_per_day": "रोज़ नए शब्द",
+	"queue_new_order": "नए शब्द",
+	"queue_order_first": "पहले",
+	"queue_order_mixed": "मिलाकर",
+	"queue_order_last": "आख़िर में",
+	"queue_cloze_words": "Cloze में शब्द",
+	"queue_entry_after_forward": "सीधे मोड के बाद",
+	"queue_entry_on_add": "तुरंत",
+	"queue_cloze_note": "सीधे मोड के बाद — जब दोहराने का अंतराल 7 दिन हो जाए। तुरंत — जोड़ते ही; नए शब्द रोज़ की सीमा सीधे मोड के साथ बाँटते हैं।",
+	"queue_group_intervals": "अंतराल",
+	"queue_on_success": "सही होने पर",
+	"queue_on_fail": "ग़लत होने पर",
+	"queue_factor_note": "अंतराल × गुणांक",
+	"queue_min_interval": "न्यूनतम अंतराल",
+	"queue_min_interval_note": "अंतराल इससे कम नहीं होता",
+	"queue_min_1h": "1 घंटा",
+	"queue_min_4h": "4 घंटे",
+	"queue_min_1d": "1 दिन",
+	"queue_group_demo": "यह कैसे काम करता है",
+	"queue_demo_note": "सेटिंग्स बदलने पर डेमो फिर से गिना जाता है। असली शब्दों पर इसका असर नहीं पड़ता।",
+	"queue_demo_forgot": "याद नहीं आया",
+	"queue_demo_recalled": "याद आया",
+	"queue_demo_reset": "डेमो रीसेट करो",
+	"queue_demo_added": "जोड़ा गया",
+	"queue_demo_step": "जवाब {n}",
+	"queue_demo_hint": "«याद आया» या «याद नहीं आया» दबाओ",
+	"template_mode_shown": "तुरंत",
+	"template_mode_tap": "टैप पर",
+	"template_mode_off": "बंद",
+	"template_intro": "ब्लॉकों का क्रम (≡ खींचकर बदलो) और सीधे दोहराव में उनका बर्ताव। दोहराव के बाहर सभी चालू ब्लॉक खुले दिखते हैं।",
+	"template_move_block": "«{block}» को खिसकाओ (ऊपर और नीचे के तीर)",
+	"template_preview_title": "दोहराव में ऐसा दिखेगा:",
+	"nav_back": "वापस",
+	"nav_session": "सेशन",
+	"cloze_settings_title": "Cloze सेटिंग्स",
+	"cloze_settings_paused": "सेशन रुका हुआ है। बदलाव तुरंत लागू होते हैं।",
+	"cloze_group_answer": "जवाब का तरीका",
+	"cloze_mode_typing": "⌨ टाइपिंग",
+	"cloze_group_always": "हमेशा दिखाओ",
+	"cloze_show_translation": "वाक्य का अनुवाद",
+	"cloze_show_translation_note": "बंद होने पर संकेत से खुलता है",
+	"cloze_show_meta": "शब्द विवरण",
+	"cloze_show_meta_note": "शब्द-भेद, स्तर, शैली। बंद होने पर संकेत से खुलता है",
+	"cloze_group_transition": "आगे बढ़ना",
+	"cloze_auto_advance": "अगले शब्द पर अपने-आप जाना",
+	"cloze_auto_advance_note": "सही जवाब पर अगला शब्द तुरंत खुलता है",
+	"stats_streak_record": "रिकॉर्ड: {record}",
+	"stats_in_app": "ऐप में",
+	"stats_avg_per_day": "औसतन/दिन",
+	"stats_words_heading": "शब्द",
+	"stats_bar_added": "जोड़े गए",
+	"stats_bar_forward": "पहचान ≥ 7 दिन",
+	"stats_bar_cloze": "याद ≥ 7 दिन",
+	"calendar_label": "अभ्यास कैलेंडर",
+	"weekday_initial_mon": "सो",
+	"weekday_initial_tue": "मं",
+	"weekday_initial_wed": "बु",
+	"weekday_initial_thu": "गु",
+	"weekday_initial_fri": "शु",
+	"weekday_initial_sat": "श",
+	"weekday_initial_sun": "र",
+	"calendar_day_label": "{day}: {time}",
+	"calendar_day_today": "{day}, आज",
+	"calendar_legend_max": "20+ मिनट",
+	"calendar_legend_streak": "स्ट्रीक",
+	"my_words_title": "मेरे शब्द · {total}",
+	"my_words_filter_label": "फ़िल्टर",
+	"my_words_filter_all": "सभी",
+	"my_words_filter_forward": "पहचान ≥7",
+	"my_words_filter_cloze": "याद ≥7",
+	"my_words_search_placeholder": "मेरे शब्दों में खोजो…",
+	"my_words_search_label": "मेरे शब्दों में खोज",
+	"my_words_empty_none": "अभी कोई शब्द नहीं है। इन्हें «जोड़ो» सेक्शन में जोड़ सकते हो।",
+	"my_words_empty_search": "कुछ नहीं मिला",
+	"my_words_empty_filtered": "अभी 7 दिन या उससे ज़्यादा अंतराल वाला कोई शब्द नहीं है",
+	"my_words_mode_forward": "शब्द → अनुवाद",
+	"my_words_mode_cloze": "Cloze → शब्द",
+	"my_words_pill_interval": "{mode}: {interval}",
+	"my_words_pill_never": "{mode}: अभी दोहराया नहीं गया",
+	"streak_goal_remaining": [
+		{
+			"declarations": [
+				"input count",
+				"input number",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "🔥 स्ट्रीक के लिए {number} शब्द और",
+				"countPlural=*": "🔥 स्ट्रीक के लिए {number} शब्द और"
+			}
+		}
+	],
+	"streak_goal_reached": "🔥 आज का दिन स्ट्रीक में गिना गया",
+	"session_streak": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "स्ट्रीक: {count} दिन 🔥",
+				"countPlural=*": "स्ट्रीक: {count} दिन 🔥"
+			}
+		}
+	],
+	"session_done_title": "सेशन पूरा हुआ",
+	"session_done_button": "हो गया",
+	"summary_remember_forgot": "याद है / याद नहीं",
+	"summary_correct_wrong": "सही / ग़लत",
+	"summary_time": "समय",
+	"session_settings_label": "मोड की सेटिंग्स",
+	"empty_today_title": "आज के लिए बस इतना",
+	"empty_next_soon": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "अगला {count} शब्द — एक घंटे से कम में",
+				"countPlural=*": "अगले {count} शब्द — एक घंटे से कम में"
+			}
+		}
+	],
+	"empty_next_in": [
+		{
+			"declarations": [
+				"input count",
+				"input interval",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "अगला {count} शब्द — {interval} बाद",
+				"countPlural=*": "अगले {count} शब्द — {interval} बाद"
+			}
+		}
+	],
+	"empty_tomorrow": "कल की क़तार में: {count}",
+	"empty_add_words": "नए शब्द जोड़ो →",
+	"forward_title": "शब्द → अनुवाद",
+	"cloze_title": "Cloze → शब्द",
+	"forward_label_new": "नया शब्द",
+	"forward_label_repeat": "दोहराव",
+	"forward_remember": "याद है",
+	"forward_forgot": "याद नहीं",
+	"session_next": "आगे",
+	"forward_tap_hint": "टैप — {block} दिखाओ ({opened} / {total})",
+	"cloze_hint_translation": "अनुवाद",
+	"cloze_hint_letter_first": "पहला अक्षर",
+	"cloze_hint_letter_second": "दूसरा अक्षर",
+	"cloze_hint_meta": "विवरण",
+	"cloze_field_label": "छूटा हुआ शब्द",
+	"cloze_ruled_out": "ये तो नहीं: {words}",
+	"cloze_right_answer": "सही जवाब: {answer}",
+	"cloze_open_card": "{word} का कार्ड खोलो ›",
+	"cloze_confirm": "पुष्टि करो",
+	"cloze_give_up": "हार मान ली",
+	"cloze_choice_correct": "{choice} — सही",
+	"cloze_choice_wrong": "{choice} — ग़लत",
+	"cloze_onboarding_note": "इसे कभी भी बदल सकते हो: सेशन में ⚙︎ या «सेटिंग्स › Cloze»।",
+	"cloze_start": "शुरू करो",
+	"word_not_found": "शब्द नहीं मिला",
+	"add_title": "जोड़ो",
+	"add_empty": "कुछ नहीं मिला",
+	"add_count_added": [
+		{
+			"declarations": [
+				"input count",
+				"input added",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} शब्द · {added} जोड़े गए",
+				"countPlural=*": "{count} शब्द · {added} जोड़े गए"
+			}
+		}
+	],
+	"add_word_card_label": "{word} का कार्ड",
+	"add_search_open": "खोज",
+	"filter_levels": "स्तर",
+	"filter_pos": "शब्द-भेद",
+	"filter_all_open": "सभी फ़िल्टर",
+	"filter_title_all": "फ़िल्टर",
+	"filter_multi_hint": "एक से ज़्यादा चुन सकते हो",
+	"filter_register": "शैली",
+	"filter_only_new": "सिर्फ़ नए शब्द",
+	"filter_sort": "क्रम",
+	"filter_show": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} शब्द दिखाओ",
+				"countPlural=*": "{count} शब्द दिखाओ"
+			}
+		}
+	],
+	"sheet_reset": "रीसेट",
+	"search_close": "खोज बंद करो",
+	"search_placeholder": "शब्द",
+	"search_label": "शब्द खोज",
+	"search_clear": "साफ़ करो",
+	"stepper_less": "कम",
+	"stepper_more": "ज़्यादा",
+	"link_opens_new_tab": "(नए टैब में खुलेगा)",
+	"learn_add": "सीखो",
+	"learn_in_progress": "✓ सीख रहे हो · हटाओ",
+	"word_back_add": "जोड़ो",
+	"word_back_my_words": "मेरे शब्द",
+	"word_template_label": "कार्ड टेम्पलेट",
+	"tab_add": "जोड़ो",
+	"tab_forward": "शब्द → अनुवाद",
+	"tab_cloze": "Cloze → शब्द",
+	"tab_settings": "सेटिंग्स",
+	"settings_language": "भाषा",
+	"language_title": "भाषा"
+}

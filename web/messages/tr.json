@@ -1,1 +1,430 @@
-{}
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"boot_loading": "Sözlük yükleniyor…",
+	"boot_retry": "Sözlük yüklenemedi, yeniden deneniyor…",
+	"words_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} kelime",
+				"countPlural=*": "{count} kelime"
+			}
+		}
+	],
+	"days_count": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} gün",
+				"countPlural=*": "{count} gün"
+			}
+		}
+	],
+	"streak_days_in_a_row": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "gün üst üste",
+				"countPlural=*": "gün üst üste"
+			}
+		}
+	],
+	"stats_days_of_practice": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "çalışılan gün",
+				"countPlural=*": "çalışılan gün"
+			}
+		}
+	],
+	"summary_words_reviewed": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "kelime tekrarlandı",
+				"countPlural=*": "kelime tekrarlandı"
+			}
+		}
+	],
+	"summary_words_new": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "yeni kelime",
+				"countPlural=*": "yeni kelime"
+			}
+		}
+	],
+	"time_hours": "{count} sa",
+	"time_minutes": "{count} dk",
+	"interval_h": "{value} sa",
+	"interval_d": "{value} gün",
+	"interval_mo": "{value} ay",
+	"interval_y": "{value} yıl",
+	"pos_noun": "isim",
+	"pos_verb": "fiil",
+	"pos_adjective": "sıfat",
+	"pos_adverb": "zarf",
+	"register_neutral": "nötr",
+	"register_formal": "resmî",
+	"register_informal": "konuşma dili",
+	"register_slang": "argo",
+	"block_translations": "Çeviriler",
+	"block_definition": "Tanım",
+	"block_examples": "Örnekler",
+	"block_collocations": "Kelime grupları",
+	"block_similar": "Benzer kelimeler",
+	"block_inline_translations": "çeviriler",
+	"block_inline_definition": "tanım",
+	"block_inline_examples": "örnekler",
+	"block_inline_collocations": "kelime grupları",
+	"block_inline_similar": "benzer kelimeler",
+	"pos_chip_noun": "İsim",
+	"pos_chip_verb": "Fiil",
+	"pos_chip_adjective": "Sıfat",
+	"pos_chip_adverb": "Zarf",
+	"register_chip_neutral": "Nötr",
+	"register_chip_formal": "Resmî",
+	"register_chip_informal": "Konuşma dili",
+	"register_chip_slang": "Argo",
+	"sort_freq": "Sıklığa göre",
+	"sort_alpha": "A–Z",
+	"sort_random": "Rastgele",
+	"template_summary_word": "kelime",
+	"template_summary_tap": "dokun: {block}",
+	"month_short_1": "Oca",
+	"month_short_2": "Şub",
+	"month_short_3": "Mar",
+	"month_short_4": "Nis",
+	"month_short_5": "May",
+	"month_short_6": "Haz",
+	"month_short_7": "Tem",
+	"month_short_8": "Ağu",
+	"month_short_9": "Eyl",
+	"month_short_10": "Eki",
+	"month_short_11": "Kas",
+	"month_short_12": "Ara",
+	"weekday_short_0": "Paz",
+	"weekday_short_1": "Pzt",
+	"weekday_short_2": "Sal",
+	"weekday_short_3": "Çar",
+	"weekday_short_4": "Per",
+	"weekday_short_5": "Cum",
+	"weekday_short_6": "Cmt",
+	"date_short": "{day} {month}",
+	"date_with_weekday": "{weekday}, {date}",
+	"day_fact_goal_done": "hedef ✓",
+	"day_fact_to_goal": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "hedefe {count} kelime kaldı",
+				"countPlural=*": "hedefe {count} kelime kaldı"
+			}
+		}
+	],
+	"day_fact_goal_missed": "hedefe ulaşılmadı",
+	"day_fact_in_streak": "seride",
+	"all_in_streak_from_start": "İlk dersten beri tek gün bile kaçırılmadı",
+	"all_in_streak_visible": "Takvimdeki tüm günler seride",
+	"settings_title": "Ayarlar",
+	"stats_title": "İstatistikler",
+	"settings_group_sessions": "Çalışma",
+	"settings_daily_goal": "Günlük hedef",
+	"settings_daily_goal_note": "Seri için günde kaç kelime, iki modda da",
+	"queue_title": "Sıra",
+	"settings_group_modes": "Modlar",
+	"template_title": "Kart şablonu",
+	"settings_cloze_value_typing": "Yazma",
+	"cloze_mode_choice": "4 kelime",
+	"settings_group_app": "Uygulama",
+	"settings_theme": "Tema",
+	"theme_light": "Açık",
+	"theme_dark": "Koyu",
+	"theme_auto": "Otomatik",
+	"settings_support": "Projeyi destekle",
+	"settings_group_prototype": "Prototip",
+	"settings_reset": "Verileri sıfırla",
+	"settings_reset_confirm": "İlerleme ve ayarlar silinsin ve demo verileri yeniden yüklensin mi?",
+	"settings_version": "Sürüm {version}",
+	"queue_group_daily": "Her gün",
+	"queue_new_per_day": "Günlük yeni kelime",
+	"queue_new_order": "Yeni kelimeler",
+	"queue_order_first": "Başta",
+	"queue_order_mixed": "Karışık",
+	"queue_order_last": "Sonda",
+	"queue_cloze_words": "Cloze kelimeleri",
+	"queue_entry_after_forward": "Düz moddan sonra",
+	"queue_entry_on_add": "Hemen",
+	"queue_cloze_note": "Düz moddan sonra — tekrar aralığı 7 güne ulaştığında. Hemen — eklendikten sonra; yeni kelimeler günlük limiti düz modla paylaşır.",
+	"queue_group_intervals": "Aralıklar",
+	"queue_on_success": "Doğru cevapta",
+	"queue_on_fail": "Yanlış cevapta",
+	"queue_factor_note": "aralık × katsayı",
+	"queue_min_interval": "En kısa aralık",
+	"queue_min_interval_note": "aralık bundan kısa olmaz",
+	"queue_min_1h": "1 sa",
+	"queue_min_4h": "4 sa",
+	"queue_min_1d": "1 gün",
+	"queue_group_demo": "Nasıl çalışır",
+	"queue_demo_note": "Ayarlar değişince demo yeniden hesaplanır. Gerçek kelimeleri etkilemez.",
+	"queue_demo_forgot": "Bilemedim",
+	"queue_demo_recalled": "Bildim",
+	"queue_demo_reset": "Demoyu sıfırla",
+	"queue_demo_added": "Eklendi",
+	"queue_demo_step": "{n}.",
+	"queue_demo_hint": "“Bildim” ya da “Bilemedim” düğmesine bas",
+	"template_mode_shown": "Hemen",
+	"template_mode_tap": "Dokununca",
+	"template_mode_off": "Kapalı",
+	"template_intro": "Blokların sırası (≡ ile sürükle) ve düz tekrardaki davranışları. Tekrar dışında etkin blokların hepsi açık gösterilir.",
+	"template_move_block": "“{block}” bloğunu taşı (yukarı ve aşağı oklar)",
+	"template_preview_title": "Tekrarda böyle görünecek:",
+	"nav_back": "Geri",
+	"nav_session": "Oturum",
+	"cloze_settings_title": "Cloze ayarları",
+	"cloze_settings_paused": "Oturum duraklatıldı. Değişiklikler hemen uygulanır.",
+	"cloze_group_answer": "Cevap yöntemi",
+	"cloze_mode_typing": "⌨ Yazma",
+	"cloze_group_always": "Her zaman göster",
+	"cloze_show_translation": "Cümlenin çevirisi",
+	"cloze_show_translation_note": "Kapalıysa ipucu olarak açılır",
+	"cloze_show_meta": "Meta bilgi",
+	"cloze_show_meta_note": "Sözcük türü, seviye, üslup. Kapalıysa ipucu olarak açılır",
+	"cloze_group_transition": "Geçiş",
+	"cloze_auto_advance": "Sonraki kelimeye otomatik geç",
+	"cloze_auto_advance_note": "Doğru cevapta sonraki kelime hemen açılır",
+	"stats_streak_record": "rekor: {record}",
+	"stats_in_app": "uygulamada",
+	"stats_avg_per_day": "günlük ortalama",
+	"stats_words_heading": "Kelimeler",
+	"stats_bar_added": "Eklenen",
+	"stats_bar_forward": "Tanınan ≥ 7 gün",
+	"stats_bar_cloze": "Hatırlanan ≥ 7 gün",
+	"calendar_label": "Çalışma takvimi",
+	"weekday_initial_mon": "P",
+	"weekday_initial_tue": "S",
+	"weekday_initial_wed": "Ç",
+	"weekday_initial_thu": "P",
+	"weekday_initial_fri": "C",
+	"weekday_initial_sat": "C",
+	"weekday_initial_sun": "P",
+	"calendar_day_label": "{day}: {time}",
+	"calendar_day_today": "{day}, bugün",
+	"calendar_legend_max": "20+ dk",
+	"calendar_legend_streak": "seri",
+	"my_words_title": "Kelimelerim · {total}",
+	"my_words_filter_label": "Filtre",
+	"my_words_filter_all": "Tümü",
+	"my_words_filter_forward": "Tanınan ≥7",
+	"my_words_filter_cloze": "Hatırlanan ≥7",
+	"my_words_search_placeholder": "Kelimelerimde ara…",
+	"my_words_search_label": "Kelimelerimde arama",
+	"my_words_empty_none": "Henüz kelime yok. “Ekle” bölümünden ekleyebilirsin.",
+	"my_words_empty_search": "Hiçbir şey bulunamadı",
+	"my_words_empty_filtered": "Henüz aralığı 7 gün ve üzeri olan kelime yok",
+	"my_words_mode_forward": "Kelime → çeviri",
+	"my_words_mode_cloze": "Cloze → kelime",
+	"my_words_pill_interval": "{mode}: {interval}",
+	"my_words_pill_never": "{mode}: henüz tekrarlanmadı",
+	"streak_goal_remaining": [
+		{
+			"declarations": [
+				"input count",
+				"input number",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "🔥 Seri için {number} kelime daha",
+				"countPlural=*": "🔥 Seri için {number} kelime daha"
+			}
+		}
+	],
+	"streak_goal_reached": "🔥 Bugün seriye sayıldı",
+	"session_streak": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "Seri: {count} gün 🔥",
+				"countPlural=*": "Seri: {count} gün 🔥"
+			}
+		}
+	],
+	"session_done_title": "Oturum tamamlandı",
+	"session_done_button": "Tamam",
+	"summary_remember_forgot": "bildim / bilemedim",
+	"summary_correct_wrong": "doğru / yanlış",
+	"summary_time": "süre",
+	"session_settings_label": "Mod ayarları",
+	"empty_today_title": "Bugünlük bu kadar",
+	"empty_next_soon": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "Sıradaki {count} kelime — bir saat içinde",
+				"countPlural=*": "Sıradaki {count} kelime — bir saat içinde"
+			}
+		}
+	],
+	"empty_next_in": [
+		{
+			"declarations": [
+				"input count",
+				"input interval",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "Sıradaki {count} kelime — {interval} sonra",
+				"countPlural=*": "Sıradaki {count} kelime — {interval} sonra"
+			}
+		}
+	],
+	"empty_tomorrow": "Yarın sırada: {count}",
+	"empty_add_words": "Yeni kelime ekle →",
+	"forward_title": "Kelime → çeviri",
+	"cloze_title": "Cloze → kelime",
+	"forward_label_new": "Yeni kelime",
+	"forward_label_repeat": "Tekrar",
+	"forward_remember": "Bildim",
+	"forward_forgot": "Bilemedim",
+	"session_next": "Devam",
+	"forward_tap_hint": "dokun — {block} açılır ({opened} / {total})",
+	"cloze_hint_translation": "Çeviri",
+	"cloze_hint_letter_first": "1. harf",
+	"cloze_hint_letter_second": "2. harf",
+	"cloze_hint_meta": "Meta",
+	"cloze_field_label": "Eksik kelime",
+	"cloze_ruled_out": "Kesinlikle değil: {words}",
+	"cloze_right_answer": "Doğrusu: {answer}",
+	"cloze_open_card": "{word} kartını aç ›",
+	"cloze_confirm": "Onayla",
+	"cloze_give_up": "Pes et",
+	"cloze_choice_correct": "{choice} — doğru",
+	"cloze_choice_wrong": "{choice} — yanlış",
+	"cloze_onboarding_note": "İstediğin zaman değiştirebilirsin: oturumda ⚙︎ ya da “Ayarlar › Cloze”.",
+	"cloze_start": "Başla",
+	"word_not_found": "Kelime bulunamadı",
+	"add_title": "Ekle",
+	"add_empty": "Hiçbir şey bulunamadı",
+	"add_count_added": [
+		{
+			"declarations": [
+				"input count",
+				"input added",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} kelime · {added} eklendi",
+				"countPlural=*": "{count} kelime · {added} eklendi"
+			}
+		}
+	],
+	"add_word_card_label": "{word} kartı",
+	"add_search_open": "Ara",
+	"filter_levels": "Seviye",
+	"filter_pos": "Sözcük türü",
+	"filter_all_open": "Tüm filtreler",
+	"filter_title_all": "Filtreler",
+	"filter_multi_hint": "Birden fazla seçebilirsin",
+	"filter_register": "Üslup",
+	"filter_only_new": "Sadece yeni kelimeler",
+	"filter_sort": "Sıralama",
+	"filter_show": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} kelimeyi göster",
+				"countPlural=*": "{count} kelimeyi göster"
+			}
+		}
+	],
+	"sheet_reset": "Sıfırla",
+	"search_close": "Aramayı kapat",
+	"search_placeholder": "Kelime",
+	"search_label": "Kelime ara",
+	"search_clear": "Temizle",
+	"stepper_less": "Azalt",
+	"stepper_more": "Artır",
+	"link_opens_new_tab": "(yeni sekmede açılır)",
+	"learn_add": "Öğren",
+	"learn_in_progress": "✓ Öğreniliyor · kaldır",
+	"word_back_add": "Ekle",
+	"word_back_my_words": "Kelimelerim",
+	"word_template_label": "Kart şablonu",
+	"tab_add": "Ekle",
+	"tab_forward": "Kelime → çeviri",
+	"tab_cloze": "Cloze → kelime",
+	"tab_settings": "Ayarlar",
+	"settings_language": "Dil",
+	"language_title": "Dil"
+}

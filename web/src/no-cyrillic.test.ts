@@ -29,8 +29,8 @@ function stripComments(text: string): string {
 function cyrillicIn(file: string): string[] {
 	const rel = relative(ROOT, file);
 	let text = readFileSync(file, 'utf8');
-	// Until Task 9 the boot-text table is Russian for every language.
-	if (rel === 'src/app.html') text = text.replace(/\/\* boot-text \*\/[\s\S]*?\/\* \/boot-text \*\//, blank);
+	// In the boot-text table only the Russian entry may be Cyrillic.
+	if (rel === 'src/app.html') text = text.replace(/\/\* boot-text \*\/[\s\S]*?\/\* \/boot-text \*\//, (table) => table.replace(/^(\s*ru: ).*$/m, (_, key) => key));
 	if (rel === 'src/lib/i18n/locale.ts') text = text.replace("'Русский'", '');
 	return stripComments(text)
 		.split('\n')
