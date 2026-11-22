@@ -10,6 +10,11 @@ from .classify import classify_batches, merge_pos
 from .files import ContentError
 from .paths import DEFAULT_DATA, Paths
 from .translate.pilot import check_judge_file, pilot_compare, pilot_summary
+from .split.baseline import write_baseline
+from .split.batches import SPLIT_BATCH, SPLIT_PILOT, split_batches
+from .split.parts import PARTS
+from .split.pilot import check_split_judge_file, split_compare, split_summary
+from .split.validate import part_dir, part_of_file, validate_part_file, validate_part_lang
 from .store import pending
 from .translate.batches import TRANSLATE_BATCH, TRANSLATE_PILOT, stuck_path, translate_batches
 from .translate.rules import LANGS, NEW_LANGS
@@ -67,6 +72,38 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--file", type=Path, help="only check this judge answer or draft")
     p.set_defaults(run=_pilot_summary)
 
+    p = sub.add_parser("split-batches", help=f"input batches of {SPLIT_BATCH} of one translation part for one language")
+    _part_args(p)
+    choice = p.add_mutually_exclusive_group()
+    choice.add_argument("--pilot", action="store_true", help=f"{SPLIT_PILOT} words of the old baseline run, into the pilot run --run")
+    choice.add_argument("--ids", type=_id_list, help="comma-separated ids, even if their translations are valid")
+    choice.add_argument("--limit", type=int, help="at most this many batches")
+    p.add_argument("--run", dest="run_name", metavar="RUN", help="with --pilot: the name of the pilot run, e.g. sonnet-medium-a")
+    p.add_argument("--dict-run", metavar="RUN", help="sentences pilot: take the dictionary part from this dictionary pilot run")
+    p.add_argument("--no-dict", action="store_true", help="sentences pilot: ask without the dictionary part")
+    p.set_defaults(run=_split_batches)
+
+    p = sub.add_parser("split-validate", help="check the latest translations of one part into one language")
+    _part_args(p)
+    p.add_argument("--run", dest="run_name", metavar="RUN", help="a pilot run instead of the real translations")
+    p.set_defaults(run=_split_validate)
+
+    p = sub.add_parser("split-baseline", help="pilot: the old baseline run cut into the dictionary and sentences parts")
+    p.add_argument("--lang", required=True, choices=NEW_LANGS)
+    p.set_defaults(run=_split_baseline)
+
+    p = sub.add_parser("split-compare", help="pilot: put the runs of one part side by side for the blind judge")
+    _part_args(p)
+    p.add_argument("--round", required=True, metavar="NAME", help="the name of the comparison, e.g. 1")
+    p.add_argument("--runs", required=True, type=_run_list, help="comma-separated pilot runs of the part")
+    p.set_defaults(run=_split_compare)
+
+    p = sub.add_parser("split-summary", help="pilot: the judge's scores of one part by run, or a check of one judge file")
+    _part_args(p)
+    p.add_argument("--round", required=True, metavar="NAME", help="the name of the comparison")
+    p.add_argument("--file", type=Path, help="only check this judge answer or draft")
+    p.set_defaults(run=_split_summary)
+
     p = sub.add_parser("validate", help="step 6: check cards, or the translations into one language")
     choice = p.add_mutually_exclusive_group()
     choice.add_argument("--file", type=Path, help="check one output file (cards or translations) instead of every latest card")
@@ -76,6 +113,11 @@ def _parser() -> argparse.ArgumentParser:
 
     sub.add_parser("assemble", help="step 7: data/words.json and data/words.i18n.json").set_defaults(run=_assemble)
     return parser
+
+
+def _part_args(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--part", required=True, choices=PARTS)
+    p.add_argument("--lang", required=True, choices=NEW_LANGS)
 
 
 def _id_list(value: str) -> list[str]:
@@ -153,6 +195,58 @@ def _pilot_summary(paths: Paths, args) -> int:
     return 0
 
 
+def _split_batches(paths: Paths, args) -> int:
+    d = part_dir(paths, args.part, args.lang, args.run_name)
+    waiting = d.pending()  # before this run adds new batches
+    created = split_batches(
+        paths, args.part, args.lang, run=args.run_name, pilot=args.pilot, ids=args.ids, limit=args.limit,
+        dict_run=args.dict_run, with_dict=not args.no_dict,
+    )
+    for path in created:
+        print(path)
+    print(f"{len(created)} new batches")
+    if waiting:
+        print("waiting for translation: " + ", ".join(f"{n:03}" for n in waiting))
+    if not (args.pilot or args.ids) and stuck_path(d).exists():
+        print(f"stuck words: {stuck_path(d)}")
+    return 0
+
+
+def _split_validate(paths: Paths, args) -> int:
+    result = validate_part_lang(paths, args.part, args.lang, args.run_name)
+    report_path = part_dir(paths, args.part, args.lang, args.run_name).dir / "report.json"
+    print(
+        f"{result.valid} valid, {len(result.invalid)} invalid, {len(result.stale)} stale, "
+        f"{result.missing} not translated; report: {report_path}"
+    )
+    return 1 if result.invalid or result.stale else 0
+
+
+def _split_baseline(paths: Paths, args) -> int:
+    for path in write_baseline(paths, args.lang):
+        print(path)
+    return 0
+
+
+def _split_compare(paths: Paths, args) -> int:
+    created = split_compare(paths, args.part, args.lang, args.round, args.runs)
+    for path in created:
+        print(path)
+    print(f"{len(created)} batches to judge")
+    return 0
+
+
+def _split_summary(paths: Paths, args) -> int:
+    if args.file:
+        errors = check_split_judge_file(args.part, args.file)
+        for error in errors:
+            print(error)
+        print(f"{len(errors)} errors in the judge file" if errors else "judge file ok")
+        return 1 if errors else 0
+    print(split_summary(paths, args.part, args.lang, args.round))
+    return 0
+
+
 def _validate(paths: Paths, args) -> int:
     if args.lang:
         result = validate_translations(paths, args.lang, args.run_name)
@@ -163,7 +257,12 @@ def _validate(paths: Paths, args) -> int:
         )
         return 1 if result.invalid or result.stale else 0
     if args.file:
-        check_file = validate_translation_file if is_translation_file(paths, args.file) else validate_file
+        if part_of_file(paths, args.file):
+            check_file = validate_part_file
+        elif is_translation_file(paths, args.file):
+            check_file = validate_translation_file
+        else:
+            check_file = validate_file
         report = check_file(paths, args.file)
         for id_, errors in report.items():
             print(f"{id_}:")
