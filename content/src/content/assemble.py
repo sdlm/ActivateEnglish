@@ -7,8 +7,9 @@ from .dictionary import POS
 from .files import ContentError, write_json
 from .translate.i18n import i18n_record
 from .paths import Paths
-from .translate.rules import NEW_LANGS, translation_item
-from .translate.validate import check, english_cards, translation_dir
+from .split.validate import check_part, current_items, dict_done, legacy_done, part_dir
+from .translate.rules import NEW_LANGS
+from .translate.validate import english_cards
 
 MIN_PER_POS = 3
 
@@ -19,10 +20,23 @@ class Assembled:
     missing: dict[str, int]  # by new language: words in words.i18n.json without a translation into it
 
 
-def assemble(paths: Paths) -> Assembled:
-    """Writes words.json as it always was, and words.i18n.json: the same records with every valid reviewed translation.
+def _sentences_done(paths: Paths, lang: str) -> dict[str, dict]:
+    """Valid sentences parts that match their current input (card and dictionary part), by id."""
+    history = part_dir(paths, "sentences", lang).versions()
+    done: dict[str, dict] = {}
+    for id_, item in current_items(paths, "sentences", lang).items():
+        if (tr := check_part("sentences", lang, item, history.get(id_, [])).done) is not None:
+            done[id_] = tr
+    return done
 
-    Pilot translations, unreviewed, invalid and stale ones are left out.
+
+def assemble(paths: Paths) -> Assembled:
+    """Writes words.json as it always was, and words.i18n.json: the same records with every valid translation.
+
+    A language of a word comes from the old pipeline when it has a valid reviewed translation of the current card,
+    even if the new parts are valid too; otherwise from the dictionary part and the sentences part together, when both
+    are valid for the current card (sentences made for another dictionary part are stale). Pilot translations,
+    unreviewed, invalid and stale ones are left out; a word with neither source for a language counts as missing.
     """
     cards = english_cards(paths)
     records = []
@@ -47,18 +61,20 @@ def assemble(paths: Paths) -> Assembled:
     if short := [p for p in POS if counts[p] < MIN_PER_POS]:
         raise ContentError(f"fewer than {MIN_PER_POS} words for {', '.join(short)}; words.json not written")
 
-    histories = {lang: translation_dir(paths, lang).versions() for lang in NEW_LANGS}
+    legacies = {lang: legacy_done(paths, lang) for lang in NEW_LANGS}
+    dicts = {lang: dict_done(paths, lang) for lang in NEW_LANGS}
+    sentences = {lang: _sentences_done(paths, lang) for lang in NEW_LANGS}
     missing = dict.fromkeys(NEW_LANGS, 0)
     i18n = []
-    for record, (w, card) in zip(records, cards.values()):
-        item = translation_item(w, card)
+    for record, w in zip(records, cards):
         by_lang = {}
         for lang in NEW_LANGS:
-            done = check(lang, item, histories[lang].get(w.id, [])).done
-            if done is None:
-                missing[lang] += 1
+            if w in legacies[lang]:
+                by_lang[lang] = legacies[lang][w]
+            elif w in dicts[lang] and w in sentences[lang]:
+                by_lang[lang] = {**dicts[lang][w], **sentences[lang][w]}
             else:
-                by_lang[lang] = done
+                missing[lang] += 1
         i18n.append(i18n_record(record, by_lang))
 
     write_json(paths.words, records, indent="\t")
