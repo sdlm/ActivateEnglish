@@ -97,6 +97,29 @@ def test_sentences_versions_show_their_translations(tmp_path):
                 assert version == expected  # no translations key in the --no-dict run
 
 
+def test_judge_english_is_a_whitelist(tmp_path):
+    """A redone run's input carries errors and previous; the blind judge must see neither."""
+    paths, words = setup(tmp_path, "sentences")
+    d = part_dir(paths, "sentences", "es", "r1")
+    items = read_json(d.in_path(1))
+    for item in items:
+        item.update(errors=["examples: too short"], previous={"examples": ["x"]})
+    write_json(d.in_path(1), items)
+    [created] = split_compare(paths, "sentences", "es", "r", ["r1", "r2"])
+    allowed = {"word", "pos", "level", "register", "definition", "examples", "collocations", "similar", "cloze"}
+    for item in read_json(created):
+        assert set(item["english"]) <= allowed
+        assert "errors" not in item["english"] and "previous" not in item["english"]
+        assert item["english"]["cloze"][0] == f"Sentence 0 with {{{{{item['word']}}}}}."
+
+
+def test_judge_english_of_dict_keeps_collocations_and_similar(tmp_path):
+    paths, words = setup(tmp_path)
+    [created] = split_compare(paths, "dict", "es", "r", ["r1", "r2"])
+    english = read_json(created)[0]["english"]
+    assert set(english) == {"word", "pos", "level", "register", "definition", "examples", "collocations", "similar", "cloze"}
+
+
 def test_compare_skips_words_missing_in_a_run(tmp_path):
     paths, words = setup(tmp_path, r2_words=1)
     [created] = split_compare(paths, "dict", "es", "r", ["r1", "r2"])
@@ -201,6 +224,7 @@ def test_summary_ranks_runs(tmp_path):
     assert "`meaning`" in lines[2] and "`similar`" in lines[2] and "`variant`" in lines[2] and "natural" not in lines[2]
     header = next(i for i, line in enumerate(lines) if line.startswith("| run "))
     assert lines[header] == "| run | words | meaning | similar | variant | mean |"
+    assert "mean w/o consistency" not in lines[header]
     assert lines[header + 2] == "| r2 | 2 | 5.00 | 5.00 | 5.00 | 5.00 |"
     assert lines[header + 3] == "| r1 | 2 | 3.00 | 3.00 | 3.00 | 3.00 |"
     assert "## r2" in lines and "Слабейшие:" in lines and "Сильнейшие:" in lines
@@ -213,6 +237,21 @@ def test_summary_of_sentences(tmp_path):
     write_json(paths.split_compare_dir("sentences", "r", "es") / "001.json", judge(paths, "sentences", {"r1": 4, "r2": 2}))
     lines = split_summary(paths, "sentences", "es", "r").read_text(encoding="utf-8").splitlines()
     assert lines[0] == "# Пилот перевода: sentences, r, es"
-    assert "| run | words | meaning | natural | consistency | variant | mean |" in lines
-    assert "| r1 | 2 | 4.00 | 4.00 | 4.00 | 4.00 | 4.00 |" in lines
+    assert "| run | words | meaning | natural | consistency | variant | mean | mean w/o consistency |" in lines
+    assert "| r1 | 2 | 4.00 | 4.00 | 4.00 | 4.00 | 4.00 | 4.00 |" in lines
+    assert "mean w/o consistency" in lines[2]
     assert "- wordaa — 8/20: comment on r2" in lines or "- wordab — 8/20: comment on r2" in lines
+
+
+def test_sentences_summary_mean_without_consistency(tmp_path):
+    paths, words = setup(tmp_path, "sentences")
+    split_compare(paths, "sentences", "es", "r", ["r1", "r2"])
+    key = read_json(paths.split_compare_dir("sentences", "r", "es") / "key.json")
+    answer = judge(paths, "sentences", {"r1": 4, "r2": 4})
+    for id_, letters in answer.items():
+        for letter, scores in letters.items():
+            scores["consistency"] = 1 if key[id_][letter] == "r1" else 5  # r2 would be --no-dict: scored low there
+    write_json(paths.split_compare_dir("sentences", "r", "es") / "001.json", answer)
+    lines = split_summary(paths, "sentences", "es", "r").read_text(encoding="utf-8").splitlines()
+    assert "| r2 | 2 | 4.00 | 4.00 | 5.00 | 4.00 | 4.25 | 4.00 |" in lines
+    assert "| r1 | 2 | 4.00 | 4.00 | 1.00 | 4.00 | 3.25 | 4.00 |" in lines

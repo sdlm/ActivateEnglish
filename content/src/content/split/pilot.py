@@ -22,6 +22,8 @@ MEANINGS = {
     "consistency": "слово переведено согласно `translations` карточки, кроме мест, где язык честно требует другого",
     "variant": "вариант языка и обращение",
 }
+# What the blind judge sees of the English card: a whitelist, so that errors, previous, source and the like never leak.
+ENGLISH_KEYS = ("word", "pos", "level", "register", "definition", "examples", "collocations", "similar", "cloze")
 COMPARE_BATCH = 10
 MAX_VERSIONS = 6
 
@@ -64,7 +66,7 @@ def split_compare(paths: Paths, part: str, lang: str, round_: str, runs: list[st
             order = list(runs)
             random.Random(f"{part}:{round_}:{lang}:{id_}").shuffle(order)  # stable letters, different for every word
             key[id_] = dict(zip(letters, order))
-            english = {k: v for k, v in first.items() if k not in ("source", "translations")}
+            english = {k: v for k, v in first.items() if k in ENGLISH_KEYS}
             items.append({"word": first["word"], "english": english, "versions": {x: done[run] for x, run in key[id_].items()}})
     if not items:
         raise ContentError(f"no word has a valid {part} translation in every run: {', '.join(runs)}")
@@ -132,17 +134,27 @@ def split_summary(paths: Paths, part: str, lang: str, round_: str) -> Path:
         values = [score[c] for _, score in by_run[run] for c in cs]
         return sum(values) / len(values)
 
+    # Sentences also get the mean without `consistency`: a --no-dict run has no translations to be consistent with.
+    fair = tuple(c for c in criteria if c != "consistency") if part == "sentences" else ()
+    intro = "Судья оценивал версии вслепую, по шкале 1–5: " + ", ".join(f"`{c}` — {MEANINGS[c]}" for c in criteria) + "."
+    if fair:
+        intro += (
+            " `mean w/o consistency` — среднее по остальным критериям: так можно честно сравнить прогон без словарной"
+            " части (`--no-dict`), где согласовывать предложения не с чем."
+        )
     runs = sorted(by_run, key=lambda run: -mean(run, criteria))
     lines = [
         f"# Пилот перевода: {part}, {round_}, {lang}",
         "",
-        "Судья оценивал версии вслепую, по шкале 1–5: " + ", ".join(f"`{c}` — {MEANINGS[c]}" for c in criteria) + ".",
+        intro,
         "",
-        "| run | words | " + " | ".join(criteria) + " | mean |",
-        "|---|---|" + "---|" * (len(criteria) + 1),
+        "| run | words | " + " | ".join(criteria) + " | mean |" + (" mean w/o consistency |" if fair else ""),
+        "|---|---|" + "---|" * (len(criteria) + 1) + ("---|" if fair else ""),
     ]
     for run in runs:
         cells = [run, str(len(by_run[run])), *(f"{mean(run, (c,)):.2f}" for c in criteria), f"{mean(run, criteria):.2f}"]
+        if fair:
+            cells.append(f"{mean(run, fair):.2f}")
         lines.append("| " + " | ".join(cells) + " |")
     for run in runs:
         ranked = sorted(by_run[run], key=lambda pair: sum(pair[1][c] for c in criteria))  # stable: ties keep rank order
