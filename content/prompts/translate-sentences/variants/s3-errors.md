@@ -2,7 +2,7 @@
 
 Below are pairs of mistakes that translators of this kind of sentence make: on the left what not to write, on the right what a native speaker says. Read the pairs for your language only, before you write. They show kinds of mistakes: do not copy a pair into a sentence unless the English sentence is really that one. After the draft, check that none of your sentences makes a mistake of these kinds.
 
-The pairs for `es` and `hi` come from the comments of a blind judge on earlier translations of cards like these. The pairs for `id`, `pt`, `vi` and `tr` were written from the language table in the base file and are not checked by the pilot: treat them as likely, not proven.
+The pairs for `es` and `hi` come from the comments of a blind judge on earlier translations of cards like these. The pairs for `id`, `pt`, `vi` and `tr` were written by Claude from the language variants in the base file's table, not taken from judge comments, and are not checked by the pilot: treat them as likely, not proven.
 
 ### es
 
@@ -21,15 +21,17 @@ The pairs for `es` and `hi` come from the comments of a blind judge on earlier t
 | पता पूछा गया है (calque of *the address is asked for*, said of a form) | पता माँगा गया है |
 | फ़ायर अफ़सर (transliteration of *fire officer*) | दमकल अधिकारी |
 | के अलावा (for *apart from* as an exception; it also reads as *besides*) | को छोड़कर |
-| माफ़ कीजिए (the आप form in a batch that addresses the reader as तुम) | माफ़ करो |
+| माफ़ कीजिए (the आप form in a sentence that speaks to the reader, in a batch that uses तुम) | माफ़ करना |
 | गरीब, नकद (nukta left out, while other words of the batch have it) | ग़रीब, नक़द |
+
+The polite form stays where the sentence shows polite speech: `माफ़ कीजिए` is right when someone addresses a stranger (*Excuse me*), as the base file says.
 
 ### id (not checked by the pilot)
 
 | Do not write | Write |
 |---|---|
 | Dia mengambil bus ke kantor (calque of *takes the bus*) | Dia naik bus ke kantor |
-| Saya melakukan kesalahan (calque of *I made a mistake*) | Saya membuat kesalahan |
+| Mereka mempunyai waktu yang baik di pantai (calque of *They had a good time at the beach*) | Mereka bersenang-senang di pantai |
 | Apa yang kamu pikirkan tentang film ini? (calque of *What do you think about this film?*) | Menurutmu, bagaimana filmnya? |
 | Itu adalah sebuah buku yang bagus (*adalah* and *sebuah* carried over from *It is a good book*) | Itu buku yang bagus |
 | Apakah Anda sudah makan? (formal Anda where the reader is addressed) | Kamu sudah makan? |
