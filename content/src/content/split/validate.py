@@ -4,6 +4,7 @@ A part's batches live in data/gen/translate-<part>/<lang>/ (pilot runs: data/gen
 They have one stage, NNN.json: a part is not reviewed. The old translations (data/gen/translate/<lang>) stay as is.
 """
 
+from dataclasses import dataclass
 from pathlib import Path
 
 from ..batches import MAX_ATTEMPTS
@@ -17,7 +18,13 @@ from ..translate.validate import Check, TranslationReport, check, english_cards,
 # english_cards(paths) is expensive (it validates every card); the functions below take it as an optional `cards`
 # so that one command computes it once and passes it down.
 Cards = dict[str, tuple[DictWord, dict]]
+from .halves import HALVES, half_of
 from .parts import PARTS, dict_item, sentences_item, validate_part
+
+
+@dataclass(frozen=True)
+class PartReport(TranslationReport):
+    halves: dict[str, dict[str, int]]  # per frequency half: valid, invalid, stale, missing
 
 
 def part_dir(paths: Paths, part: str, lang: str, run: str | None = None) -> BatchDir:
@@ -164,8 +171,10 @@ def current_items(
 
 def validate_part_lang(
     paths: Paths, part: str, lang: str, run: str | None = None, cards: Cards | None = None
-) -> TranslationReport:
+) -> PartReport:
     """Checks the latest version of every word of `part` and writes report.json into the language directory.
+
+    report.json and the result also count by frequency half (halves.py).
 
     In the real directory a word with a valid old translation (legacy_done) is not counted as missing:
     split-batches does not translate it.
@@ -178,15 +187,21 @@ def validate_part_lang(
     valid, missing = 0, 0
     invalid: dict[str, list[str]] = {}
     stale: list[str] = []
+    halves = {h: {"valid": 0, "invalid": 0, "stale": 0, "missing": 0} for h in HALVES}
     for id_, item in current_items(paths, part, lang, run, cards).items():
         state = check_part(part, lang, item, history.get(id_, []))
+        counts = halves[half_of(cards[id_][0].rank)]
         if state.done is not None:
             valid += 1
+            counts["valid"] += 1
         elif state.stale:
             stale.append(id_)
+            counts["stale"] += 1
         elif state.errors:
             invalid[id_] = state.errors
+            counts["invalid"] += 1
         elif id_ not in legacy:
             missing += 1
-    write_json(d.dir / "report.json", {"invalid": invalid, "stale": stale})
-    return TranslationReport(valid, invalid, stale, missing)
+            counts["missing"] += 1
+    write_json(d.dir / "report.json", {"invalid": invalid, "stale": stale, "halves": halves})
+    return PartReport(valid, invalid, stale, missing, halves)

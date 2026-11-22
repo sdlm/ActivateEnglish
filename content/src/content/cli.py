@@ -228,6 +228,8 @@ def _split_validate(paths: Paths, args) -> int:
         f"{result.valid} valid, {len(result.invalid)} invalid, {len(result.stale)} stale, "
         f"{result.missing} not translated; report: {report_path}"
     )
+    for half, c in result.halves.items():
+        print(f"{half}: {c['valid']} valid, {c['invalid']} invalid, {c['stale']} stale, {c['missing']} not translated")
     return 1 if result.invalid or result.stale else 0
 
 

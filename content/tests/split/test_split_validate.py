@@ -205,14 +205,14 @@ def test_validate_part_lang_report(tmp_path):
     assert isinstance(report, TranslationReport)
     assert report.valid == 1 and report.missing == 1 and report.stale == [words[2]]
     assert list(report.invalid) == [words[1]]
-    assert read_json(d.dir / "report.json") == {"invalid": report.invalid, "stale": [words[2]]}
+    assert read_json(d.dir / "report.json") == {"invalid": report.invalid, "stale": [words[2]], "halves": report.halves}
 
 
 def test_validate_part_lang_sentences_miss_only_words_with_dict(tmp_path):
     paths, words = setup(tmp_path, 3)
     write_dict(paths, "es", words[:2])
     report = validate_part_lang(paths, "sentences", "es")
-    assert report == TranslationReport(0, {}, [], 2)
+    assert (report.valid, report.invalid, report.stale, report.missing) == (0, {}, [], 2)
 
 
 def test_validate_part_lang_pilot_dict_expects_run_words_only(tmp_path):
@@ -249,3 +249,22 @@ def test_validate_part_lang_computes_english_cards_once(tmp_path, monkeypatch):
     monkeypatch.setattr(validate_module, "english_cards", counting)
     assert validate_part_lang(paths, "sentences", "es").valid == 0
     assert len(calls) == 1
+
+
+def test_validate_counts_by_half(tmp_path, monkeypatch):
+    monkeypatch.setattr("content.split.halves.HIGH_MAX_RANK", 1)
+    paths, words = setup(tmp_path, 4)
+    legacy = translation_dir(paths, "es")
+    old = [translation_item(DictWord(w, "noun", "A1", i + 1), make_card(w)) for i, w in enumerate(words)]
+    write_translation_batch(legacy, 1, old[3:], {words[3]: make_translation()}, {words[3]: make_translation()})
+    items = dict_items(words)
+    bad = part_answer("dict")
+    bad["similar"].pop()
+    d = part_dir(paths, "dict", "es")
+    write_part_batch(d, 1, items[:2], {words[0]: part_answer("dict"), words[1]: bad})
+    report = validate_part_lang(paths, "dict", "es")
+    assert report.halves == {
+        "high": {"valid": 1, "invalid": 0, "stale": 0, "missing": 0},
+        "low": {"valid": 0, "invalid": 1, "stale": 0, "missing": 1},  # words[2]; words[3] has an old translation
+    }
+    assert read_json(d.dir / "report.json")["halves"] == report.halves

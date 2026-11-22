@@ -115,6 +115,18 @@ def test_split_validate_counts_and_fails(tmp_path, capsys):
     assert set(read_json(d.dir / "report.json")["invalid"]) == {words[1]}
 
 
+def test_split_validate_prints_halves(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr("content.split.halves.HIGH_MAX_RANK", 1)
+    paths, words = setup(tmp_path)
+    d = part_dir(paths, "dict", "es")
+    items = part_items(paths, "dict", "es")
+    write_part_batch(d, 1, [items[w] for w in words[:2]], {words[0]: part_answer("dict"), words[1]: {"translations": []}})
+    run(tmp_path, "split-validate", "--part", "dict", "--lang", "es")
+    out = capsys.readouterr().out
+    assert "high: 1 valid, 0 invalid, 0 stale, 0 not translated\n" in out
+    assert "low: 0 valid, 1 invalid, 0 stale, 1 not translated\n" in out
+
+
 def test_split_validate_ok_and_run(tmp_path, capsys):
     paths, words = setup(tmp_path, 1)
     d = part_dir(paths, "dict", "es", "r1")
