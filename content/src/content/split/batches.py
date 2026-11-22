@@ -14,6 +14,8 @@ from ..store import BatchDir
 from ..translate.batches import stuck_path
 from ..translate.rules import NEW_LANGS, translation_item
 from ..translate.validate import check, english_cards, translation_dir
+from . import halves as halves_mod
+from .halves import HALVES, record_halves
 from .parts import PARTS
 from .validate import check_part, legacy_done, part_dir, part_items
 
@@ -48,6 +50,7 @@ def split_batches(
     limit: int | None = None,
     dict_run: str | None = None,
     with_dict: bool = True,
+    half: str | None = None,
 ) -> list[Path]:
     """Writes new NNN.in.json files of `part` for `lang` and returns them.
 
@@ -71,6 +74,10 @@ def split_batches(
         raise ContentError("--limit must be at least 1")
     if limit is not None and (pilot or ids is not None):
         raise ContentError("--limit works only without --pilot and --ids")
+    if half is not None and half not in HALVES:
+        raise ContentError(f"--half: {half!r} is not one of {', '.join(HALVES)}")
+    if half is not None and (pilot or ids is not None):
+        raise ContentError("--half works only without --pilot and --ids")
     sentences_pilot = part == "sentences" and pilot
     if dict_run and not sentences_pilot:
         raise ContentError("--dict-run works only with --part sentences --pilot")
@@ -80,6 +87,10 @@ def split_batches(
         raise ContentError("--part sentences --pilot needs --dict-run or --no-dict")
 
     cards = english_cards(paths)  # once: every function below takes it
+
+    def half_of(item: dict) -> str:
+        return halves_mod.half_of(cards[item["word"].lower()][0].rank)
+
     d = part_dir(paths, part, lang, run)
     history = d.versions()
     busy = {id_ for num in d.pending() for id_ in d.input_ids(num)}
@@ -118,14 +129,23 @@ def split_batches(
             if failed >= MAX_ATTEMPTS:
                 stuck.append(item)
                 continue
-            items.append(item)
+            if half is None or half_of(item) == half:
+                items.append(item)
         _write_stuck(d, part, lang, stuck)
 
-    chunks = [items[i : i + SPLIT_BATCH] for i in range(0, len(items), SPLIT_BATCH)][:limit]
-    created = []
-    for num, chunk in enumerate(chunks, d.next_number()):
+    chunks = [
+        (h, group[i : i + SPLIT_BATCH])
+        for h in HALVES
+        if (group := [item for item in items if half_of(item) == h])
+        for i in range(0, len(group), SPLIT_BATCH)
+    ][:limit]
+    created, written = [], {}
+    for num, (h, chunk) in enumerate(chunks, d.next_number()):
         write_json(d.in_path(num), chunk)
         created.append(d.in_path(num))
+        written[num] = h
+    if written:
+        record_halves(d, written)
     return created
 
 

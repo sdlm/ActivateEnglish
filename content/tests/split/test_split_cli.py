@@ -43,6 +43,22 @@ def test_split_batches_prints_batches_and_waiting(tmp_path, capsys):
     assert read_json(d.in_path(1))[0]["word"] == words[0]
 
 
+def test_split_batches_half_prints_halves(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr("content.split.halves.HIGH_MAX_RANK", 1)
+    paths, words = setup(tmp_path)
+    assert run(tmp_path, "split-batches", "--part", "dict", "--lang", "es", "--half", "low") == 0
+    d = part_dir(paths, "dict", "es")
+    assert f"{d.in_path(1)}\n1 new batches\nhalves: 001 low\n" in capsys.readouterr().out
+    assert [item["word"] for item in read_json(d.in_path(1))] == words[1:]
+
+
+def test_split_batches_half_must_be_known(tmp_path, capsys):
+    setup(tmp_path)
+    with pytest.raises(SystemExit) as e:
+        run(tmp_path, "split-batches", "--part", "dict", "--lang", "es", "--half", "mid")
+    assert e.value.code == 2
+
+
 def test_split_batches_waits_for_earlier_batches(tmp_path, capsys):
     paths, words = setup(tmp_path)
     assert run(tmp_path, "split-batches", "--part", "dict", "--lang", "es") == 0

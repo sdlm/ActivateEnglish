@@ -12,6 +12,7 @@ from .paths import DEFAULT_DATA, Paths
 from .translate.pilot import check_judge_file, pilot_compare, pilot_summary
 from .split.baseline import write_baseline
 from .split.batches import SPLIT_BATCH, SPLIT_PILOT, split_batches
+from .split.halves import HALVES, HIGH_MAX_RANK, read_halves
 from .split.parts import PARTS
 from .split.pilot import check_split_judge_file, split_compare, split_summary
 from .split.validate import part_dir, part_of_file, validate_part_file, validate_part_lang
@@ -81,6 +82,10 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--run", dest="run_name", metavar="RUN", help="with --pilot: the name of the pilot run, e.g. sonnet-medium-a")
     p.add_argument("--dict-run", metavar="RUN", help="sentences pilot: take the dictionary part from this dictionary pilot run")
     p.add_argument("--no-dict", action="store_true", help="sentences pilot: ask without the dictionary part")
+    p.add_argument(
+        "--half", choices=HALVES,
+        help=f"only this frequency half: high (freqRank ≤ {HIGH_MAX_RANK}, Sonnet) or low (the rest, Opus)",
+    )
     p.set_defaults(run=_split_batches)
 
     p = sub.add_parser("split-validate", help="check the latest translations of one part into one language")
@@ -200,11 +205,15 @@ def _split_batches(paths: Paths, args) -> int:
     waiting = d.pending()  # before this run adds new batches
     created = split_batches(
         paths, args.part, args.lang, run=args.run_name, pilot=args.pilot, ids=args.ids, limit=args.limit,
-        dict_run=args.dict_run, with_dict=not args.no_dict,
+        dict_run=args.dict_run, with_dict=not args.no_dict, half=args.half,
     )
     for path in created:
         print(path)
     print(f"{len(created)} new batches")
+    if created:
+        halves = read_halves(d)
+        nums = sorted(int(p.name.split(".")[0]) for p in created)
+        print("halves: " + ", ".join(f"{n:03} {halves[n]}" for n in nums))
     if waiting:
         print("waiting for translation: " + ", ".join(f"{n:03}" for n in waiting))
     if not (args.pilot or args.ids) and stuck_path(d).exists():
