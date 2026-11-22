@@ -63,3 +63,14 @@ class Paths:
     @property
     def words_i18n(self) -> Path:
         return self.data / "words.i18n.json"
+
+    def split_root(self, part: str) -> Path:
+        """One directory of batches per language for a part of the split translation."""
+        return self.gen / f"translate-{part}"
+
+    def split_pilot_root(self, part: str) -> Path:
+        """Pilot runs of a part, <run>/<lang>, kept apart from the real ones."""
+        return self.gen / f"pilot-{part}"
+
+    def split_compare_dir(self, part: str, round_: str, lang: str) -> Path:
+        return self.split_pilot_root(part) / "compare" / round_ / lang
