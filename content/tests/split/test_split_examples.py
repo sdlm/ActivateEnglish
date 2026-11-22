@@ -50,7 +50,14 @@ def test_split_examples_pass_the_validator():
 
 def test_split_variants_are_one_section_each():
     expected = {
-        "dict": ["d2-shares.md", "d3-contrast.md"],
+        "dict": [
+            "d2-shares.md",
+            "d3-contrast.md",
+            "d4-form.md",
+            "d5-similar-first.md",
+            "d6-check.md",
+            "d7-guard.md",
+        ],
         "sentences": ["s2-situation.md", "s3-errors.md", "s4-selfcheck.md"],
     }
     for part, names in expected.items():
