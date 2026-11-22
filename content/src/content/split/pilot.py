@@ -11,6 +11,9 @@ from ..files import ContentError, read_json, write_json
 from ..paths import Paths
 from ..store import BatchDir, in_path_for, read_output
 from ..translate.pilot import SCORES, SHOWN
+from ..dictionary import load_dictionary
+from . import halves as halves_mod
+from .halves import HALVES, half_of
 from .parts import FIELDS
 from .validate import check_part, current_items, part_dir
 
@@ -130,8 +133,8 @@ def split_summary(paths: Paths, part: str, lang: str, round_: str) -> Path:
             for letter, run in key[id_].items():
                 by_run.setdefault(run, []).append((id_, scores[letter]))
 
-    def mean(run: str, cs: tuple[str, ...]) -> float:
-        values = [score[c] for _, score in by_run[run] for c in cs]
+    def mean(run: str, cs: tuple[str, ...], pairs: list[tuple[str, dict]] | None = None) -> float:
+        values = [score[c] for _, score in (by_run[run] if pairs is None else pairs) for c in cs]
         return sum(values) / len(values)
 
     # Sentences also get the mean without `consistency`: a --no-dict run has no translations to be consistent with.
@@ -156,6 +159,26 @@ def split_summary(paths: Paths, part: str, lang: str, round_: str) -> Path:
         if fair:
             cells.append(f"{mean(run, fair):.2f}")
         lines.append("| " + " | ".join(cells) + " |")
+    ranks = {w.id: w.rank for w in load_dictionary(paths)}  # every word: a compared card may be invalid by now
+    lines += [
+        "",
+        "## По половинам частотности",
+        "",
+        f"`high` — частые слова (freqRank ≤ {halves_mod.HIGH_MAX_RANK}), `low` — остальные.",
+        "",
+        "| run | half | words | " + " | ".join(criteria) + " | mean |" + (" mean w/o consistency |" if fair else ""),
+        "|---|---|---|" + "---|" * (len(criteria) + 1) + ("---|" if fair else ""),
+    ]
+    for run in runs:
+        for half in HALVES:
+            pairs = [p for p in by_run[run] if half_of(ranks[p[0]]) == half]
+            if not pairs:
+                continue
+            cells = [run, half, str(len(pairs)), *(f"{mean(run, (c,), pairs):.2f}" for c in criteria)]
+            cells.append(f"{mean(run, criteria, pairs):.2f}")
+            if fair:
+                cells.append(f"{mean(run, fair, pairs):.2f}")
+            lines.append("| " + " | ".join(cells) + " |")
     for run in runs:
         ranked = sorted(by_run[run], key=lambda pair: sum(pair[1][c] for c in criteria))  # stable: ties keep rank order
         lines += ["", f"## {run}", "", "Слабейшие:", "", *(_word_line(part, p) for p in ranked[:SHOWN])]

@@ -255,3 +255,30 @@ def test_sentences_summary_mean_without_consistency(tmp_path):
     lines = split_summary(paths, "sentences", "es", "r").read_text(encoding="utf-8").splitlines()
     assert "| r2 | 2 | 4.00 | 4.00 | 5.00 | 4.00 | 4.25 | 4.00 |" in lines
     assert "| r1 | 2 | 4.00 | 4.00 | 1.00 | 4.00 | 3.25 | 4.00 |" in lines
+
+
+def test_summary_by_half(tmp_path, monkeypatch):
+    monkeypatch.setattr("content.split.halves.HIGH_MAX_RANK", 1)
+    paths, words = setup(tmp_path)
+    split_compare(paths, "dict", "es", "r", ["r1", "r2"])
+    write_json(paths.split_compare_dir("dict", "r", "es") / "001.json", judge(paths, "dict", {"r1": 3, "r2": 5}))
+    lines = split_summary(paths, "dict", "es", "r").read_text(encoding="utf-8").splitlines()
+    start = lines.index("## По половинам частотности")
+    assert start < lines.index("## r2")
+    header = lines.index("| run | half | words | meaning | similar | variant | mean |")
+    assert lines[header + 2 : header + 6] == [
+        "| r2 | high | 1 | 5.00 | 5.00 | 5.00 | 5.00 |",
+        "| r2 | low | 1 | 5.00 | 5.00 | 5.00 | 5.00 |",
+        "| r1 | high | 1 | 3.00 | 3.00 | 3.00 | 3.00 |",
+        "| r1 | low | 1 | 3.00 | 3.00 | 3.00 | 3.00 |",
+    ]
+
+
+def test_summary_by_half_of_sentences_skips_empty_halves(tmp_path):
+    paths, words = setup(tmp_path, "sentences")
+    split_compare(paths, "sentences", "es", "r", ["r1", "r2"])
+    write_json(paths.split_compare_dir("sentences", "r", "es") / "001.json", judge(paths, "sentences", {"r1": 4, "r2": 2}))
+    lines = split_summary(paths, "sentences", "es", "r").read_text(encoding="utf-8").splitlines()
+    assert "| run | half | words | meaning | natural | consistency | variant | mean | mean w/o consistency |" in lines
+    assert "| r1 | high | 2 | 4.00 | 4.00 | 4.00 | 4.00 | 4.00 | 4.00 |" in lines
+    assert not any(line.startswith("| r1 | low |") for line in lines)  # every word is high with the real boundary
