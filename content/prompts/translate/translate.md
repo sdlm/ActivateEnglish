@@ -29,7 +29,7 @@ The only Latin-script words in Hindi text are the English words you are explaini
 - Write one translation for every input item, and nothing else.
 - Write valid JSON only: double quotes, no comments, no trailing commas.
 - An item with `errors` comes back after its `previous` translation failed the checks. Fix what the errors name; keep the rest of `previous` unless it is wrong too.
-- Three finished translations in every language with their input: `content/prompts/translate-examples.json`. Read `input` and `output.<your language code>` first and match their style and length.
+- Three finished translations in every language with their input: `content/prompts/translate/translate-examples.json`. Read `input` and `output.<your language code>` first and match their style and length.
 
 Write the translations to a draft next to the output: `NNN.draft.json` for the output `NNN.json`. Then run from the repository root:
 

@@ -2,7 +2,7 @@ import pytest
 from helpers import make_card, make_translation
 
 from content.dictionary import DictWord
-from content.translation_rules import NEW_LANGS, english_source, translation_item, validate_translation
+from content.translate.rules import NEW_LANGS, english_source, translation_item, validate_translation
 
 W = DictWord("wordaa", "noun", "A1", 1)
 ITEM = translation_item(W, make_card("wordaa"))

@@ -1,6 +1,6 @@
 from helpers import make_card, make_translation
 
-from content.i18n import i18n_record
+from content.translate.i18n import i18n_record
 
 
 def record():

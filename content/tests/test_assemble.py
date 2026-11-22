@@ -4,8 +4,8 @@ from helpers import make_card, make_data, make_translation, names, write_batch, 
 from content.assemble import assemble
 from content.dictionary import POS, DictWord
 from content.files import ContentError, read_json
-from content.translation_rules import translation_item
-from content.translations import translation_dir
+from content.translate.rules import translation_item
+from content.translate.validate import translation_dir
 
 KEYS = ["id", "word", "forms", "pos", "level", "register", "freqRank",
         "translations", "definition", "examples", "collocations", "similar", "cloze"]

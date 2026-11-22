@@ -7,13 +7,13 @@ A translation counts once it is reviewed: versions are read from NNN.reviewed.js
 from dataclasses import dataclass
 from pathlib import Path
 
-from .batches import MAX_ATTEMPTS
-from .dictionary import DictWord, load_dictionary
-from .files import read_json, write_json
-from .paths import Paths
-from .rules import validate_card
-from .store import REVIEW_STAGES, BatchDir, Version, in_path_for, read_output, versions
-from .translation_rules import NEW_LANGS, translation_item, validate_translation
+from ..batches import MAX_ATTEMPTS
+from ..dictionary import DictWord, load_dictionary
+from ..files import read_json, write_json
+from ..paths import Paths
+from ..rules import validate_card
+from ..store import REVIEW_STAGES, BatchDir, Version, in_path_for, read_output, versions
+from .rules import NEW_LANGS, translation_item, validate_translation
 
 
 def english_cards(paths: Paths) -> dict[str, tuple[DictWord, dict]]:

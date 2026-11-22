@@ -6,7 +6,7 @@ Your task names a language code, an input file `NNN.in.json` and an output file 
 
 The comparison is blind. The versions are labelled `A`, `B`, … and the letters are shuffled for every word, so `A` of one word and `A` of the next word come from different translators. Never read `key.json` or any file outside the ones named here: knowing who wrote a version makes your scores worthless.
 
-Read `content/prompts/translate.md` first: it describes the reader, the language variant and the form of address for every language, and what each field must be. That is the standard you judge against.
+Read `content/prompts/translate/translate.md` first: it describes the reader, the language variant and the form of address for every language, and what each field must be. That is the standard you judge against.
 
 ## Input
 

@@ -1,6 +1,6 @@
 """The record of data/words.i18n.json: a words.json record with the texts of every language side by side."""
 
-from .translation_rules import LANGS
+from .rules import LANGS
 
 
 def i18n_record(record: dict, by_lang: dict[str, dict]) -> dict:

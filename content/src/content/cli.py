@@ -9,11 +9,11 @@ from .batches import card_batches
 from .classify import classify_batches, merge_pos
 from .files import ContentError
 from .paths import DEFAULT_DATA, Paths
-from .pilot import check_judge_file, pilot_compare, pilot_summary
+from .translate.pilot import check_judge_file, pilot_compare, pilot_summary
 from .store import pending
-from .translate_batches import TRANSLATE_BATCH, TRANSLATE_PILOT, stuck_path, translate_batches
-from .translation_rules import LANGS, NEW_LANGS
-from .translations import is_translation_file, translation_dir, validate_translation_file, validate_translations
+from .translate.batches import TRANSLATE_BATCH, TRANSLATE_PILOT, stuck_path, translate_batches
+from .translate.rules import LANGS, NEW_LANGS
+from .translate.validate import is_translation_file, translation_dir, validate_translation_file, validate_translations
 from .validate import file_card_count, validate_all, validate_file
 
 

@@ -3,8 +3,8 @@ from helpers import make_card, make_data, make_translation, names, write_batch, 
 
 from content.batches import pilot_words
 from content.files import ContentError, read_json
-from content.translate_batches import translate_batches
-from content.translations import translation_dir
+from content.translate.batches import translate_batches
+from content.translate.validate import translation_dir
 
 
 def setup(tmp_path, n):

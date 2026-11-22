@@ -4,7 +4,7 @@ VocabRoutine teaches English words. The English part of every card is already wr
 
 Your task names a language code, an input file `NNN.in.json`, the translator's file `NNN.json` and your output file `NNN.reviewed.json`.
 
-Read `content/prompts/translate.md` first: it describes the reader, the language variant and form of address for every language, the input and output format, and what each field must be. The translations you review must meet it. Its section about drafts and file names is for the translator; yours is below.
+Read `content/prompts/translate/translate.md` first: it describes the reader, the language variant and form of address for every language, the input and output format, and what each field must be. The translations you review must meet it. Its section about drafts and file names is for the translator; yours is below.
 
 ## What to do
 

@@ -43,8 +43,8 @@ gen/cards/NNN.in.json     ──5──► субагенты card-writer (promp
 gen/cards/ (валидные последние версии, только английская часть)
    │ translate-batches --lang L      скрипт: пачки по 50
    ▼
-gen/translate/L/NNN.in.json ──► card-translator (prompts/translate.md) ──► NNN.json
-                            ──► card-reviewer (prompts/review.md)     ──► NNN.reviewed.json
+gen/translate/L/NNN.in.json ──► card-translator (prompts/translate/translate.md) ──► NNN.json
+                            ──► card-reviewer (prompts/translate/review.md)     ──► NNN.reviewed.json
    │ validate --lang L               скрипт → gen/translate/L/report.json; невалидное и устаревшее снова уходит в пачку
    ▼
    │ 7 assemble                      скрипт → data/words.i18n.json
@@ -315,14 +315,19 @@ uv run --project content content validate --lang es
 | `validate.py` | шаг 6 |
 | `batches.py` | шаг 4 |
 | `assemble.py` | шаг 7: `words.json` и `words.i18n.json` |
-| `translation_rules.py` | `LANGS`, вход переводчика `translation_item`, отпечаток `english_source`, `validate_translation`: единственный источник правил перевода |
-| `translations.py` | состояние переводов языка: готов, невалиден, устарел; `validate` для файла и для языка |
-| `translate_batches.py` | шаг `translate-batches`, `stuck.md` языка |
-| `i18n.py` | запись `words.i18n.json` из записи `words.json` и переводов |
-| `pilot.py` | пилот: слепое сравнение прогонов, проверка ответа судьи, сводка |
 | `cli.py` | аргументы, вывод, коды выхода |
 
-Промпты лежат в `prompts/`: `classify.md`, `card.md` и `card-examples.json` с тремя образцовыми карточками (`house`, `find`, `between`); для перевода — `translate.md`, `translate-examples.json` (переводы тех же трёх карточек на шесть языков), `review.md` и `judge.md`.
+Всё, что относится к переводу карточек на другие языки, лежит в подпакете `translate/`:
+
+| Модуль | Ответственность |
+|---|---|
+| `translate/rules.py` | `LANGS`, вход переводчика `translation_item`, отпечаток `english_source`, `validate_translation`: единственный источник правил перевода |
+| `translate/validate.py` | состояние переводов языка: готов, невалиден, устарел; `validate` для файла и для языка |
+| `translate/batches.py` | шаг `translate-batches`, `stuck.md` языка |
+| `translate/i18n.py` | запись `words.i18n.json` из записи `words.json` и переводов |
+| `translate/pilot.py` | пилот: слепое сравнение прогонов, проверка ответа судьи, сводка |
+
+Промпты лежат в `prompts/`: `classify.md`, `card.md` и `card-examples.json` с тремя образцовыми карточками (`house`, `find`, `between`); для перевода — каталог `prompts/translate/`: `translate.md`, `translate-examples.json` (переводы тех же трёх карточек на шесть языков), `review.md` и `judge.md`.
 
 Правила карточки проверяются в двух местах: в `rules.py` и в `web/src/lib/content/words.test.ts`. Для генерации главный — `rules.py`. При изменении правила нужно поправить оба места и `data/README.md`.
 
@@ -333,5 +338,5 @@ cd content && uv run pytest
 ```
 
 - `test_prompt_examples.py` проверяет, что образцовые карточки из промпта проходят валидатор на настоящем списке NGSL.
-- `test_translate_examples.py` проверяет, что образцовые переводы проходят валидатор перевода, а их вход совпадает с английской частью образцовых карточек.
+- `tests/translate/` держит тесты перевода; `test_translate_examples.py` из него проверяет, что образцовые переводы проходят валидатор перевода, а их вход совпадает с английской частью образцовых карточек.
 - `test_ngsl.py::test_repository_csv_is_fixed` читает настоящий `data/wordlists/NGSL_12_stats.csv`, поэтому ему нужен локальный `data/`.

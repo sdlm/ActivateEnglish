@@ -4,8 +4,8 @@ from helpers import make_card, make_csv, make_data, make_translation, names, wri
 from content.cli import main
 from content.dictionary import POS, TOP_DROPPED, DictWord
 from content.files import read_json, write_json
-from content.translation_rules import translation_item
-from content.translations import translation_dir
+from content.translate.rules import translation_item
+from content.translate.validate import translation_dir
 
 
 def test_validate_file_prints_errors_and_fails(tmp_path, capsys):

@@ -7,11 +7,11 @@ without knowing its run; pilot_summary turns the scores back into runs with key.
 import random
 from pathlib import Path
 
-from .files import ContentError, read_json, write_json
-from .paths import Paths
-from .store import BatchDir, in_path_for, read_output
-from .translation_rules import translation_item
-from .translations import check, english_cards, translation_dir
+from ..files import ContentError, read_json, write_json
+from ..paths import Paths
+from ..store import BatchDir, in_path_for, read_output
+from .rules import translation_item
+from .validate import check, english_cards, translation_dir
 
 CRITERIA = ("meaning", "natural", "similar", "variant")
 COMPARE_BATCH = 10

@@ -4,9 +4,9 @@ from helpers import make_card, make_data, make_translation, names, write_batch, 
 from content.cli import main
 from content.dictionary import DictWord
 from content.files import ContentError, read_json, write_json
-from content.pilot import CRITERIA, check_judge_file, pilot_compare, pilot_summary
-from content.translation_rules import translation_item
-from content.translations import translation_dir
+from content.translate.pilot import CRITERIA, check_judge_file, pilot_compare, pilot_summary
+from content.translate.rules import translation_item
+from content.translate.validate import translation_dir
 
 
 def version(run):

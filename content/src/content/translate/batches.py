@@ -2,13 +2,13 @@
 
 from pathlib import Path
 
-from .batches import MAX_ATTEMPTS, pilot_words
-from .dictionary import load_dictionary
-from .files import ContentError, write_json
-from .paths import Paths
-from .store import BatchDir
-from .translation_rules import NEW_LANGS, translation_item
-from .translations import Check, check, english_cards, translation_dir
+from ..batches import MAX_ATTEMPTS, pilot_words
+from ..dictionary import load_dictionary
+from ..files import ContentError, write_json
+from ..paths import Paths
+from ..store import BatchDir
+from .rules import NEW_LANGS, translation_item
+from .validate import Check, check, english_cards, translation_dir
 
 TRANSLATE_BATCH = 50
 TRANSLATE_PILOT = 100

@@ -9,8 +9,8 @@ import hashlib
 import json
 import re
 
-from .dictionary import DictWord
-from .rules import _filled, _translations
+from ..dictionary import DictWord
+from ..rules import _filled, _translations
 
 LANGS = ("ru", "hi", "id", "es", "pt", "vi", "tr")  # the order of language keys everywhere in words.i18n.json
 NEW_LANGS = LANGS[1:]  # ru is already in the cards

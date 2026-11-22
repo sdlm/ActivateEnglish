@@ -4,8 +4,8 @@ from helpers import make_card, make_data, make_translation, names, write_batch, 
 from content.dictionary import DictWord
 from content.files import ContentError, read_json, write_json
 from content.store import Version
-from content.translation_rules import translation_item
-from content.translations import (
+from content.translate.rules import translation_item
+from content.translate.validate import (
     check,
     english_cards,
     is_translation_file,

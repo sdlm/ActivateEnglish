@@ -5,10 +5,10 @@ from dataclasses import dataclass
 
 from .dictionary import POS
 from .files import ContentError, write_json
-from .i18n import i18n_record
+from .translate.i18n import i18n_record
 from .paths import Paths
-from .translation_rules import NEW_LANGS, translation_item
-from .translations import check, english_cards, translation_dir
+from .translate.rules import NEW_LANGS, translation_item
+from .translate.validate import check, english_cards, translation_dir
 
 MIN_PER_POS = 3
 
