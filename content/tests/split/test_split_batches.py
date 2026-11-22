@@ -290,3 +290,30 @@ def test_ids_of_word_without_a_card(tmp_path):
     assert ids_of(split_batches(paths, "dict", "es")) == words[1:]
     with pytest.raises(ContentError, match=f"{words[0]}: no valid card to translate"):
         split_batches(paths, "dict", "es", ids=[words[0]])
+
+
+@pytest.mark.parametrize("name", [BASELINE_RUN, "compare"])
+@pytest.mark.parametrize("part", ["dict", "sentences"])
+def test_pilot_run_name_is_reserved(tmp_path, part, name):
+    paths, words = setup(tmp_path, 3)
+    with pytest.raises(ContentError, match=f"--run: {name} is reserved"):
+        split_batches(paths, part, "es", pilot=True, run=name, with_dict=False)
+
+
+def test_split_batches_computes_english_cards_once(tmp_path, monkeypatch):
+    import content.split.batches as batches_module
+    import content.split.validate as validate_module
+
+    paths, words = setup(tmp_path, 3)
+    write_dict_part(paths, "es", words[:1])
+    calls = []
+
+    def counting(p):
+        calls.append(1)
+        return real(p)
+
+    real = batches_module.english_cards
+    monkeypatch.setattr(batches_module, "english_cards", counting)
+    monkeypatch.setattr(validate_module, "english_cards", counting)
+    split_batches(paths, "sentences", "es")
+    assert len(calls) == 1

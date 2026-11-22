@@ -22,12 +22,12 @@ SPLIT_PILOT = 40
 BASELINE_RUN = "opus-medium-50"
 
 
-def pilot_ids(paths: Paths, lang: str) -> list[str]:
+def pilot_ids(paths: Paths, lang: str, cards: dict | None = None) -> list[str]:
     """The SPLIT_PILOT pilot words: spread over the words with a valid reviewed translation in the old BASELINE_RUN."""
     history = translation_dir(paths, lang, BASELINE_RUN).versions()
     ready = [
         id_
-        for id_, (word, card) in english_cards(paths).items()
+        for id_, (word, card) in (cards if cards is not None else english_cards(paths)).items()
         if check(lang, translation_item(word, card), history.get(id_, [])).done is not None
     ]
     if len(ready) < SPLIT_PILOT:
@@ -65,6 +65,8 @@ def split_batches(
         raise ContentError("--pilot needs --run")
     if run and not pilot:
         raise ContentError("--run works only with --pilot")
+    if run in (BASELINE_RUN, "compare"):
+        raise ContentError(f"--run: {run} is reserved")
     if limit is not None and limit < 1:
         raise ContentError("--limit must be at least 1")
     if limit is not None and (pilot or ids is not None):
@@ -77,6 +79,7 @@ def split_batches(
     if sentences_pilot and (dict_run is None) == with_dict:
         raise ContentError("--part sentences --pilot needs --dict-run or --no-dict")
 
+    cards = english_cards(paths)  # once: every function below takes it
     d = part_dir(paths, part, lang, run)
     history = d.versions()
     busy = {id_ for num in d.pending() for id_ in d.input_ids(num)}
@@ -90,23 +93,23 @@ def split_batches(
 
     if pilot or ids is not None:
         if pilot:
-            chosen = pilot_ids(paths, lang)
-            wanted = part_items(paths, part, lang, dict_run=dict_run, with_dict=with_dict)
+            chosen = pilot_ids(paths, lang, cards)
+            wanted = part_items(paths, part, lang, dict_run=dict_run, with_dict=with_dict, cards=cards)
             if absent := [id_ for id_ in chosen if id_ not in wanted]:
                 if dict_run:
                     raise ContentError(f"no valid dict part in run {dict_run} for: {', '.join(absent)}")
                 raise ContentError(f"no valid card to translate for: {', '.join(absent)}")
         else:
-            wanted = part_items(paths, part, lang)
+            wanted = part_items(paths, part, lang, cards=cards)
             missing = "no valid dict part to translate sentences from" if part == "sentences" else "no valid card to translate"
             chosen = [_lookup(paths, wanted, id_, missing) for id_ in ids]
         if taken := [id_ for id_ in chosen if id_ in busy]:
             raise ContentError(f"already in a pending batch: {', '.join(taken)}")
         items = [item_for(wanted[id_])[0] for id_ in chosen]
     else:
-        legacy = legacy_done(paths, lang)
+        legacy = legacy_done(paths, lang, cards)
         items, stuck = [], []
-        for id_, wanted_item in part_items(paths, part, lang).items():
+        for id_, wanted_item in part_items(paths, part, lang, cards=cards).items():
             if id_ in busy or id_ in legacy:
                 continue
             item, done, failed = item_for(wanted_item)

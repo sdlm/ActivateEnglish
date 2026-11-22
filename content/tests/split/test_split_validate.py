@@ -221,3 +221,31 @@ def test_validate_part_lang_pilot_dict_expects_run_words_only(tmp_path):
     report = validate_part_lang(paths, "dict", "es", "r1")
     assert report.valid == 2 and report.missing == 0
     assert (paths.gen / "pilot-dict" / "r1" / "es" / "report.json").exists()
+
+
+def test_validate_part_lang_skips_words_with_a_valid_old_translation(tmp_path):
+    paths, words = setup(tmp_path, 3)
+    d = translation_dir(paths, "es")
+    items = [translation_item(DictWord(w, "noun", "A1", i + 1), make_card(w)) for i, w in enumerate(words)]
+    write_translation_batch(d, 1, items, {w: make_translation() for w in words}, {words[0]: make_translation()})
+    assert validate_part_lang(paths, "dict", "es").missing == 2  # words[0] is skipped by split-batches
+    assert validate_part_lang(paths, "dict", "es", "r1").missing == 0  # no pilot words: nothing asked
+    write_dict(paths, "es", words[1:2], run="r1")
+    assert validate_part_lang(paths, "dict", "es", "r1").valid == 1
+
+
+def test_validate_part_lang_computes_english_cards_once(tmp_path, monkeypatch):
+    import content.split.validate as validate_module
+
+    paths, words = setup(tmp_path, 3)
+    write_dict(paths, "es", words[:2])
+    calls = []
+
+    def counting(p):
+        calls.append(1)
+        return real(p)
+
+    real = validate_module.english_cards
+    monkeypatch.setattr(validate_module, "english_cards", counting)
+    assert validate_part_lang(paths, "sentences", "es").valid == 0
+    assert len(calls) == 1

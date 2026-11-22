@@ -103,3 +103,23 @@ def test_assemble_skips_stale_sentences(tmp_path):
     result = assemble(paths)
     assert "es" not in es_of(paths, words[0])["translations"]
     assert result.missing["es"] == 21
+
+
+def test_assemble_computes_english_cards_once(tmp_path, monkeypatch):
+    import content.assemble as assemble_module
+    import content.split.validate as validate_module
+
+    paths, words, lemmas = setup(tmp_path)
+    write_dict(paths, words[:2], part_answer("dict"))
+    write_sentences(paths, words[:2], part_answer("sentences"))
+    calls = []
+
+    def counting(p):
+        calls.append(1)
+        return real(p)
+
+    real = assemble_module.english_cards
+    monkeypatch.setattr(assemble_module, "english_cards", counting)
+    monkeypatch.setattr(validate_module, "english_cards", counting)
+    assemble(paths)
+    assert len(calls) == 1
