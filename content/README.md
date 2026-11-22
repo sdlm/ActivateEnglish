@@ -148,7 +148,7 @@ gen/translate/L/NNN.in.json ──► card-translator (prompts/translate/transla
 | `translate/<lang>/report.json`, `stuck.md` | `validate --lang`, `translate-batches` | невалидные и устаревшие переводы; слова после 3 неудач подряд |
 | `translate-pilot/<run>/<lang>/` | пилот | те же файлы для одного пилотного прогона |
 | `translate-pilot/compare/<lang>/` | `pilot-compare`, `translation-judge`, `pilot-summary` | пачки сравнения `NNN.in.json`, ответы судьи `NNN.json`, `key.json` (какая буква — какой прогон), `summary.md` |
-| `translate-dict/<lang>/`, `translate-sentences/<lang>/` | `split-batches`, `dict-translator`, `sentence-translator`, `split-validate` | пачки новых пайплайнов (`NNN.in.json`, `NNN.draft.json`, `NNN.json`), `report.json`, `stuck.md`; см. «Перевод двумя пайплайнами» |
+| `translate-dict/<lang>/`, `translate-sentences/<lang>/` | `split-batches`, `dict-translator`, `sentence-translator`, `split-validate` | пачки новых пайплайнов (`NNN.in.json`, `NNN.draft.json`, `NNN.json`), `halves.json` (половина частотности каждой пачки), `report.json`, `stuck.md`; см. «Перевод двумя пайплайнами» |
 | `pilot-dict/<run>/<lang>/`, `pilot-sentences/<run>/<lang>/` | пилот новых пайплайнов, `split-baseline` | те же файлы для одного пилотного прогона; `opus-medium-50` — эталон, разрезанный на две части |
 | `pilot-dict/compare/<round>/<lang>/`, `pilot-sentences/compare/<round>/<lang>/` | `split-compare`, `dict-judge`, `sentence-judge`, `split-summary` | пачки сравнения, ответы судьи, `key.json`, `summary.md` раунда |
 
@@ -317,9 +317,9 @@ gen/translate-sentences/L/NNN.in.json ──► sentence-translator (prompts/tra
 
 | Команда | Что делает |
 |---|---|
-| `split-batches --part P --lang L [--pilot --run R \| --ids a,b \| --limit N]` | Пишет следующие пачки части `P` (`dict` или `sentences`) на язык `L`, по 20 слов. Каталог: `gen/translate-<P>/L/`, для пилота `gen/pilot-<P>/R/L/`. |
+| `split-batches --part P --lang L [--pilot --run R \| --ids a,b \| --limit N] [--half high\|low]` | Пишет следующие пачки части `P` (`dict` или `sentences`) на язык `L`, по 20 слов. Каталог: `gen/translate-<P>/L/`, для пилота `gen/pilot-<P>/R/L/`. Пачка никогда не смешивает половины частотности (`high` — `freqRank ≤ 1435`, `low` — остальные), пачки `high` идут первыми; половина каждой новой пачки дописывается в `halves.json` и печатается строкой `halves: 001 high, …`. `--half` (только без `--pilot` и `--ids`) берёт слова одной половины; `stuck.md` при этом по-прежнему перечисляет застрявшие слова обеих. |
 | `split-batches --part sentences --lang L --pilot --run R (--dict-run D \| --no-dict)` | Пилот предложений обязан сказать, откуда брать `translations`: из пилотного прогона `D` словарной части или не брать вовсе (`--no-dict`). Если у части пилотных слов в `D` нет валидной словарной части, команда падает со списком слов. |
-| `split-validate --part P --lang L [--run R]` | Проверяет последний ответ каждого слова и пишет `report.json` в каталог языка. Печатает `N valid, N invalid, N stale, N not translated`. Код выхода 1, если есть невалидные или устаревшие. |
+| `split-validate --part P --lang L [--run R]` | Проверяет последний ответ каждого слова и пишет `report.json` в каталог языка. Печатает `N valid, N invalid, N stale, N not translated`, затем те же числа строками `high: …` и `low: …` (они же в `report.json`, ключ `halves`). Код выхода 1, если есть невалидные или устаревшие. |
 | `validate --file F` | Тот же флаг, что у карточек и старого перевода: черновик из `gen/translate-<P>/L/` или `gen/pilot-<P>/R/L/` проверяется валидатором своей части. Агент-переводчик запускает его на черновике. |
 | `split-baseline --lang L` | Пилот: режет вычитанный перевод старого прогона `opus-medium-50` на две части и пишет их как прогоны `opus-medium-50` обоих пайплайнов (те же 40 слов, что в пилоте). |
 | `split-compare --part P --lang L --round N --runs a,b,…` | Пилот: кладёт версии прогонов рядом под перемешанными буквами для слепого судьи, в `gen/pilot-<P>/compare/N/L/`. Не больше 6 прогонов; пачки по 10 слов. У предложений судья видит и `translations`, с которыми писалась каждая версия. |
@@ -373,6 +373,24 @@ uv run --project content content split-validate --part dict --lang es
 uv run --project content content split-batches --part sentences --lang es --limit 8
 # sentence-translator; split-validate --part sentences --lang es
 uv run --project content content assemble
+```
+
+### Рабочий прогон
+
+Как переводится весь словарь (спека `docs/superpowers/specs/2026-11-22-translation-rollout-design.md`).
+
+- **Половины частотности.** Граница зашита в `split/halves.py`: `HIGH_MAX_RANK = 1435`, то есть первые 1367 из 2733 слов. Она не пересчитывается при запуске: слово не переходит в другую половину между попытками. Если словарь заметно изменится, границу пересчитывают вручную.
+- **Словарная часть.** Промпт как в прогоне пилота `sonnet-medium-d3`: `translate.md` и в задании `Variants: content/prompts/translate-dict/variants/d3-contrast.md`. Effort medium. Пачка `high` идёт в `dict-translator` как есть (Sonnet), пачка `low` — в `dict-translator` с `model: "opus"` в вызове Agent. Половина пачки берётся из `halves.json`. D3 на Opus пилотом не проверялся.
+- **Предложения.** Промпт, effort и модель (и нужно ли делить по половинам) выбирает пилот предложений; сюда они вписываются после него. Сводка пилота (`split-summary`) показывает оценки и по половинам.
+- **Порядок.** Словарная часть `hi`, пилот предложений, предложения `hi`, затем `es`, затем `id`, `pt`, `vi`, `tr`. Остановки с отчётом и ожиданием решения человека: после словарной части `hi`, после каждого раунда пилота предложений, после предложений `hi`, после `es`.
+- **Застрявшие слова** (`stuck.md`) не держат язык: язык закрывается, а слова добиваются в конце, способом, согласованным с человеком.
+
+```bash
+uv run --project content content split-batches --part dict --lang hi --half high --limit 8
+# до 8 dict-translator параллельно, Variants: d3-contrast.md
+uv run --project content content split-batches --part dict --lang hi --half low --limit 8
+# до 8 dict-translator с model: "opus"
+uv run --project content content split-validate --part dict --lang hi
 ```
 
 ### Как провести пилот
