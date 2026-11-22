@@ -1,0 +1,63 @@
+## S3: mistakes to avoid
+
+Below are pairs of mistakes that translators of this kind of sentence make: on the left what not to write, on the right what a native speaker says. Read the pairs for your language only, before you write. They show kinds of mistakes: do not copy a pair into a sentence unless the English sentence is really that one. After the draft, check that none of your sentences makes a mistake of these kinds.
+
+The pairs for `es` and `hi` come from the comments of a blind judge on earlier translations of cards like these. The pairs for `id`, `pt`, `vi` and `tr` were written from the language table in the base file and are not checked by the pilot: treat them as likely, not proven.
+
+### es
+
+| Do not write | Write |
+|---|---|
+| el clima se vuelve cálido (calque of *the weather gets warm*) | empieza a hacer calor |
+| una forma barata de transporte (calque of *a cheap form of transport*) | un medio de transporte barato |
+| Hay una limitación en el número de invitados (calque of *a limit on the number of guests*) | Hay un límite de invitados |
+| sobre café (for *brown*; Mexican and Central American) | marrón |
+| cigarro (for *cigarette*; it means a cigar in several countries) | cigarrillo |
+
+### hi
+
+| Do not write | Write |
+|---|---|
+| पता पूछा गया है (calque of *the address is asked for*, said of a form) | पता माँगा गया है |
+| फ़ायर अफ़सर (transliteration of *fire officer*) | दमकल अधिकारी |
+| के अलावा (for *apart from* as an exception; it also reads as *besides*) | को छोड़कर |
+| माफ़ कीजिए (the आप form in a batch that addresses the reader as तुम) | माफ़ करो |
+| गरीब, नकद (nukta left out, while other words of the batch have it) | ग़रीब, नक़द |
+
+### id (not checked by the pilot)
+
+| Do not write | Write |
+|---|---|
+| Dia mengambil bus ke kantor (calque of *takes the bus*) | Dia naik bus ke kantor |
+| Saya melakukan kesalahan (calque of *I made a mistake*) | Saya membuat kesalahan |
+| Apa yang kamu pikirkan tentang film ini? (calque of *What do you think about this film?*) | Menurutmu, bagaimana filmnya? |
+| Itu adalah sebuah buku yang bagus (*adalah* and *sebuah* carried over from *It is a good book*) | Itu buku yang bagus |
+| Apakah Anda sudah makan? (formal Anda where the reader is addressed) | Kamu sudah makan? |
+
+### pt (not checked by the pilot)
+
+| Do not write | Write |
+|---|---|
+| Eu fiz um erro (calque of *I made a mistake*) | Eu cometi um erro |
+| Eu realizei que ele mentiu (false friend: *realize*) | Eu percebi que ele mentiu |
+| autocarro (European Portuguese) | ônibus |
+| Estou a comer (European construction) | Estou comendo |
+| Tu podes clicar (tu instead of você) | Você pode clicar |
+
+### vi (not checked by the pilot)
+
+| Do not write | Write |
+|---|---|
+| Nó là quan trọng (*là* before an adjective, carried over from *It is important*) | Nó quan trọng |
+| Bức tranh được vẽ bởi cô ấy (calque of the *by* passive) | Cô ấy vẽ bức tranh này |
+| Tôi rửa tay của tôi (possessive carried over from *I wash my hands*) | Tôi rửa tay |
+| Anh nhấp vào Tiếp theo (assumes a male reader) | Bạn nhấp vào Tiếp theo |
+
+### tr (not checked by the pilot)
+
+| Do not write | Write |
+|---|---|
+| Kitap Ali tarafından yazıldı (calque of the *by* passive) | Kitabı Ali yazdı |
+| O bana onun kitabını verdi (pronouns carried over from *He gave me his book*) | Bana kitabını verdi |
+| Karar yaptı, fotoğraf aldı (calques of *made a decision*, *took a photo*) | Karar verdi, fotoğraf çekti |
+| Sonrakine tıklayın (siz form in an instruction to the reader) | Sonrakine tıkla |

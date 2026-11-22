@@ -1,0 +1,370 @@
+{
+  "input": [
+    {
+      "word": "house",
+      "pos": "noun",
+      "level": "A1",
+      "register": "neutral",
+      "source": "c88d3063d4317b8a",
+      "definition": "A building where people live, usually one family or a small group.",
+      "examples": [
+        "They bought a small house near the sea.",
+        "Our house has three bedrooms.",
+        "Come to my house for dinner.",
+        "The houses on this street are old."
+      ],
+      "collocations": [
+        "buy a house",
+        "move house",
+        "house party",
+        "haunted house"
+      ],
+      "similar": [
+        "home",
+        "apartment"
+      ],
+      "cloze": [
+        "Our {{house}} has a small garden with apple trees.",
+        "Most {{houses}} in this village have red roofs.",
+        "We sold our {{house}} with its big garden and moved into a flat.",
+        "The children ran out of the burning {{house}} just in time.",
+        "In the north, many {{houses}} are made of wood.",
+        "I left my keys inside the {{house}}, so I couldn't get in.",
+        "The {{houses}} on the hill have a beautiful view of the sea.",
+        "My grandparents built this {{house}} with their own hands.",
+        "The {{house}} was empty: nobody had lived there for years.",
+        "They want a {{house}} with two floors and a garden, not a flat."
+      ]
+    },
+    {
+      "word": "find",
+      "pos": "verb",
+      "level": "A1",
+      "register": "neutral",
+      "source": "d1cf0755f901faa1",
+      "definition": "To discover or get something, especially something you have been looking for.",
+      "examples": [
+        "I can't find my keys anywhere.",
+        "She found a wallet in the street.",
+        "Many people find this book difficult.",
+        "Scientists are finding new ways to treat the disease."
+      ],
+      "collocations": [
+        "find a job",
+        "find out",
+        "find a way",
+        "find it hard"
+      ],
+      "similar": [
+        "discover",
+        "look for"
+      ],
+      "cloze": [
+        "I looked everywhere but couldn't {{find}} my phone.",
+        "My little brother always {{finds}} the chocolate I hide.",
+        "There are so many people here that I can't {{find}} my friends.",
+        "Most students {{find}} grammar boring.",
+        "My son is {{finding}} school hard this year.",
+        "Did the police {{find}} the stolen car?",
+        "I hope you {{find}} your lost dog soon.",
+        "A bee {{finds}} flowers by their smell.",
+        "We are still {{finding}} toys under the sofa after the party.",
+        "Use the map to {{find}} the way to the museum."
+      ]
+    },
+    {
+      "word": "between",
+      "pos": "preposition",
+      "level": "A1",
+      "register": "neutral",
+      "source": "5a94cfab81ad644e",
+      "definition": "In the space or time that separates two things, people or moments.",
+      "examples": [
+        "The shop is between the bank and the café.",
+        "Come to my office between two and four.",
+        "What is the difference between these two words?",
+        "We shared the pizza between the three of us."
+      ],
+      "collocations": [
+        "between you and me",
+        "the difference between",
+        "in between",
+        "between jobs"
+      ],
+      "similar": [
+        "among",
+        "through"
+      ],
+      "cloze": [
+        "The letter B comes {{between}} A and C.",
+        "I sat {{between}} my mum and my dad at the cinema.",
+        "The shop is closed {{between}} one and two for lunch.",
+        "Always put a space {{between}} two words.",
+        "You must choose {{between}} the red dress and the blue one.",
+        "Don't eat {{between}} meals, or you won't be hungry at dinner.",
+        "Our town is halfway {{between}} London and Oxford.",
+        "The cat is hiding in the gap {{between}} the sofa and the wall.",
+        "Children aged {{between}} six and ten can join the club.",
+        "The game {{between}} Spain and Italy ended in a draw."
+      ]
+    }
+  ],
+  "output": {
+    "hi": {
+      "house": {
+        "translations": [
+          {
+            "text": "घर",
+            "share": 100
+          }
+        ],
+        "similar": [
+          "वह जगह जहाँ तुम रहते हो और अपनापन महसूस करते हो; हिंदी में दोनों «घर» हैं, पर house सिर्फ़ इमारत है।",
+          "किसी बड़ी इमारत के अंदर का फ़्लैट; house अलग बना मकान होता है, अक्सर आँगन या बगीचे के साथ।"
+        ]
+      },
+      "find": {
+        "translations": [
+          {
+            "text": "मिलना",
+            "share": 55
+          },
+          {
+            "text": "ढूँढ़ लेना",
+            "share": 25
+          },
+          {
+            "text": "लगना",
+            "share": 20
+          }
+        ],
+        "similar": [
+          "पहली बार ऐसी चीज़ खोजना जिसके बारे में कोई नहीं जानता था; find कुछ भी मिल जाने के लिए है, ख़ासकर वह जो तुम ढूँढ़ रहे थे।",
+          "ढूँढ़ना, यानी तलाश की प्रक्रिया; find उसका नतीजा है: चीज़ तुम्हें मिल गई।"
+        ]
+      },
+      "between": {
+        "translations": [
+          {
+            "text": "के बीच",
+            "share": 100
+          }
+        ],
+        "similar": [
+          "इसका मतलब भी «के बीच» है, पर तीन या ज़्यादा चीज़ों के समूह के लिए; between दो साफ़ चीज़ों या बिंदुओं के बीच के लिए है।",
+          "किसी चीज़ के आर-पार, एक तरफ़ से दूसरी तरफ़; between का मतलब है दो चीज़ों को अलग करने वाली जगह में।"
+        ]
+      }
+    },
+    "id": {
+      "house": {
+        "translations": [
+          {
+            "text": "rumah",
+            "share": 100
+          }
+        ],
+        "similar": [
+          "tempat kamu tinggal dan merasa nyaman; dalam bahasa Indonesia keduanya «rumah», tetapi house hanya bangunannya.",
+          "unit tempat tinggal di dalam gedung bertingkat; house adalah rumah tersendiri, biasanya dengan halaman."
+        ]
+      },
+      "find": {
+        "translations": [
+          {
+            "text": "menemukan",
+            "share": 80
+          },
+          {
+            "text": "menganggap",
+            "share": 20
+          }
+        ],
+        "similar": [
+          "menemukan untuk pertama kalinya sesuatu yang belum diketahui siapa pun; find dipakai untuk menemukan apa saja, terutama yang sedang kamu cari.",
+          "mencari, yaitu prosesnya; find adalah hasilnya: kamu sudah menemukannya."
+        ]
+      },
+      "between": {
+        "translations": [
+          {
+            "text": "di antara",
+            "share": 70
+          },
+          {
+            "text": "antara",
+            "share": 30
+          }
+        ],
+        "similar": [
+          "juga berarti «di antara», tetapi untuk kelompok tiga atau lebih tanpa batas yang jelas; between dipakai untuk dua hal atau titik yang jelas.",
+          "melewati sesuatu dari satu sisi ke sisi lain; between berarti di ruang yang memisahkan dua hal."
+        ]
+      }
+    },
+    "es": {
+      "house": {
+        "translations": [
+          {
+            "text": "casa",
+            "share": 100
+          }
+        ],
+        "similar": [
+          "el lugar donde vives y te sientes a gusto; en español los dos suelen ser «casa», pero house es solo el edificio.",
+          "un departamento dentro de un edificio; house es una casa independiente, normalmente con jardín o patio."
+        ]
+      },
+      "find": {
+        "translations": [
+          {
+            "text": "encontrar",
+            "share": 80
+          },
+          {
+            "text": "parecer",
+            "share": 20
+          }
+        ],
+        "similar": [
+          "encontrar por primera vez algo que nadie conocía; find es encontrar cualquier cosa, sobre todo algo que buscabas.",
+          "buscar, es decir, el proceso; find es el resultado: ya lo encontraste."
+        ]
+      },
+      "between": {
+        "translations": [
+          {
+            "text": "entre",
+            "share": 100
+          }
+        ],
+        "similar": [
+          "también se traduce «entre», pero para un grupo de tres o más sin límites claros; between es entre dos cosas o puntos concretos.",
+          "a través de algo, de un lado al otro; between es en el espacio que separa dos cosas."
+        ]
+      }
+    },
+    "pt": {
+      "house": {
+        "translations": [
+          {
+            "text": "casa",
+            "share": 100
+          }
+        ],
+        "similar": [
+          "o lugar onde você mora e se sente à vontade; em português os dois costumam ser «casa», mas house é só a construção.",
+          "um apartamento dentro de um prédio; house é uma casa separada, geralmente com jardim ou quintal."
+        ]
+      },
+      "find": {
+        "translations": [
+          {
+            "text": "encontrar",
+            "share": 60
+          },
+          {
+            "text": "achar",
+            "share": 40
+          }
+        ],
+        "similar": [
+          "encontrar pela primeira vez algo que ninguém conhecia; find é achar qualquer coisa, principalmente o que você procurava.",
+          "procurar, ou seja, o processo; find é o resultado: você já achou."
+        ]
+      },
+      "between": {
+        "translations": [
+          {
+            "text": "entre",
+            "share": 100
+          }
+        ],
+        "similar": [
+          "também se traduz «entre», mas para um grupo de três ou mais sem limites claros; between é entre duas coisas ou pontos definidos.",
+          "através de algo, de um lado ao outro; between é no espaço que separa duas coisas."
+        ]
+      }
+    },
+    "vi": {
+      "house": {
+        "translations": [
+          {
+            "text": "nhà",
+            "share": 100
+          }
+        ],
+        "similar": [
+          "nơi bạn sống và thấy thân thuộc; tiếng Việt đều gọi là «nhà», còn house chỉ là công trình để ở.",
+          "căn hộ nằm trong một tòa nhà chung cư; house là nhà riêng, thường có vườn hoặc sân."
+        ]
+      },
+      "find": {
+        "translations": [
+          {
+            "text": "tìm thấy",
+            "share": 80
+          },
+          {
+            "text": "thấy",
+            "share": 20
+          }
+        ],
+        "similar": [
+          "tìm ra lần đầu tiên điều chưa ai biết; find là tìm thấy bất cứ thứ gì, nhất là thứ bạn đang tìm.",
+          "tìm kiếm, tức là quá trình; find là kết quả: bạn đã tìm thấy rồi."
+        ]
+      },
+      "between": {
+        "translations": [
+          {
+            "text": "giữa",
+            "share": 100
+          }
+        ],
+        "similar": [
+          "cũng dịch là «giữa», nhưng dùng cho một nhóm từ ba trở lên, không tách bạch; between dùng cho hai vật hoặc hai mốc rõ ràng.",
+          "xuyên qua một thứ gì đó, từ bên này sang bên kia; between là ở khoảng ngăn cách hai thứ."
+        ]
+      }
+    },
+    "tr": {
+      "house": {
+        "translations": [
+          {
+            "text": "ev",
+            "share": 100
+          }
+        ],
+        "similar": [
+          "yaşadığın ve kendini rahat hissettiğin yer; Türkçede ikisi de «ev», ama house yalnızca binanın kendisidir.",
+          "bir apartmanın içindeki daire; house ise genellikle bahçeli, müstakil evdir."
+        ]
+      },
+      "find": {
+        "translations": [
+          {
+            "text": "bulmak",
+            "share": 100
+          }
+        ],
+        "similar": [
+          "kimsenin bilmediği bir şeyi ilk kez bulmak, keşfetmek; find ise herhangi bir şeyi, özellikle aradığın şeyi bulmaktır.",
+          "aramak, yani sürecin kendisi; find ise sonuçtur: aradığını buldun."
+        ]
+      },
+      "between": {
+        "translations": [
+          {
+            "text": "arasında",
+            "share": 100
+          }
+        ],
+        "similar": [
+          "o da «arasında» diye çevrilir, ama üç ya da daha fazla şeyden oluşan bir grup için; between ise iki belirli şey ya da nokta arasında demektir.",
+          "bir şeyin içinden, bir ucundan öbür ucuna; between ise iki şeyi ayıran boşlukta demektir."
+        ]
+      }
+    }
+  }
+}

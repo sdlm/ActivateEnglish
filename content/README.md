@@ -50,6 +50,8 @@ gen/translate/L/NNN.in.json ──► card-translator (prompts/translate/transla
    │ 7 assemble                      скрипт → data/words.i18n.json
 ```
 
+Эта ветка — старый пайплайн: один переводчик делает всю карточку. Рядом есть два новых, раздельных, на Sonnet: словарная часть и предложения; см. «Перевод двумя пайплайнами».
+
 | Шаг | Команда | Что делает |
 |---|---|---|
 | 1 | `classify-batches` | Режет CSV на пачки по 200 лемм. Отказывается работать, если пачки уже есть. |
@@ -146,6 +148,9 @@ gen/translate/L/NNN.in.json ──► card-translator (prompts/translate/transla
 | `translate/<lang>/report.json`, `stuck.md` | `validate --lang`, `translate-batches` | невалидные и устаревшие переводы; слова после 3 неудач подряд |
 | `translate-pilot/<run>/<lang>/` | пилот | те же файлы для одного пилотного прогона |
 | `translate-pilot/compare/<lang>/` | `pilot-compare`, `translation-judge`, `pilot-summary` | пачки сравнения `NNN.in.json`, ответы судьи `NNN.json`, `key.json` (какая буква — какой прогон), `summary.md` |
+| `translate-dict/<lang>/`, `translate-sentences/<lang>/` | `split-batches`, `dict-translator`, `sentence-translator`, `split-validate` | пачки новых пайплайнов (`NNN.in.json`, `NNN.draft.json`, `NNN.json`), `report.json`, `stuck.md`; см. «Перевод двумя пайплайнами» |
+| `pilot-dict/<run>/<lang>/`, `pilot-sentences/<run>/<lang>/` | пилот новых пайплайнов, `split-baseline` | те же файлы для одного пилотного прогона; `opus-medium-50` — эталон, разрезанный на две части |
+| `pilot-dict/compare/<round>/<lang>/`, `pilot-sentences/compare/<round>/<lang>/` | `split-compare`, `dict-judge`, `sentence-judge`, `split-summary` | пачки сравнения, ответы судьи, `key.json`, `summary.md` раунда |
 
 ## Как провести прогон
 
@@ -209,6 +214,8 @@ uv run --project content content assemble
 Прогон закончен, когда `card-batches` печатает `0 new batches` и не печатает строку `waiting for output`. После этого нужно разобрать `stuck.md` и ещё раз запустить `validate` и `assemble`.
 
 ## Как провести перевод
+
+Так работает старый пайплайн (`card-translator`, `card-reviewer`); он остаётся как есть. Новые пайплайны — в разделе «Перевод двумя пайплайнами» ниже.
 
 Субагентов запускает основная сессия Claude Code, не больше 8 одновременно. Агенты: `card-translator`, `card-reviewer` (`.claude/agents/`, только Read, Write и Bash), для пилота ещё `translation-judge` (Opus, effort high). Русский текст им не показывается: в пачках его нет.
 
@@ -285,6 +292,108 @@ uv run --project content content validate --lang es
 
 Язык готов, когда `translate-batches --lang L` печатает `0 new batches` без строк `waiting for …`, а `validate --lang L` — `N valid, 0 invalid, 0 stale, 0 not translated`. Слова из `stuck.md` языка разбираются руками. `assemble` можно запускать в любой момент: он печатает, скольких слов не хватает по каждому языку, а когда готовы все — `all 7 languages`.
 
+## Перевод двумя пайплайнами
+
+Второй способ перевести карточки: работа делится на два отдельных пайплайна, и оба идут на Sonnet без второго прогона вычитки. **Словарная часть** (`dict`) — `translations` слова и пояснения к похожим словам `similar`. **Предложения** (`sentences`) — переводы `examples` и `cloze`; они получают на вход готовые `translations` слова, чтобы слово в предложениях переводилось так же, как в карточке. Старый пайплайн остаётся как есть: его агенты, промпты, команды и данные не менялись.
+
+```
+gen/cards/ (валидные карточки, английская часть)
+   │ split-batches --part dict --lang L           скрипт: пачки по 20
+   ▼
+gen/translate-dict/L/NNN.in.json ──► dict-translator (prompts/translate-dict/translate.md) ──► NNN.json
+   │ split-validate --part dict --lang L
+   ▼
+   │ split-batches --part sentences --lang L      скрипт: только слова с валидной словарной частью
+   ▼
+gen/translate-sentences/L/NNN.in.json ──► sentence-translator (prompts/translate-sentences/translate.md) ──► NNN.json
+   │ split-validate --part sentences --lang L
+   ▼
+   │ assemble                                     скрипт → data/words.i18n.json
+```
+
+Агенты (`.claude/agents/`): `dict-translator` и `sentence-translator` (Sonnet, effort medium, только Read, Write и Bash), для пилота `dict-judge` и `sentence-judge` (Opus, effort high). Русский текст им не показывается.
+
+### Команды
+
+| Команда | Что делает |
+|---|---|
+| `split-batches --part P --lang L [--pilot --run R \| --ids a,b \| --limit N]` | Пишет следующие пачки части `P` (`dict` или `sentences`) на язык `L`, по 20 слов. Каталог: `gen/translate-<P>/L/`, для пилота `gen/pilot-<P>/R/L/`. |
+| `split-batches --part sentences --lang L --pilot --run R (--dict-run D \| --no-dict)` | Пилот предложений обязан сказать, откуда брать `translations`: из пилотного прогона `D` словарной части или не брать вовсе (`--no-dict`). Если у части пилотных слов в `D` нет валидной словарной части, команда падает со списком слов. |
+| `split-validate --part P --lang L [--run R]` | Проверяет последний ответ каждого слова и пишет `report.json` в каталог языка. Печатает `N valid, N invalid, N stale, N not translated`. Код выхода 1, если есть невалидные или устаревшие. |
+| `validate --file F` | Тот же флаг, что у карточек и старого перевода: черновик из `gen/translate-<P>/L/` или `gen/pilot-<P>/R/L/` проверяется валидатором своей части. Агент-переводчик запускает его на черновике. |
+| `split-baseline --lang L` | Пилот: режет вычитанный перевод старого прогона `opus-medium-50` на две части и пишет их как прогоны `opus-medium-50` обоих пайплайнов (те же 40 слов, что в пилоте). |
+| `split-compare --part P --lang L --round N --runs a,b,…` | Пилот: кладёт версии прогонов рядом под перемешанными буквами для слепого судьи, в `gen/pilot-<P>/compare/N/L/`. Не больше 6 прогонов; пачки по 10 слов. У предложений судья видит и `translations`, с которыми писалась каждая версия. |
+| `split-summary --part P --lang L --round N [--file F]` | Пилот: сводка оценок судьи по прогонам. С `--file` только проверяет один ответ судьи и печатает `judge file ok`. |
+
+Ответ переводчика — объект по id с ровно двумя ключами: `translations` и `similar` у словарной части, `examples` и `cloze` у предложений. Лишнее поле (например, `translations` в ответе предложений) — ошибка `unexpected …`.
+
+Элемент пачки словарной части — тот же, что у старого перевода. Элемент пачки предложений:
+
+```json
+{ "word": "house", "pos": "noun", "level": "A1", "register": "neutral", "source": "…", "definition": "…",
+  "examples": ["Our house has three bedrooms.", "…"], "cloze": ["Most {{houses}} in this village have red roofs.", "…"],
+  "translations": [{ "text": "casa", "share": 100 }] }
+```
+
+`translations` во входе предложений — валидная словарная часть этого слова; её нет только в пилоте с `--no-dict`. Похожих слов и коллокаций у предложений нет.
+
+### Правила пачек и сборки
+
+- **Старый перевод важнее.** `split-batches` без `--pilot` и `--ids` не берёт слова, у которых на языке уже есть валидный, не устаревший вычитанный перевод старого пайплайна (850 слов `hi` и 100 слов `es`). `assemble` берёт язык слова из старого перевода; только если его нет или он устарел, берёт новые, когда на этом языке валидны и не устарели обе части. Слово готово, если есть любой из двух источников.
+- **Предложения ждут словарную часть.** Слово попадает в пачку предложений, когда его словарная часть валидна и не устарела.
+- **Устаревание.** `source` словарной части — отпечаток английской части карточки, как у старого перевода. `source` предложений покрывает английскую часть и `translations`: перевели словарную часть заново — другие `translations`, предложения этого слова устарели, не идут в сборку и попадают в новую пачку без `previous`.
+- Невалидный ответ возвращается в новую пачку с `errors` и `previous`; после 3 невалидных версий подряд слово попадает в `stuck.md` каталога языка своей части. Пачка ждёт, пока у неё нет `NNN.json` (`waiting for translation`).
+
+### Как провести перевод
+
+Субагентов запускает основная сессия Claude Code, не больше 8 одновременно. Задание переводчику называет язык, вход, выход и добавки к промпту (файлы `variants/…md`; список может быть пустым):
+
+```
+Language: es
+Input: data/gen/translate-dict/es/NNN.in.json
+Output: data/gen/translate-dict/es/NNN.json
+Variants: none
+```
+
+Агент читает `translate.md` своей части, затем добавки по порядку, пишет черновик `NNN.draft.json`, проверяет его через `validate --file` и переименовывает в `NNN.json`. Рассуждение, которого просит добавка, он пишет в файл в своём каталоге scratchpad (`<part>-<lang>-<run|prod>-NNN/`), в ответ оно не попадает.
+
+```bash
+uv run --project content content split-batches --part dict --lang es --limit 8
+# до 8 субагентов dict-translator параллельно, по одному на пачку
+uv run --project content content split-validate --part dict --lang es
+uv run --project content content split-batches --part sentences --lang es --limit 8
+# sentence-translator; split-validate --part sentences --lang es
+uv run --project content content assemble
+```
+
+### Как провести пилот
+
+Пилот выбирает промпт и effort для каждого пайплайна и показывает, догоняет ли он эталон. Слова: 40, равномерно по частотному списку, из 100 слов старого пилота; языки `es` и `hi`. Эталон — вычитанные переводы старого прогона `opus-medium-50`, разрезанные на две части; он участвует в каждом сравнении как ещё одна версия. Каждый раунд — отдельное сравнение: эталон и 3–5 прогонов. После каждого раунда решение о следующем принимает человек.
+
+1. Эталон: `split-baseline --lang es` и то же для `hi`. Он пишет прогон `opus-medium-50` обоих пайплайнов.
+2. Прогоны раунда. Имя прогона говорит, что в нём менялось, например `sonnet-medium-d2`: Sonnet, effort medium, добавка D2. Effort задаётся параметром `effort` вызова Agent.
+
+   ```bash
+   for lang in es hi; do
+     uv run --project content content split-batches --part dict --lang $lang --pilot --run sonnet-medium-d1
+   done
+   ```
+
+   Задание переводчику: `Input`, `Output` — в каталоге прогона `data/gen/pilot-dict/sonnet-medium-d1/es/`, `Variants` — список добавок прогона. Затем `split-validate --part dict --lang es --run sonnet-medium-d1`. Невалидные слова в пилоте не перегенерируются через `split-batches`: нужно удалить `NNN.json` этой пачки и запустить переводчика на ней заново.
+3. Сравнение вслепую: `split-compare --part dict --lang es --round 1 --runs opus-medium-50,sonnet-medium-d1,sonnet-medium-d2,sonnet-medium-d3`. На каждую пачку `gen/pilot-dict/compare/1/es/NNN.in.json` запускается `dict-judge`; задание называет язык, раунд, вход и выход. Потом `split-summary --part dict --lang es --round 1` пишет `summary.md` рядом: таблица прогонов (средние по критериям, общее среднее) и по три слабейших и сильнейших слова с комментарием судьи. Критерии словарной части: `meaning`, `similar`, `variant`; предложений: `meaning`, `natural`, `consistency`, `variant`. Судьи не видят, чей прогон какой.
+4. Порядок раундов: словарная часть, раунд 1 (эталон, D1, D2, D3); раунд 2 (лучшее сочетание и оно же на effort low). Победитель словарной части даёт `translations` для пилота предложений: все прогоны предложений берут их так: `split-batches --part sentences --lang es --pilot --run sonnet-medium-s1 --dict-run <победитель>`. Предложения, раунд 1 (эталон, S0 — запуск с `--no-dict`, S1, S2, S3, S4); раунд 2 (сочетание того, что помогло, и оно же на effort low).
+
+Варианты промпта лежат рядом с базовым: `prompts/translate-dict/variants/` (D2 `d2-shares.md`, D3 `d3-contrast.md`) и `prompts/translate-sentences/variants/` (S2 `s2-situation.md`, S3 `s3-errors.md`, S4 `s4-selfcheck.md`). D1 и S1 — это базовые `translate.md`; S0 — S1 без `translations` во входе. В каждом `variants/NOTES.md` — таблица `variant | rounds | scores | verdict | why`: по ней видно, в каких раундах вариант участвовал, как он оценён и почему не подошёл. Проигравшие варианты остаются в репозитории.
+
+### Что лежит в каталогах
+
+| Путь | Что |
+|---|---|
+| `prompts/translate-dict/`, `prompts/translate-sentences/` | `translate.md`, `judge.md`, `examples.json` (три образцовые карточки на шесть языков, срез старого `translate-examples.json`), `variants/` |
+| `data/gen/translate-<P>/<lang>/` | пачки части `P`: `NNN.in.json`, `NNN.draft.json`, `NNN.json`, `report.json`, `stuck.md` |
+| `data/gen/pilot-<P>/<run>/<lang>/` | те же файлы пилотного прогона |
+| `data/gen/pilot-<P>/compare/<round>/<lang>/` | пачки сравнения, ответы судьи, `key.json`, `summary.md` |
+
 ## Если что-то пошло не так
 
 | Ситуация | Что делать |
@@ -327,7 +436,17 @@ uv run --project content content validate --lang es
 | `translate/i18n.py` | запись `words.i18n.json` из записи `words.json` и переводов |
 | `translate/pilot.py` | пилот: слепое сравнение прогонов, проверка ответа судьи, сводка |
 
-Промпты лежат в `prompts/`: `classify.md`, `card.md` и `card-examples.json` с тремя образцовыми карточками (`house`, `find`, `between`); для перевода — каталог `prompts/translate/`: `translate.md`, `translate-examples.json` (переводы тех же трёх карточек на шесть языков), `review.md` и `judge.md`.
+Два новых пайплайна перевода (словарная часть и предложения) лежат в подпакете `split/`; он использует правила и состояние старого перевода и не меняет их:
+
+| Модуль | Ответственность |
+|---|---|
+| `split/parts.py` | `PARTS`, `FIELDS`, вход переводчика `dict_item` и `sentences_item` (с `translations` и отпечатком `source`), `validate_part`: правила ответа части |
+| `split/validate.py` | состояние каждой части: готова, невалидна, устарела; `validate --file` для черновиков частей и `split-validate`; `part_dir`, `legacy_done` |
+| `split/batches.py` | `split-batches`: пачки, пилот, `stuck.md`; `SPLIT_BATCH`, `SPLIT_PILOT`, `BASELINE_RUN` |
+| `split/baseline.py` | `split-baseline`: эталон из старого прогона `opus-medium-50`, разрезанный на две части |
+| `split/pilot.py` | `split-compare`, проверка ответа судьи и `split-summary`; критерии `CRITERIA` каждой части |
+
+Промпты лежат в `prompts/`: `classify.md`, `card.md` и `card-examples.json` с тремя образцовыми карточками (`house`, `find`, `between`); для перевода — каталог `prompts/translate/`: `translate.md`, `translate-examples.json` (переводы тех же трёх карточек на шесть языков), `review.md` и `judge.md`. Для новых пайплайнов — `prompts/translate-dict/` и `prompts/translate-sentences/` (`translate.md`, `judge.md`, `examples.json`, `variants/`).
 
 Правила карточки проверяются в двух местах: в `rules.py` и в `web/src/lib/content/words.test.ts`. Для генерации главный — `rules.py`. При изменении правила нужно поправить оба места и `data/README.md`.
 
@@ -339,4 +458,5 @@ cd content && uv run pytest
 
 - `test_prompt_examples.py` проверяет, что образцовые карточки из промпта проходят валидатор на настоящем списке NGSL.
 - `tests/translate/` держит тесты перевода; `test_translate_examples.py` из него проверяет, что образцовые переводы проходят валидатор перевода, а их вход совпадает с английской частью образцовых карточек.
+- `tests/split/` держит тесты новых пайплайнов; `test_split_examples.py` из него проверяет, что оба `examples.json` совпадают по входу с образцовыми карточками и равны срезам старого `translate-examples.json`, а их ответы проходят `validate_part`.
 - `test_ngsl.py::test_repository_csv_is_fixed` читает настоящий `data/wordlists/NGSL_12_stats.csv`, поэтому ему нужен локальный `data/`.
