@@ -381,7 +381,7 @@ uv run --project content content assemble
 
 - **Половины частотности.** Граница зашита в `split/halves.py`: `HIGH_MAX_RANK = 1435`, то есть первые 1367 из 2733 слов. Она не пересчитывается при запуске: слово не переходит в другую половину между попытками. Если словарь заметно изменится, границу пересчитывают вручную.
 - **Словарная часть.** Промпт как в прогоне пилота `sonnet-medium-d3`: `translate.md` и в задании `Variants: content/prompts/translate-dict/variants/d3-contrast.md`. Effort medium. Пачка `high` идёт в `dict-translator` как есть (Sonnet), пачка `low` — в `dict-translator` с `model: "opus"` в вызове Agent. Половина пачки берётся из `halves.json`. D3 на Opus пилотом не проверялся.
-- **Предложения.** Промпт, effort и модель (и нужно ли делить по половинам) выбирает пилот предложений; сюда они вписываются после него. Сводка пилота (`split-summary`) показывает оценки и по половинам.
+- **Предложения.** Выбраны пилотом предложений (раунды `r1`, `r2`, таблица в `prompts/translate-sentences/variants/NOTES.md`): `translate.md` и в задании `Variants: content/prompts/translate-sentences/variants/s5-native-first.md`. Effort medium. Обе половины, `high` и `low`, идут в `sentence-translator` с `model: "opus"` в вызове Agent: Sonnet с той же добавкой отставал от эталона на обеих половинах. `--half` можно не передавать, пачки всё равно не смешивают половины.
 - **Порядок.** Словарная часть `hi`, пилот предложений, предложения `hi`, затем `es`, затем `id`, `pt`, `vi`, `tr`. Остановки с отчётом и ожиданием решения человека: после словарной части `hi`, после каждого раунда пилота предложений, после предложений `hi`, после `es`.
 - **Застрявшие слова** (`stuck.md`) не держат язык: язык закрывается, а слова добиваются в конце, способом, согласованным с человеком.
 
@@ -391,6 +391,9 @@ uv run --project content content split-batches --part dict --lang hi --half high
 uv run --project content content split-batches --part dict --lang hi --half low --limit 8
 # до 8 dict-translator с model: "opus"
 uv run --project content content split-validate --part dict --lang hi
+uv run --project content content split-batches --part sentences --lang hi --limit 8
+# до 8 sentence-translator с model: "opus", Variants: s5-native-first.md
+uv run --project content content split-validate --part sentences --lang hi
 ```
 
 ### Как провести пилот
@@ -410,7 +413,7 @@ uv run --project content content split-validate --part dict --lang hi
 3. Сравнение вслепую: `split-compare --part dict --lang es --round 1 --runs opus-medium-50,sonnet-medium-d1,sonnet-medium-d2,sonnet-medium-d3`. На каждую пачку `gen/pilot-dict/compare/1/es/NNN.in.json` запускается `dict-judge`; задание называет язык, раунд, вход и выход. Потом `split-summary --part dict --lang es --round 1` пишет `summary.md` рядом: таблица прогонов (средние по критериям, общее среднее) и по три слабейших и сильнейших слова с комментарием судьи. Критерии словарной части: `meaning`, `similar`, `variant`; предложений: `meaning`, `natural`, `consistency`, `variant`. Судьи не видят, чей прогон какой.
 4. Порядок раундов: словарная часть, раунд 1 (эталон, D1, D2, D3); раунд 2 (лучшее сочетание и оно же на effort low). Победитель словарной части даёт `translations` для пилота предложений: все прогоны предложений берут их так: `split-batches --part sentences --lang es --pilot --run sonnet-medium-s1 --dict-run <победитель>`. Предложения, раунд 1 (эталон, S0 — запуск с `--no-dict`, S1, S2, S3, S4); раунд 2 (сочетание того, что помогло, и оно же на effort low).
 
-Варианты промпта лежат рядом с базовым: `prompts/translate-dict/variants/` (D2 `d2-shares.md`, D3 `d3-contrast.md`) и `prompts/translate-sentences/variants/` (S2 `s2-situation.md`, S3 `s3-errors.md`, S4 `s4-selfcheck.md`). D1 и S1 — это базовые `translate.md`; S0 — S1 без `translations` во входе. В каждом `variants/NOTES.md` — таблица `variant | rounds | scores | verdict | why`: по ней видно, в каких раундах вариант участвовал, как он оценён и почему не подошёл. Проигравшие варианты остаются в репозитории.
+Варианты промпта лежат рядом с базовым: `prompts/translate-dict/variants/` (D2 `d2-shares.md`, D3 `d3-contrast.md`) и `prompts/translate-sentences/variants/` (S2 `s2-situation.md`, S3 `s3-errors.md`, S4 `s4-selfcheck.md`, S5 `s5-native-first.md`). D1 и S1 — это базовые `translate.md`; S0 — S1 без `translations` во входе. В каждом `variants/NOTES.md` — таблица `variant | rounds | scores | verdict | why`: по ней видно, в каких раундах вариант участвовал, как он оценён и почему не подошёл. Проигравшие варианты остаются в репозитории.
 
 ### Что лежит в каталогах
 

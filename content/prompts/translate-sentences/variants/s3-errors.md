@@ -2,16 +2,16 @@
 
 Below are pairs of mistakes that translators of this kind of sentence make: on the left what not to write, on the right what a native speaker says. Read the pairs for your language only, before you write. They show kinds of mistakes: do not copy a pair into a sentence unless the English sentence is really that one. After the draft, check that none of your sentences makes a mistake of these kinds.
 
-The pairs for `es` and `hi` come from the comments of a blind judge on earlier translations of cards like these. The pairs for `id`, `pt`, `vi` and `tr` were written by Claude from the language variants in the base file's table, not taken from judge comments, and are not checked by the pilot: treat them as likely, not proven.
+The pairs for `es` and `hi` come from the comments of a blind judge on earlier translations of cards like these, except those marked *(Claude)*, which Claude wrote. The pairs for `id`, `pt`, `vi` and `tr` were written by Claude from the language variants in the base file's table, not taken from judge comments, and are not checked by the pilot: treat them as likely, not proven.
 
 ### es
 
 | Do not write | Write |
 |---|---|
-| el clima se vuelve cálido (calque of *the weather gets warm*) | empieza a hacer calor |
+| Realicé que tenía razón (false friend: *realize*) *(Claude)* | Me di cuenta de que tenía razón |
 | una forma barata de transporte (calque of *a cheap form of transport*) | un medio de transporte barato |
-| Hay una limitación en el número de invitados (calque of *a limit on the number of guests*) | Hay un límite de invitados |
-| sobre café (for *brown*; Mexican and Central American) | marrón |
+| Estoy muy excitado por el concierto (false friend: *excited*) *(Claude)* | Estoy muy emocionado por el concierto |
+| pibe (for *kid*; Rioplatense) *(Claude)* | chico |
 | cigarro (for *cigarette*; it means a cigar in several countries) | cigarrillo |
 
 ### hi
@@ -20,9 +20,9 @@ The pairs for `es` and `hi` come from the comments of a blind judge on earlier t
 |---|---|
 | पता पूछा गया है (calque of *the address is asked for*, said of a form) | पता माँगा गया है |
 | फ़ायर अफ़सर (transliteration of *fire officer*) | दमकल अधिकारी |
-| के अलावा (for *apart from* as an exception; it also reads as *besides*) | को छोड़कर |
+| मैंने एक ग़लती बनाई (calque of *I made a mistake*) *(Claude)* | मुझसे एक ग़लती हो गई |
 | माफ़ कीजिए (the आप form in a sentence that speaks to the reader, in a batch that uses तुम) | माफ़ करना |
-| गरीब, नकद (nukta left out, while other words of the batch have it) | ग़रीब, नक़द |
+| खुश, जमीन (nukta left out, while other words of the batch have it) *(Claude)* | ख़ुश, ज़मीन |
 
 The polite form stays where the sentence shows polite speech: `माफ़ कीजिए` is right when someone addresses a stranger (*Excuse me*), as the base file says.
 

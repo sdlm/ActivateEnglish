@@ -59,7 +59,7 @@ def test_split_variants_are_one_section_each():
             "d7-guard.md",
             "d8-contrast-rules.md",
         ],
-        "sentences": ["s2-situation.md", "s3-errors.md", "s4-selfcheck.md"],
+        "sentences": ["s2-situation.md", "s3-errors.md", "s4-selfcheck.md", "s5-native-first.md"],
     }
     for part, names in expected.items():
         variants = PROMPTS / f"translate-{part}" / "variants"
