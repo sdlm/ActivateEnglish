@@ -364,7 +364,7 @@ Output: data/gen/pilot-dict/sonnet-medium-d2d3/es/001.json
 Variants: content/prompts/translate-dict/variants/d2-shares.md, content/prompts/translate-dict/variants/d3-contrast.md
 ```
 
-Агент читает `translate.md` своей части, затем добавки по порядку, пишет черновик `NNN.draft.json`, проверяет его через `validate --file` и переименовывает в `NNN.json`. Рассуждение, которого просит добавка, он пишет в файл в своём каталоге scratchpad (`<part>-<lang>-<run|prod>-NNN/`), в ответ оно не попадает.
+Агент читает `translate.md` своей части, затем добавки по порядку, пишет черновик `NNN.draft.json`, проверяет его через `validate --file` и переименовывает в `NNN.json`. Добавки дополняют правила базового промпта. Временные файлы агент держит в своём каталоге scratchpad (`<part>-<lang>-<run|prod>-NNN/`), в ответ они не попадают.
 
 ```bash
 uv run --project content content split-batches --part dict --lang es --limit 8

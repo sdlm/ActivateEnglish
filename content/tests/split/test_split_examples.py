@@ -57,6 +57,7 @@ def test_split_variants_are_one_section_each():
             "d5-similar-first.md",
             "d6-check.md",
             "d7-guard.md",
+            "d8-contrast-rules.md",
         ],
         "sentences": ["s2-situation.md", "s3-errors.md", "s4-selfcheck.md"],
     }

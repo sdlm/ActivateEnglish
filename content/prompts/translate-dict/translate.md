@@ -43,7 +43,7 @@ Then rename the draft to the output file (`mv NNN.draft.json NNN.json`) and repl
 
 If the validator prints `error:` about anything other than your draft, stop without renaming and reply with its last line.
 
-If the task lists additions (`variants/….md`), read them after this file, in the order given. Each adds a step to your work before you write the draft; any reasoning an addition asks for goes to a file in your scratchpad directory, never into the draft.
+If the task lists additions (`variants/….md`), read them after this file, in the order given. Each adds rules to this file; follow them together with the rules here when you write the draft.
 
 ## Fields
 
