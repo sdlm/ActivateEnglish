@@ -99,6 +99,10 @@
 		"where": "Part of speech «adverb» as a tag on the word card and in the Cloze hint, lower case.",
 		"maxLength": 10
 	},
+	"pos_other": {
+		"where": "Part of speech «other» (prepositions, pronouns, conjunctions together) as a tag on the word card and in the Cloze hint, lower case.",
+		"maxLength": 12
+	},
 	"register_neutral": {
 		"where": "Register «neutral» as a tag on the word card and in the Cloze hint, lower case.",
 		"maxLength": 15
@@ -169,6 +173,10 @@
 	},
 	"pos_chip_adverb": {
 		"where": "Part-of-speech «adverb» as a filter chip or button on the «Добавить» screen; short, may be abbreviated.",
+		"maxLength": 8
+	},
+	"pos_chip_other": {
+		"where": "Part-of-speech «other» (prepositions, pronouns, conjunctions together) as a filter chip or button on the «Добавить» screen; short, may be abbreviated.",
 		"maxLength": 8
 	},
 	"register_chip_neutral": {

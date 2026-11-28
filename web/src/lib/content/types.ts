@@ -1,11 +1,17 @@
 import type { Locale } from '$lib/i18n/locale';
 
-export type Pos = 'noun' | 'verb' | 'adjective' | 'adverb';
+/** `other`: whatever else the dictionary has (preposition, pronoun, conjunction) — too few words for a part of their own. */
+export type Pos = 'noun' | 'verb' | 'adjective' | 'adverb' | 'other';
 export type Level = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
 export type Register = 'neutral' | 'formal' | 'informal' | 'slang';
 
 export const LEVELS: Level[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-export const POS_LIST: Pos[] = ['noun', 'verb', 'adjective', 'adverb'];
+export const POS_LIST: Pos[] = ['noun', 'verb', 'adjective', 'adverb', 'other'];
+
+/** The dictionary's part of speech → the app's: the four main ones as they are, anything else is `other`. */
+export function toPos(p: string): Pos {
+	return (POS_LIST as string[]).includes(p) ? (p as Pos) : 'other';
+}
 export const REGISTERS: Register[] = ['neutral', 'formal', 'informal', 'slang'];
 
 export interface ClozeSentence {

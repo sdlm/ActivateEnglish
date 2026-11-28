@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
-import { blockInline, blockLabel, levelsLabel, posChip, posChipValue, posLabel, registerChip, registerLabel, sortLabel } from './labels';
+import { blockInline, blockLabel, levelsLabel, POS_ABBR, posChip, posChipValue, posLabel, registerChip, registerLabel, sortLabel } from './labels';
+import { POS_LIST, toPos } from './types';
 
 describe('levelsLabel', () => {
 	test.each([
@@ -19,6 +20,23 @@ describe('posChipValue', () => {
 		expect(posChipValue([])).toBeNull();
 		expect(posChipValue(['verb'])).toBe('Глагол');
 		expect(posChipValue(['noun', 'verb', 'adverb'])).toBe('Сущ. +2');
+	});
+});
+
+describe('toPos', () => {
+	test('the dictionary\'s rarer parts of speech go to «другое»', () => {
+		for (const p of ['preposition', 'pronoun', 'conjunction', 'determiner']) expect(toPos(p), p).toBe('other');
+		for (const p of POS_LIST) expect(toPos(p)).toBe(p);
+	});
+
+	test('every part of speech has a tag, a chip and an abbreviation', () => {
+		for (const p of POS_LIST) {
+			expect(posLabel(p), p).toBeTruthy();
+			expect(posChip(p), p).toBeTruthy();
+			expect(POS_ABBR[p], p).toBeTypeOf('string');
+		}
+		expect(posLabel('other')).toBe('другое');
+		expect(posChip('other')).toBe('Другое');
 	});
 });
 

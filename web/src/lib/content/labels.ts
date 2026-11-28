@@ -9,7 +9,8 @@ const POS_LABEL: Record<Pos, () => string> = {
 	noun: () => m.pos_noun(),
 	verb: () => m.pos_verb(),
 	adjective: () => m.pos_adjective(),
-	adverb: () => m.pos_adverb()
+	adverb: () => m.pos_adverb(),
+	other: () => m.pos_other()
 };
 
 const REGISTER_LABEL: Record<Register, () => string> = {
@@ -39,7 +40,8 @@ const POS_CHIP: Record<Pos, () => string> = {
 	noun: () => m.pos_chip_noun(),
 	verb: () => m.pos_chip_verb(),
 	adjective: () => m.pos_chip_adjective(),
-	adverb: () => m.pos_chip_adverb()
+	adverb: () => m.pos_chip_adverb(),
+	other: () => m.pos_chip_other()
 };
 
 const REGISTER_CHIP: Record<Register, () => string> = {
@@ -72,7 +74,7 @@ export function metaTags(w: Word): string[] {
 }
 
 /** Search row: «deploy v.». */
-export const POS_ABBR: Record<Pos, string> = { noun: 'n.', verb: 'v.', adjective: 'adj.', adverb: 'adv.' };
+export const POS_ABBR: Record<Pos, string> = { noun: 'n.', verb: 'v.', adjective: 'adj.', adverb: 'adv.', other: '' };
 
 /** Level chip value: «B2», a run «B2–C1», otherwise a list «A1, B2». Null when any level fits. */
 export function levelsLabel(levels: readonly Level[]): string | null {
