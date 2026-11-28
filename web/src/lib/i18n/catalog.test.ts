@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import descriptions from '../../../i18n/descriptions.json';
 import { checkCatalog, type Catalog, type Descriptions } from './catalog-check';
-import { LOCALES, type Locale } from './locale';
+import { locales } from '$lib/paraglide/runtime';
 
 /** A plural message in the Paraglide variants format. */
 const plural = (match: Record<string, string>, input = 'count'): unknown => [
@@ -135,7 +135,8 @@ describe('descriptions', () => {
 });
 
 describe('message files', () => {
-	for (const locale of LOCALES.filter((l): l is Exclude<Locale, 'ru'> => l !== 'ru')) {
+	// All catalogs in project.inlang, the hidden ones too: they stay valid until they are switched on.
+	for (const locale of locales.filter((l) => l !== 'ru')) {
 		const catalog = read(`messages/${locale}.json`);
 		test(`${locale}.json is valid`, () => {
 			expect(checkCatalog(ru, catalog, locale, descriptions as Descriptions)).toEqual([]);

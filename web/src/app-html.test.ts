@@ -27,7 +27,8 @@ const cases: [string | null, string[] | undefined][] = [
 	[null, ['pt-BR']],
 	[null, ['PT-br']],
 	['{"settings":{"language":"en"}}', ['es-MX']],
-	['{', ['tr']],
+	['{', ['hi-IN']],
+	['{"settings":{"language":"tr"}}', ['es']],
 	[null, ['de']],
 	[null, []],
 	[null, undefined]
@@ -41,6 +42,6 @@ test('storage that throws falls back to the browser language', () => {
 	expect(
 		run(() => {
 			throw new Error('denied');
-		}, ['vi-VN'])
-	).toEqual({ lang: 'vi', text: table.vi });
+		}, ['hi-IN'])
+	).toEqual({ lang: 'hi', text: table.hi });
 });

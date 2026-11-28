@@ -1,15 +1,12 @@
-export const LOCALES = ['ru', 'hi', 'id', 'es', 'pt', 'vi', 'tr'] as const;
+// The languages with a dictionary; the other catalogs (id, pt, vi, tr) are kept but hidden until their content is translated.
+export const LOCALES = ['ru', 'hi', 'es'] as const;
 export type Locale = (typeof LOCALES)[number];
 
 /** Each language is named in itself, for the language picker. */
 export const LOCALE_NAMES: Record<Locale, string> = {
 	ru: 'Русский',
 	hi: 'हिन्दी',
-	id: 'Bahasa Indonesia',
-	es: 'Español',
-	pt: 'Português',
-	vi: 'Tiếng Việt',
-	tr: 'Türkçe'
+	es: 'Español'
 };
 
 export const isLocale = (v: unknown): v is Locale => typeof v === 'string' && (LOCALES as readonly string[]).includes(v);

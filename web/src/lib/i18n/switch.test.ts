@@ -26,11 +26,11 @@ function cell(initial: string | null) {
 describe('saveLanguage', () => {
 	test('writes the language into the blob and leaves the rest alone', () => {
 		const storage = cell(JSON.stringify(blob));
-		saveLanguage('tr', storage);
+		saveLanguage('es', storage);
 		const saved = JSON.parse(storage.value!);
-		expect(saved.settings.language).toBe('tr');
+		expect(saved.settings.language).toBe('es');
 		expect(saved.settings.theme).toBe('dark');
-		expect(saved).toEqual({ ...blob, settings: { ...blob.settings, language: 'tr' } });
+		expect(saved).toEqual({ ...blob, settings: { ...blob.settings, language: 'es' } });
 	});
 
 	test('a blob without a language gets one', () => {
@@ -54,20 +54,20 @@ describe('saveLanguage', () => {
 
 	test('nothing saved: nothing is written and nothing throws', () => {
 		const storage = cell(null);
-		expect(() => saveLanguage('tr', storage)).not.toThrow();
+		expect(() => saveLanguage('es', storage)).not.toThrow();
 		expect(storage.write).not.toHaveBeenCalled();
 	});
 
 	test.each([['not json'], ['null'], ['42'], ['[]']])('an unusable blob %s is left alone', (json) => {
 		const storage = cell(json);
-		expect(() => saveLanguage('tr', storage)).not.toThrow();
+		expect(() => saveLanguage('es', storage)).not.toThrow();
 		expect(storage.write).not.toHaveBeenCalled();
 	});
 
 	test('storage that throws on read or write does not throw', () => {
 		const write = vi.fn();
 		expect(() =>
-			saveLanguage('tr', {
+			saveLanguage('es', {
 				read: () => {
 					throw new Error('blocked');
 				},
@@ -76,7 +76,7 @@ describe('saveLanguage', () => {
 		).not.toThrow();
 		expect(write).not.toHaveBeenCalled();
 		expect(() =>
-			saveLanguage('tr', {
+			saveLanguage('es', {
 				read: () => JSON.stringify(blob),
 				write: () => {
 					throw new Error('quota');
@@ -102,12 +102,12 @@ describe('chooseLanguage', () => {
 		const reload = vi.fn(() => {
 			order.push(`reload with ${app.settings.language}`);
 		});
-		await chooseLanguage('tr', { storage, reload });
+		await chooseLanguage('es', { storage, reload });
 		// The persistence effect re-saves `app`: it must already hold the new language, or it would undo the raw write.
-		expect(app.settings.language).toBe('tr');
-		expect(JSON.parse(storage.value!).settings.language).toBe('tr');
+		expect(app.settings.language).toBe('es');
+		expect(JSON.parse(storage.value!).settings.language).toBe('es');
 		expect(reload).toHaveBeenCalledTimes(1);
-		expect(order).toEqual(['write', 'reload with tr']);
+		expect(order).toEqual(['write', 'reload with es']);
 	});
 
 	test('still reloads when the blob cannot be written', async () => {

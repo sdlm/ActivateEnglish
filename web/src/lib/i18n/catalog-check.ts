@@ -1,4 +1,4 @@
-import type { Locale } from './locale';
+import type { Locale } from '$lib/paraglide/runtime';
 
 /** A message file as parsed from JSON. */
 export type Catalog = Record<string, unknown>;

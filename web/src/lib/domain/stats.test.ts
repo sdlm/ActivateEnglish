@@ -52,12 +52,13 @@ describe('findMyWords', () => {
 		expect(ids(findMyWords(entries, 'all', ru, wordById, 'ru'))).toContain('house');
 	});
 
+	// Turkish is hidden for now (not a `Locale`), but the search must stay locale-aware for when it is switched on.
 	test('a Turkish query is lower-cased the Turkish way', () => {
 		const city = (id: string, text: string): Word => ({ ...wordById.get('house')!, id, word: id, translations: [{ text, share: 100 }] });
 		const words = new Map([['a', city('a', 'İstanbul')], ['b', city('b', 'ısparta')]]);
 		const found = (query: string, locale: Locale) => ids(findMyWords([entry('a', 2, null, null), entry('b', 1, null, null)], 'all', query, words, locale));
-		expect(found('istanbul', 'tr')).toEqual(['a']);
-		expect(found('ISPARTA', 'tr')).toEqual(['b']);
+		expect(found('istanbul', 'tr' as Locale)).toEqual(['a']);
+		expect(found('ISPARTA', 'tr' as Locale)).toEqual(['b']);
 		// The same queries in Russian do not hit the Turkish letters.
 		expect(found('istanbul', 'ru')).toEqual([]);
 	});
