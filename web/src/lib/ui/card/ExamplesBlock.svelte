@@ -12,7 +12,7 @@
 {#each word.examples as ex (ex.en)}
 	<p>
 		{#each linkWords(ex.en, own) as seg, i (i)}{#if seg.wordId}<b>{seg.text}</b>{:else}{seg.text}{/if}{/each}
-		<br /><i>{ex.ru}</i>
+		<br /><i>{ex.text}</i>
 	</p>
 {/each}
 

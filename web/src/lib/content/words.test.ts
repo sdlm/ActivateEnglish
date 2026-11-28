@@ -1,9 +1,16 @@
 import { describe, expect, test } from 'vitest';
 import { parseCloze } from '$lib/domain/cloze';
+import { LOCALES } from '$lib/i18n/locale';
 import { words } from './index';
-import { LEVELS, POS_LIST, REGISTERS } from './types';
+import { missingLanguages, projectWord } from './project';
+import raw from './words.json';
+import { LEVELS, POS_LIST, REGISTERS, type I18nWord } from './types';
 
 const lc = (s: string) => s.toLowerCase();
+const records = raw as I18nWord[];
+
+const CYRILLIC = /[\u0400-\u04FF]/;
+const DEVANAGARI = /[\u0900-\u097F]/;
 
 describe('words.json: set', () => {
 	test('has 30 words with unique ids equal to the lower-cased word', () => {
@@ -37,7 +44,19 @@ describe('words.json: set', () => {
 	});
 });
 
-describe.each(words.map((w) => [w.id, w] as const))('words.json: %s', (_id, w) => {
+describe('words.json: i18n form', () => {
+	test('the records are the same words, in the same order, as the page shows', () => {
+		expect(records.map((r) => r.id)).toEqual(words.map((w) => w.id));
+	});
+
+	test('every record has Russian, the language of the mock', () => {
+		expect(Object.keys(missingLanguages(records))).not.toContain('ru');
+	});
+});
+
+describe.each(records.map((r) => [r.id, r] as const))('words.json: %s', (_id, record) => {
+	const w = projectWord(record, 'ru');
+
 	test('card blocks are complete', () => {
 		expect(LEVELS).toContain(w.level);
 		expect(POS_LIST).toContain(w.pos);
@@ -64,7 +83,7 @@ describe.each(words.map((w) => [w.id, w] as const))('words.json: %s', (_id, w) =
 		for (const c of w.cloze) {
 			const { answer } = parseCloze(c.en);
 			expect(allowed, c.en).toContain(lc(answer));
-			expect(c.ru.length).toBeGreaterThan(0);
+			expect(c.text.length).toBeGreaterThan(0);
 			expect(c.options).toHaveLength(3);
 			expect(new Set(c.options.map(lc)).size).toBe(3);
 			expect(c.options.map(lc)).not.toContain(lc(answer));
@@ -88,6 +107,48 @@ describe.each(words.map((w) => [w.id, w] as const))('words.json: %s', (_id, w) =
 		for (const c of w.cloze) {
 			const { before, answer, after } = parseCloze(c.en);
 			expect(examples, c.en).not.toContain(lc(before + answer + after));
+		}
+	});
+});
+
+// The rules of data/README.md for every language the record has.
+describe.each(records.flatMap((r) => LOCALES.filter((l) => r.translations[l]).map((l) => [r.id, l, r] as const)))('words.json: %s in %s', (_id, locale, record) => {
+	const w = projectWord(record, locale);
+	const script = (text: string) => {
+		if (locale === 'ru') return;
+		expect(text, text).not.toMatch(CYRILLIC);
+		if (locale === 'hi') expect(text, text).toMatch(DEVANAGARI);
+		else expect(text, text).not.toMatch(DEVANAGARI);
+	};
+
+	test('translations: 1-4 distinct texts, integer shares over 0 that sum to 100, largest first', () => {
+		expect(w.translations.length).toBeGreaterThanOrEqual(1);
+		expect(w.translations.length).toBeLessThanOrEqual(4);
+		const texts = w.translations.map((t) => t.text);
+		for (const t of texts) {
+			expect(t.length).toBeGreaterThan(0);
+			script(t);
+		}
+		expect(new Set(texts).size).toBe(texts.length);
+		const shares = w.translations.map((t) => t.share);
+		for (const s of shares) expect(Number.isInteger(s) && s > 0, String(s)).toBe(true);
+		expect(shares.reduce((a, b) => a + b, 0)).toBe(100);
+		expect(shares).toEqual([...shares].sort((a, b) => b - a));
+	});
+
+	test('example and Cloze translations are non-empty without braces', () => {
+		for (const text of [...w.examples.map((e) => e.text), ...w.cloze.map((c) => c.text)]) {
+			expect(text.length).toBeGreaterThan(0);
+			expect(text).not.toMatch(/[{}]/);
+			script(text);
+		}
+	});
+
+	test('similar notes are longer than 10 characters and do not start with the word', () => {
+		for (const s of w.similar) {
+			expect(s.note.length).toBeGreaterThan(10);
+			expect(lc(s.note).startsWith(lc(s.word)), s.note).toBe(false);
+			script(s.note);
 		}
 	});
 });

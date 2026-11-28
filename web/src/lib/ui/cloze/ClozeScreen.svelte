@@ -156,7 +156,7 @@
 		>{:else}<span class="blank"></span>{/if}{@render words(after)}
 </div>
 
-{#if showTranslation}<p class="trans">{sentence.ru}</p>{/if}
+{#if showTranslation}<p class="trans">{sentence.text}</p>{/if}
 {#if showMeta}
 	<div class="tags">
 		{#each metaTags(word) as t (t)}<span>{t}</span>{/each}

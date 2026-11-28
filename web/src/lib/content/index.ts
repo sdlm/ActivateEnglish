@@ -1,8 +1,8 @@
-import '$lib/i18n/boot'; // first: the dictionary loads once the language is known
-import raw from './words.json';
+import { locale } from '$lib/i18n/boot'; // first: the dictionary loads once the language is known
+import { loadDictionary } from './source';
 import type { Word } from './types';
 
-export const words: Word[] = raw as Word[];
+export const words: Word[] = await loadDictionary(locale);
 
 export const wordById: Map<string, Word> = new Map(words.map((w) => [w.id, w]));
 
