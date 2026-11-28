@@ -1,6 +1,6 @@
 import { decompress } from 'brotli/decompress';
 import { m } from '$lib/paraglide/messages';
-import { cachedFetch } from './dictionary-cache';
+import { cachedFetch, evictDictionary } from './dictionary-cache';
 import type { Word } from './types';
 
 const RELOADED_KEY = 'vocabroutine:words-reloaded';
@@ -9,6 +9,8 @@ export interface LoadDeps {
 	fetch: (url: string) => Promise<Response>;
 	/** Resolves after `ms`, or sooner when the network comes back. */
 	wait: (ms: number) => Promise<void>;
+	/** Forgets what a failed attempt stored, so the next one goes to the network instead of the same bad answer. */
+	discard: (url: string) => Promise<void>;
 	/** An attempt failed; another one follows. */
 	onRetry: () => void;
 	/** The file is gone: this page belongs to an older build. Reloads at most once per URL and session. */
@@ -17,6 +19,7 @@ export interface LoadDeps {
 
 const browserDeps: LoadDeps = {
 	fetch: (url) => cachedFetch(url),
+	discard: (url) => evictDictionary(url),
 	wait: (ms) =>
 		new Promise((resolve) => {
 			const done = () => {
@@ -60,13 +63,17 @@ export function decodeWords(bytes: Uint8Array): Word[] {
 /** Fetches the dictionary until it arrives whole: the app has nothing to show without it. */
 export async function loadWords(url: string, deps: LoadDeps = browserDeps): Promise<Word[]> {
 	for (let attempt = 0; ; attempt++) {
+		let answered = false;
 		try {
 			const res = await deps.fetch(url);
+			answered = true;
 			if (res.status === 404) deps.reloadOnce(url);
 			if (!res.ok) throw new Error(`HTTP ${res.status}`);
 			return decodeWords(new Uint8Array(await res.arrayBuffer()));
 		} catch (e) {
 			console.warn('loadWords', e);
+			// A body that arrived but would not decode may sit in the cache (a portal's page): drop it before retrying.
+			if (answered) await deps.discard(url);
 			deps.onRetry();
 			await deps.wait(retryDelay(attempt));
 		}

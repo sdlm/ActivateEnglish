@@ -12,6 +12,7 @@ const ok = (body: Uint8Array<ArrayBuffer>) => new Response(body, { status: 200 }
 function fakeDeps(...responses: (Response | Error)[]) {
 	const waits: number[] = [];
 	const reloads: string[] = [];
+	const discards: string[] = [];
 	let retries = 0;
 	const deps: LoadDeps = {
 		fetch: async () => {
@@ -20,11 +21,12 @@ function fakeDeps(...responses: (Response | Error)[]) {
 			if (next instanceof Error) throw next;
 			return next;
 		},
+		discard: async (url) => void discards.push(url),
 		wait: async (ms) => void waits.push(ms),
 		onRetry: () => void retries++,
 		reloadOnce: (url) => void reloads.push(url)
 	};
-	return { deps, waits, reloads, retries: () => retries };
+	return { deps, waits, reloads, discards, retries: () => retries };
 }
 
 describe('decodeWords', () => {
@@ -102,6 +104,13 @@ describe('loadWords', () => {
 		expect(await loadWords('words.br', f.deps)).toEqual(WORDS);
 		expect(f.retries()).toBe(1);
 		expect(f.waits).toEqual([1000]);
+		expect(f.discards).toEqual(['words.br']);
+	});
+
+	test('a network error has nothing stored to discard', async () => {
+		const f = fakeDeps(new TypeError('Failed to fetch'), ok(BR));
+		await loadWords('words.br', f.deps);
+		expect(f.discards).toEqual([]);
 	});
 
 	test('it keeps trying with growing pauses', async () => {

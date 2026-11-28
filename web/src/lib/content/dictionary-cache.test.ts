@@ -1,10 +1,13 @@
-import { describe, expect, test } from 'vitest';
+import { brotliCompressSync } from 'node:zlib';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { loadWords, type LoadDeps } from './load';
 import {
 	CACHE_NAME,
 	USED_KEY,
 	cachedFetch,
 	cleanDictionaries,
 	dictionaryLocale,
+	evictDictionary,
 	prefetchDictionary,
 	staleDictionaries,
 	type CacheDeps
@@ -134,6 +137,49 @@ describe('cachedFetch', () => {
 	});
 });
 
+describe('a stored answer that will not decode', () => {
+	beforeEach(() => {
+		vi.spyOn(console, 'warn').mockImplementation(() => {});
+	});
+	afterEach(() => {
+		vi.restoreAllMocks();
+	});
+
+	const WORDS = [{ id: 'go', word: 'go' }];
+	const GOOD = new Uint8Array(brotliCompressSync(Buffer.from(JSON.stringify(WORDS))));
+
+	test('a captive portal page stored under the URL is dropped, and the retry reaches the network', async () => {
+		const { caches, store } = fakeCaches();
+		let online = false;
+		const net = fakeFetch(() => (online ? new Response(GOOD) : new Response('<html>portal</html>')));
+		const deps: LoadDeps = {
+			fetch: (url) => cachedFetch(url, { caches, fetch: net.fetch }),
+			discard: (url) => evictDictionary(url, { caches, fetch: net.fetch }),
+			wait: async () => {
+				online = true; // the network is back by the time the retry runs
+			},
+			onRetry: () => {},
+			reloadOnce: () => {}
+		};
+		expect(await loadWords('/a/words.es.H.br', deps)).toEqual(WORDS);
+		expect(net.calls).toHaveLength(2);
+		expect(store.get('/a/words.es.H.br')).toEqual(GOOD);
+	});
+
+	test('a redirected 200 is returned but never stored', async () => {
+		const { caches, store } = fakeCaches();
+		const redirected = () => {
+			const res = new Response('<html>portal</html>');
+			Object.defineProperty(res, 'redirected', { value: true });
+			return res;
+		};
+		const net = fakeFetch(redirected);
+		const res = await cachedFetch('/a/words.es.H.br', { caches, fetch: net.fetch });
+		expect(res.status).toBe(200);
+		expect(store.size).toBe(0);
+	});
+});
+
 describe('prefetchDictionary', () => {
 	test('resolves once the file is in the cache', async () => {
 		const { caches, store } = fakeCaches();
@@ -198,9 +244,10 @@ describe('cleanDictionaries', () => {
 		expect(JSON.parse(data.get(USED_KEY)!)).toEqual({ ru: now - 1000, hi: now - 2 * WEEK, es: now });
 	});
 	test('unreadable saved times count as none; storage and cache failures do not throw', async () => {
-		const { caches } = fakeCaches({ seed: [url('words.hi.H.br')] });
+		const { caches, store } = fakeCaches({ seed: [url('words.hi.H.br')] });
 		const { storage } = storageOf('not json');
 		await cleanDictionaries('assets/words.es.NEW.br', 'es', 1000, { caches, fetch: fakeFetch().fetch, storage, base });
+		expect(store.has(url('words.hi.H.br'))).toBe(false);
 		const broken = { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); } };
 		await cleanDictionaries('assets/words.es.NEW.br', 'es', 1000, { caches: undefined, fetch: fakeFetch().fetch, storage: broken, base });
 	});

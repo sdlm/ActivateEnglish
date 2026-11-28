@@ -56,7 +56,8 @@ export async function cachedFetch(url: string, deps: CacheDeps = browserDeps, si
 		// A broken cache is a miss.
 	}
 	const res = await deps.fetch(url, signal ? { signal } : undefined);
-	if (cache && res.ok) {
+	// A redirected 200 is likely a captive portal's page, not our file; never keep it.
+	if (cache && res.ok && !res.redirected) {
 		try {
 			// The clone is read by the cache while the caller reads `res`.
 			await cache.put(url, res.clone());
@@ -65,6 +66,15 @@ export async function cachedFetch(url: string, deps: CacheDeps = browserDeps, si
 		}
 	}
 	return res;
+}
+
+/** Drops one file from the cache, e.g. an answer that stored fine but would not decode; never throws. */
+export async function evictDictionary(url: string, deps: CacheDeps = browserDeps): Promise<void> {
+	try {
+		await (await openCache(deps))?.delete(url);
+	} catch {
+		// Nothing to drop it from.
+	}
 }
 
 /** Resolves once the file is in the cache (or was already, or the cache is unusable); rejects on a network error, a non-OK answer or abort. */
