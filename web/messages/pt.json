@@ -439,5 +439,8 @@
 	"tab_cloze": "Cloze → palavra",
 	"tab_settings": "Configurações",
 	"settings_language": "Idioma",
-	"language_title": "Idioma"
+	"language_title": "Idioma",
+	"language_loading": "Loading dictionary…",
+	"language_offline": "Could not load the dictionary. Internet required.",
+	"language_cancel": "Cancel"
 }

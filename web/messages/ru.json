@@ -458,5 +458,8 @@
 	"tab_cloze": "Cloze → слово",
 	"tab_settings": "Настройки",
 	"settings_language": "Язык",
-	"language_title": "Язык"
+	"language_title": "Язык",
+	"language_loading": "Загружаем словарь…",
+	"language_offline": "Не удалось загрузить словарь. Нужен интернет.",
+	"language_cancel": "Отмена"
 }

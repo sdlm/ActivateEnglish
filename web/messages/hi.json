@@ -426,5 +426,8 @@
 	"tab_cloze": "Cloze → शब्द",
 	"tab_settings": "सेटिंग्स",
 	"settings_language": "भाषा",
-	"language_title": "भाषा"
+	"language_title": "भाषा",
+	"language_loading": "…",
+	"language_offline": "…",
+	"language_cancel": "…"
 }

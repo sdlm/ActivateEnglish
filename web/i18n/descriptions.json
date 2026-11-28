@@ -996,5 +996,15 @@
 	"language_title": {
 		"where": "Title of the language screen: a list of interface languages, each named in itself.",
 		"maxLength": 8
+	},
+	"language_loading": {
+		"where": "Line under the list on the language screen while the chosen language's dictionary downloads, before the app restarts in that language; may wrap."
+	},
+	"language_offline": {
+		"where": "Line under the list on the language screen when the chosen language's dictionary could not be downloaded (no connection); the language stays as it was; may wrap."
+	},
+	"language_cancel": {
+		"where": "Button under the list on the language screen that stops the dictionary download and keeps the current language.",
+		"maxLength": 12
 	}
 }

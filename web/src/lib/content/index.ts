@@ -2,6 +2,9 @@ import { locale } from '$lib/i18n/boot'; // first: the dictionary loads once the
 import { dictionaryUrl, loadDictionary } from './source';
 import type { Word } from './types';
 
+/** Through here, not ./source directly: `--mode data` swaps ./source only for this module's imports. */
+export { dictionaryUrl };
+
 /** Where this page's dictionary file lives; null while the words are bundled. */
 export const dictionaryFile: string | null = dictionaryUrl(locale);
 

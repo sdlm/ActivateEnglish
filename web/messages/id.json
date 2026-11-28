@@ -413,5 +413,8 @@
 	"tab_cloze": "Cloze → kata",
 	"tab_settings": "Pengaturan",
 	"settings_language": "Bahasa",
-	"language_title": "Bahasa"
+	"language_title": "Bahasa",
+	"language_loading": "Loading dictionary…",
+	"language_offline": "Could not load the dictionary. Internet required.",
+	"language_cancel": "Cancel"
 }

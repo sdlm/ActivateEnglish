@@ -413,5 +413,8 @@
 	"tab_cloze": "Cloze → từ",
 	"tab_settings": "Cài đặt",
 	"settings_language": "Ngôn ngữ",
-	"language_title": "Ngôn ngữ"
+	"language_title": "Ngôn ngữ",
+	"language_loading": "Loading dictionary…",
+	"language_offline": "Could not load the dictionary. Internet required.",
+	"language_cancel": "Cancel"
 }
