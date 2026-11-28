@@ -414,7 +414,7 @@
 	"tab_settings": "Cài đặt",
 	"settings_language": "Ngôn ngữ",
 	"language_title": "Ngôn ngữ",
-	"language_loading": "Loading dictionary…",
-	"language_offline": "Could not load the dictionary. Internet required.",
-	"language_cancel": "Cancel"
+	"language_loading": "Đang tải từ điển…",
+	"language_offline": "Không tải được từ điển. Bạn cần kết nối mạng.",
+	"language_cancel": "Hủy"
 }

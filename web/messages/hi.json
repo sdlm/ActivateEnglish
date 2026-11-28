@@ -427,7 +427,7 @@
 	"tab_settings": "सेटिंग्स",
 	"settings_language": "भाषा",
 	"language_title": "भाषा",
-	"language_loading": "…",
-	"language_offline": "…",
-	"language_cancel": "…"
+	"language_loading": "शब्दकोश लोड हो रहा है…",
+	"language_offline": "शब्दकोश लोड नहीं हुआ। इंटरनेट चाहिए।",
+	"language_cancel": "रद्द करो"
 }

@@ -440,7 +440,7 @@
 	"tab_settings": "Configurações",
 	"settings_language": "Idioma",
 	"language_title": "Idioma",
-	"language_loading": "Loading dictionary…",
-	"language_offline": "Could not load the dictionary. Internet required.",
-	"language_cancel": "Cancel"
+	"language_loading": "Carregando o dicionário…",
+	"language_offline": "Não foi possível carregar o dicionário. É preciso estar conectado à internet.",
+	"language_cancel": "Cancelar"
 }

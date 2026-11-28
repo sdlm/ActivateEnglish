@@ -427,7 +427,7 @@
 	"tab_settings": "Ayarlar",
 	"settings_language": "Dil",
 	"language_title": "Dil",
-	"language_loading": "Loading dictionary…",
-	"language_offline": "Could not load the dictionary. Internet required.",
-	"language_cancel": "Cancel"
+	"language_loading": "Sözlük indiriliyor…",
+	"language_offline": "Sözlük indirilemedi. İnternet bağlantısı gerekli.",
+	"language_cancel": "İptal"
 }

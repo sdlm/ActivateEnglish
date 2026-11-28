@@ -414,7 +414,7 @@
 	"tab_settings": "Pengaturan",
 	"settings_language": "Bahasa",
 	"language_title": "Bahasa",
-	"language_loading": "Loading dictionary…",
-	"language_offline": "Could not load the dictionary. Internet required.",
-	"language_cancel": "Cancel"
+	"language_loading": "Memuat kamus…",
+	"language_offline": "Gagal memuat kamus. Perlu koneksi internet.",
+	"language_cancel": "Batal"
 }
