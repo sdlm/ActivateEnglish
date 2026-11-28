@@ -1,4 +1,5 @@
-import { LOCALES, type Locale } from '$lib/i18n/locale';
+// Relative, not `$lib`: dictionary-build.ts pulls this file into vite.config.ts, which has no alias.
+import { LOCALES, type Locale } from '../i18n/locale';
 import type { I18nWord, Word } from './types';
 
 /** The record has the language in every one of the four fields that carry it. */

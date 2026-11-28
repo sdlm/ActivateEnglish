@@ -1,10 +1,11 @@
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { SvelteKitPWA } from '@vite-pwa/sveltekit';
-import { readFileSync } from 'node:fs';
-import { brotliCompressSync, constants } from 'node:zlib';
+import { existsSync, readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { buildDictionaries } from './src/lib/content/dictionary-build';
+import { LOCALES } from './src/lib/i18n/locale';
 
 /** Path prefix of the site: `/VocabRoutine` on GitHub Pages, empty at the root. Mirrors svelte.config.js. */
 const base = process.env.BASE_PATH ?? '';
@@ -12,37 +13,59 @@ const base = process.env.BASE_PATH ?? '';
 /** Shown at the bottom of «Настройки»: bump `version` in package.json with every release. */
 const { version } = JSON.parse(readFileSync(new URL('package.json', import.meta.url), 'utf8'));
 
-const WORDS_BR = '\0words-br';
+const DICTIONARY = '\0dictionary-source';
 
 /**
- * `--mode data` swaps the 30 mock words for the assembled ../data/words.json.
- * `vite dev` imports it as is; `vite build` ships it as one brotli file that the client fetches and decodes.
+ * `--mode data` swaps the 30 mock words for the assembled ../data/words.i18n.json: the module `./source`
+ * that lib/content/index.ts imports is replaced by a virtual one.
+ * `vite dev` imports the file as is and projects it on the client; `vite build` ships one brotli file per language
+ * (`words.<lang>.<hash>.br`) that the client fetches and decodes.
  */
-function wordsSource(mode: string, command: 'build' | 'serve'): Plugin {
-	const file = new URL('../data/words.json', import.meta.url).pathname;
+function dictionarySource(mode: string, command: 'build' | 'serve'): Plugin {
+	const file = new URL('../data/words.i18n.json', import.meta.url).pathname;
+	let swapped = false;
 	return {
-		name: 'words-source',
+		name: 'dictionary-source',
 		enforce: 'pre',
 		resolveId(id, importer) {
-			if (mode !== 'data' || id !== './words.json' || !importer?.endsWith('/lib/content/index.ts')) return;
-			return command === 'serve' ? file : WORDS_BR;
+			if (mode !== 'data' || id !== './source' || !importer?.endsWith('/lib/content/index.ts')) return;
+			swapped = true;
+			return DICTIONARY;
+		},
+		transform(code, id) {
+			// The swap above is keyed on this import; if index.ts stops making it, fail instead of serving the mock.
+			if (mode === 'data' && command === 'serve' && id.endsWith('/lib/content/index.ts') && !code.includes("'./source'"))
+				this.error('--mode data: lib/content/index.ts no longer imports ./source, the dictionary would be the mock');
+		},
+		buildEnd(error) {
+			// A data build whose bundle never swapped ./source would ship the 30 mock words without a word of warning.
+			if (!error && mode === 'data' && command === 'build' && !swapped)
+				this.error('--mode data: ./source was not replaced by the dictionary, the build would ship the mock words');
 		},
 		load(id, options) {
-			if (id !== WORDS_BR) return;
+			if (id !== DICTIONARY) return;
 			// The hash router has no SSR: the server bundle never shows a word.
-			if (options?.ssr) return 'export default [];';
-			const json = Buffer.from(JSON.stringify(JSON.parse(readFileSync(file, 'utf8'))));
-			const source = brotliCompressSync(json, {
-				params: {
-					[constants.BROTLI_PARAM_MODE]: constants.BROTLI_MODE_TEXT,
-					[constants.BROTLI_PARAM_QUALITY]: constants.BROTLI_MAX_QUALITY,
-					// Keep 24: decodeWords in load.ts tells an already-decoded body by a leading `[`, which a 24-bit-window stream never starts with.
-					[constants.BROTLI_PARAM_LGWIN]: constants.BROTLI_MAX_WINDOW_BITS,
-					[constants.BROTLI_PARAM_SIZE_HINT]: json.length
-				}
+			if (options?.ssr) return 'export const loadDictionary = async () => [];\nexport const dictionaryUrl = () => null;';
+			if (command === 'serve') {
+				return [
+					`import raw from ${JSON.stringify(file)};`,
+					`import { projectWord } from '$lib/content/project';`,
+					'export const loadDictionary = async (locale) => raw.map((w) => projectWord(w, locale));',
+					'export const dictionaryUrl = () => null;'
+				].join('\n');
+			}
+			if (!existsSync(file)) this.error('data/words.i18n.json not found: run assemble in content/');
+			const built = buildDictionaries(JSON.parse(readFileSync(file, 'utf8')));
+			const urls = LOCALES.map((locale) => {
+				const ref = this.emitFile({ type: 'asset', name: `words.${locale}.br`, source: built[locale] });
+				return `${locale}: import.meta.ROLLUP_FILE_URL_${ref}`;
 			});
-			const ref = this.emitFile({ type: 'asset', name: 'words.br', source });
-			return `import '$lib/i18n/boot';\nimport { loadWords } from '$lib/content/load';\nexport default await loadWords(import.meta.ROLLUP_FILE_URL_${ref});`;
+			return [
+				`import { loadWords } from '$lib/content/load';`,
+				`const urls = { ${urls.join(', ')} };`,
+				'export const dictionaryUrl = (locale) => urls[locale];',
+				'export const loadDictionary = (locale) => loadWords(urls[locale]);'
+			].join('\n');
 		}
 	};
 }
@@ -50,7 +73,7 @@ function wordsSource(mode: string, command: 'build' | 'serve'): Plugin {
 export default defineConfig(({ mode, command }) => ({
 	define: { __APP_VERSION__: JSON.stringify(version) },
 	plugins: [
-		wordsSource(mode, command),
+		dictionarySource(mode, command),
 		paraglideVitePlugin({
 			project: './project.inlang',
 			outdir: './src/lib/paraglide',
@@ -78,7 +101,7 @@ export default defineConfig(({ mode, command }) => ({
 			},
 			workbox: {
 				globPatterns: ['**/*.{js,css,html,svg,json,webmanifest,br}'],
-				// words.<hash>.br is ~1.7 MB; the default 2 MiB cap is too close.
+				// words.<lang>.<hash>.br is ~1.7 MB; the default 2 MiB cap is too close.
 				maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
 				// injectRegister: false keeps the plugin from setting these; without them «autoUpdate»
 				// waits until every tab and the installed app are closed.
