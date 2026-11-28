@@ -19,25 +19,45 @@
           "text": "жильё",
           "share": 15
         }
+      ],
+      "hi": [
+        {
+          "text": "घर",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "casa",
+          "share": 100
+        }
       ]
     },
     "definition": "A building where people live, usually one family or a small group.",
     "examples": [
       {
         "en": "They bought a small house near the sea.",
-        "ru": "Они купили маленький дом у моря."
+        "ru": "Они купили маленький дом у моря.",
+        "hi": "उन्होंने समुद्र के पास एक छोटा घर खरीदा।",
+        "es": "Compraron una casa pequeña cerca del mar."
       },
       {
         "en": "Our house has three bedrooms.",
-        "ru": "В нашем доме три спальни."
+        "ru": "В нашем доме три спальни.",
+        "hi": "हमारे घर में तीन बेडरूम हैं।",
+        "es": "Nuestra casa tiene tres dormitorios."
       },
       {
         "en": "Come to my house for dinner.",
-        "ru": "Приходи ко мне домой на ужин."
+        "ru": "Приходи ко мне домой на ужин.",
+        "hi": "रात के खाने के लिए मेरे घर आओ।",
+        "es": "Ven a cenar a mi casa."
       },
       {
         "en": "The houses on this street are old.",
-        "ru": "Дома на этой улице старые."
+        "ru": "Дома на этой улице старые.",
+        "hi": "इस गली के मकान पुराने हैं।",
+        "es": "Las casas de esta calle son viejas."
       }
     ],
     "collocations": [
@@ -50,13 +70,17 @@
       {
         "word": "home",
         "note": {
-          "ru": "место, где ты живёшь и чувствуешь себя своим; house — просто здание, не обязательно родное."
+          "ru": "место, где ты живёшь и чувствуешь себя своим; house — просто здание, не обязательно родное.",
+          "hi": "वह जगह जहाँ तुम रहते हो और अपनापन महसूस करते हो; हिंदी में दोनों «घर» हैं, पर house सिर्फ़ इमारत है।",
+          "es": "el hogar, el lugar donde vives y te sientes a gusto; en español los dos suelen ser «casa», pero house es solo el edificio."
         }
       },
       {
         "word": "apartment",
         "note": {
-          "ru": "квартира в многоквартирном доме; house — отдельный дом, обычно с садом или двором."
+          "ru": "квартира в многоквартирном доме; house — отдельный дом, обычно с садом или двором.",
+          "hi": "किसी बड़ी इमारत के अंदर का फ़्लैट; house अलग बना मकान होता है, अक्सर आँगन या बगीचे के साथ।",
+          "es": "un departamento dentro de un edificio; house es una casa independiente, normalmente con jardín o patio."
         }
       }
     ],
@@ -64,6 +88,8 @@
       {
         "en": "We live in a small {{house}} by the lake.",
         "ru": "Мы живём в маленьком доме у озера.",
+        "hi": "हम झील के पास एक छोटे घर में रहते हैं।",
+        "es": "Vivimos en una casa pequeña junto al lago.",
         "options": [
           "kitchen",
           "garden",
@@ -77,6 +103,8 @@
       {
         "en": "Most {{houses}} in this village have red roofs.",
         "ru": "У большинства домов в этой деревне красные крыши.",
+        "hi": "इस गाँव के ज़्यादातर घरों की छतें लाल हैं।",
+        "es": "La mayoría de las casas de este pueblo tienen techos rojos.",
         "options": [
           "rooms",
           "gardens",
@@ -90,6 +118,8 @@
       {
         "en": "Their {{house}} has two floors and a basement.",
         "ru": "В их доме два этажа и подвал.",
+        "hi": "उनके घर में दो मंज़िलें और एक तहख़ाना है।",
+        "es": "Su casa tiene dos pisos y un sótano.",
         "options": [
           "room",
           "garden",
@@ -102,6 +132,8 @@
       {
         "en": "We sold our {{house}} and now rent a flat.",
         "ru": "Мы продали дом и теперь снимаем квартиру.",
+        "hi": "हमने अपना घर बेच दिया और अब किराये के फ़्लैट में रहते हैं।",
+        "es": "Vendimos nuestra casa y ahora alquilamos un departamento.",
         "options": [
           "school",
           "village",
@@ -114,6 +146,8 @@
       {
         "en": "Many families live in {{houses}} with small gardens.",
         "ru": "Многие семьи живут в домах с небольшими садами.",
+        "hi": "कई परिवार छोटे बगीचों वाले घरों में रहते हैं।",
+        "es": "Muchas familias viven en casas con jardines pequeños.",
         "options": [
           "shops",
           "trees",
@@ -152,25 +186,45 @@
           "text": "питаться",
           "share": 15
         }
+      ],
+      "hi": [
+        {
+          "text": "खाना",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "comer",
+          "share": 100
+        }
       ]
     },
     "definition": "To put food in your mouth, chew it and swallow it.",
     "examples": [
       {
         "en": "I usually eat breakfast at seven.",
-        "ru": "Обычно я завтракаю в семь."
+        "ru": "Обычно я завтракаю в семь.",
+        "hi": "मैं आमतौर पर सात बजे नाश्ता करता हूँ।",
+        "es": "Normalmente desayuno a las siete."
       },
       {
         "en": "She ate all the cookies yesterday.",
-        "ru": "Вчера она съела всё печенье."
+        "ru": "Вчера она съела всё печенье.",
+        "hi": "उसने कल सारी कुकीज़ खा लीं।",
+        "es": "Ayer se comió todas las galletas."
       },
       {
         "en": "We are eating dinner now.",
-        "ru": "Мы сейчас ужинаем."
+        "ru": "Мы сейчас ужинаем.",
+        "hi": "हम अभी रात का खाना खा रहे हैं।",
+        "es": "Ahora estamos cenando."
       },
       {
         "en": "Have you eaten yet?",
-        "ru": "Ты уже поел?"
+        "ru": "Ты уже поел?",
+        "hi": "क्या तुमने खाना खा लिया?",
+        "es": "¿Ya comiste?"
       }
     ],
     "collocations": [
@@ -183,13 +237,17 @@
       {
         "word": "devour",
         "note": {
-          "ru": "жадно проглотить, съесть с огромным аппетитом; eat — обычное нейтральное слово на каждый день."
+          "ru": "жадно проглотить, съесть с огромным аппетитом; eat — обычное нейтральное слово на каждый день.",
+          "hi": "भूख के मारे जल्दी-जल्दी और बहुत सारा खा जाना, जैसे «चट कर जाना»; eat आम शब्द है, किसी भी तरह खाने के लिए।",
+          "es": "devorar, comer muy rápido y con mucha hambre; eat es comer de forma normal."
         }
       },
       {
         "word": "consume",
         "note": {
-          "ru": "формальное «употребить», о еде и напитках в отчётах и статьях; eat — разговорное слово."
+          "ru": "формальное «употребить», о еде и напитках в отчётах и статьях; eat — разговорное слово.",
+          "hi": "औपचारिक शब्द: खाना-पीना, या ईंधन और बिजली जैसी चीज़ें ख़र्च करना; रोज़ की बातचीत में eat कहो।",
+          "es": "consumir, palabra formal para comida, energía o recursos; en la vida diaria se dice eat."
         }
       }
     ],
@@ -197,6 +255,8 @@
       {
         "en": "She {{eats}} an apple every morning.",
         "ru": "Она каждое утро ест яблоко.",
+        "hi": "वह हर सुबह एक सेब खाती है।",
+        "es": "Se come una manzana todas las mañanas.",
         "options": [
           "drinks",
           "wears",
@@ -209,6 +269,8 @@
       {
         "en": "We {{ate}} pizza on the beach yesterday.",
         "ru": "Вчера мы ели пиццу на пляже.",
+        "hi": "कल हमने समुद्र तट पर पिज़्ज़ा खाया।",
+        "es": "Ayer comimos pizza en la playa.",
         "options": [
           "drank",
           "wore",
@@ -221,6 +283,8 @@
       {
         "en": "I haven't {{eaten}} since breakfast, and I'm starving.",
         "ru": "Я ничего не ел с завтрака и умираю от голода.",
+        "hi": "मैंने नाश्ते के बाद से कुछ नहीं खाया है, और मुझे ज़ोर की भूख लगी है।",
+        "es": "No he comido nada desde el desayuno y me muero de hambre.",
         "options": [
           "drunk",
           "slept",
@@ -231,6 +295,8 @@
       {
         "en": "The kids are {{eating}} lunch at school.",
         "ru": "Дети обедают в школе.",
+        "hi": "बच्चे स्कूल में दोपहर का खाना खा रहे हैं।",
+        "es": "Los niños están almorzando en la escuela.",
         "options": [
           "drinking",
           "wearing",
@@ -243,6 +309,8 @@
       {
         "en": "He never {{eats}} meat or fish.",
         "ru": "Он никогда не ест мясо и рыбу.",
+        "hi": "वह कभी मांस या मछली नहीं खाता।",
+        "es": "Él nunca come carne ni pescado.",
         "options": [
           "drinks",
           "wears",
@@ -277,25 +345,49 @@
           "text": "рад",
           "share": 22
         }
+      ],
+      "hi": [
+        {
+          "text": "ख़ुश",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "feliz",
+          "share": 70
+        },
+        {
+          "text": "contento",
+          "share": 30
+        }
       ]
     },
     "definition": "Feeling pleasure and joy, or showing that you feel it.",
     "examples": [
       {
         "en": "She looks very happy today.",
-        "ru": "Сегодня она выглядит очень счастливой."
+        "ru": "Сегодня она выглядит очень счастливой.",
+        "hi": "आज वह बहुत ख़ुश लग रही है।",
+        "es": "Hoy se ve muy feliz."
       },
       {
         "en": "Everyone was happy with the result.",
-        "ru": "Все остались довольны результатом."
+        "ru": "Все остались довольны результатом.",
+        "hi": "नतीजे से सब ख़ुश थे।",
+        "es": "Todos quedaron contentos con el resultado."
       },
       {
         "en": "He was happier after the move.",
-        "ru": "После переезда он стал счастливее."
+        "ru": "После переезда он стал счастливее.",
+        "hi": "घर बदलने के बाद वह ज़्यादा ख़ुश था।",
+        "es": "Estaba más contento después de la mudanza."
       },
       {
         "en": "That was the happiest day of my life.",
-        "ru": "Это был самый счастливый день в моей жизни."
+        "ru": "Это был самый счастливый день в моей жизни.",
+        "hi": "वह मेरी ज़िंदगी का सबसे ख़ुशी का दिन था।",
+        "es": "Ese fue el día más feliz de mi vida."
       }
     ],
     "collocations": [
@@ -308,13 +400,17 @@
       {
         "word": "glad",
         "note": {
-          "ru": "рад конкретной новости или событию; happy — счастлив вообще, это более широкое и глубокое состояние."
+          "ru": "рад конкретной новости или событию; happy — счастлив вообще, это более широкое и глубокое состояние.",
+          "hi": "किसी ख़ास बात पर ख़ुशी या राहत, जैसे «अच्छा हुआ कि तुम आए»; happy आम ख़ुशी के लिए भी है और संज्ञा से पहले भी आता है।",
+          "es": "contento o alegre por algo concreto (glad to see you), y casi nunca va antes de un sustantivo; happy sirve también para un estado general de felicidad."
         }
       },
       {
         "word": "cheerful",
         "note": {
-          "ru": "жизнерадостный, весёлый по характеру; happy — человек просто чувствует радость в данный момент."
+          "ru": "жизнерадостный, весёлый по характеру; happy — человек просто чувствует радость в данный момент.",
+          "hi": "हँसमुख, जो बाहर से ख़ुश और ज़िंदादिल दिखे; happy अंदर की ख़ुशी के लिए है।",
+          "es": "alegre y animado, un buen humor que se nota por fuera; happy es lo que sientes por dentro."
         }
       }
     ],
@@ -322,6 +418,8 @@
       {
         "en": "She loves her new job and is very {{happy}}.",
         "ru": "Ей нравится новая работа, и она очень довольна.",
+        "hi": "उसे अपनी नई नौकरी बहुत पसंद है और वह बहुत ख़ुश है।",
+        "es": "Le encanta su nuevo trabajo y está muy feliz.",
         "options": [
           "bored",
           "upset",
@@ -337,6 +435,8 @@
       {
         "en": "He smiles a lot more now because he is {{happier}}.",
         "ru": "Теперь он гораздо чаще улыбается: он стал счастливее.",
+        "hi": "अब वह पहले से ज़्यादा मुस्कुराता है क्योंकि वह ज़्यादा ख़ुश है।",
+        "es": "Ahora sonríe mucho más porque está más feliz.",
         "options": [
           "sadder",
           "angrier",
@@ -349,6 +449,8 @@
       {
         "en": "Winning the cup was the {{happiest}} moment of my career.",
         "ru": "Победа в кубке стала самым счастливым моментом моей карьеры.",
+        "hi": "कप जीतना मेरे करियर का सबसे ख़ुशी का पल था।",
+        "es": "Ganar la copa fue el momento más feliz de mi carrera.",
         "options": [
           "saddest",
           "worst",
@@ -363,6 +465,8 @@
       {
         "en": "The children are laughing and look really {{happy}}.",
         "ru": "Дети смеются и выглядят по-настоящему счастливыми.",
+        "hi": "बच्चे हँस रहे हैं और सच में ख़ुश दिख रहे हैं।",
+        "es": "Los niños se ríen y se ven muy felices.",
         "options": [
           "sleepy",
           "scared",
@@ -376,6 +480,8 @@
       {
         "en": "{{Happy}} New Year to you and your family!",
         "ru": "С Новым годом тебя и всю твою семью!",
+        "hi": "तुम्हें और तुम्हारे परिवार को नया साल मुबारक हो!",
+        "es": "¡Feliz Año Nuevo a ti y a tu familia!",
         "options": [
           "Sad",
           "Busy",
@@ -403,25 +509,45 @@
           "text": "зачастую",
           "share": 10
         }
+      ],
+      "hi": [
+        {
+          "text": "अक्सर",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "a menudo",
+          "share": 100
+        }
       ]
     },
     "definition": "Many times, or on many occasions; frequently.",
     "examples": [
       {
         "en": "I often walk to work.",
-        "ru": "Я часто хожу на работу пешком."
+        "ru": "Я часто хожу на работу пешком.",
+        "hi": "मैं अक्सर पैदल काम पर जाता हूँ।",
+        "es": "A menudo voy caminando al trabajo."
       },
       {
         "en": "How often do you call your mother?",
-        "ru": "Как часто ты звонишь маме?"
+        "ru": "Как часто ты звонишь маме?",
+        "hi": "तुम अपनी माँ को कितनी बार फ़ोन करते हो?",
+        "es": "¿Cada cuánto llamas a tu mamá?"
       },
       {
         "en": "It often rains here in autumn.",
-        "ru": "Осенью здесь часто идёт дождь."
+        "ru": "Осенью здесь часто идёт дождь.",
+        "hi": "यहाँ पतझड़ में अक्सर बारिश होती है।",
+        "es": "Aquí llueve a menudo en otoño."
       },
       {
         "en": "We don't often eat out.",
-        "ru": "Мы нечасто едим в ресторанах."
+        "ru": "Мы нечасто едим в ресторанах.",
+        "hi": "हम अक्सर बाहर खाना नहीं खाते।",
+        "es": "No salimos a comer muy a menudo."
       }
     ],
     "collocations": [
@@ -434,13 +560,17 @@
       {
         "word": "usually",
         "note": {
-          "ru": "обычно, как правило, почти всегда; often — просто много раз, но это не обязательно правило."
+          "ru": "обычно, как правило, почти всегда; often — просто много раз, но это не обязательно правило.",
+          "hi": "आमतौर पर, ज़्यादातर बार, यानी यही सामान्य बात है; often बस «कई बार» है, ज़रूरी नहीं कि ज़्यादातर बार।",
+          "es": "normalmente, lo que pasa casi siempre; often es muchas veces, pero no necesariamente casi siempre."
         }
       },
       {
         "word": "frequently",
         "note": {
-          "ru": "«часто» в более формальной и письменной речи; often — обычное слово в разговоре."
+          "ru": "«часто» в более формальной и письменной речи; often — обычное слово в разговоре.",
+          "hi": "मतलब वही «अक्सर», पर ज़्यादा औपचारिक और लिखित भाषा में; बोलचाल में often ज़्यादा आम है।",
+          "es": "con frecuencia, lo mismo que often pero más formal; en la conversación se dice often."
         }
       }
     ],
@@ -448,6 +578,8 @@
       {
         "en": "I {{often}} forget my keys, almost every week.",
         "ru": "Я часто забываю ключи, почти каждую неделю.",
+        "hi": "मैं अक्सर अपनी चाबियाँ भूल जाता हूँ, लगभग हर हफ़्ते।",
+        "es": "A menudo olvido las llaves, casi todas las semanas.",
         "options": [
           "rarely",
           "never",
@@ -461,6 +593,8 @@
       {
         "en": "My grandmother {{often}} calls me, sometimes twice a day.",
         "ru": "Бабушка часто мне звонит, иногда по два раза в день.",
+        "hi": "मेरी दादी मुझे अक्सर फ़ोन करती हैं, कभी-कभी दिन में दो बार।",
+        "es": "Mi abuela me llama a menudo, a veces dos veces al día.",
         "options": [
           "rarely",
           "seldom",
@@ -474,6 +608,8 @@
       {
         "en": "She {{often}} reads before bed; it's her favourite habit.",
         "ru": "Она часто читает перед сном, это её любимая привычка.",
+        "hi": "वह अक्सर सोने से पहले पढ़ती है; यह उसकी पसंदीदा आदत है।",
+        "es": "A menudo lee antes de dormir; es su costumbre favorita.",
         "options": [
           "rarely",
           "never",
@@ -488,6 +624,8 @@
       {
         "en": "We {{often}} see each other because we live next door.",
         "ru": "Мы часто видимся, потому что живём по соседству.",
+        "hi": "हम अक्सर एक-दूसरे से मिलते हैं क्योंकि हम पड़ोस में रहते हैं।",
+        "es": "Nos vemos a menudo porque vivimos al lado.",
         "options": [
           "rarely",
           "seldom",
@@ -501,6 +639,8 @@
       {
         "en": "She {{often}} helps her neighbours, so everyone loves her.",
         "ru": "Она часто помогает соседям, поэтому все её любят.",
+        "hi": "वह अक्सर अपने पड़ोसियों की मदद करती है, इसलिए सब उसे पसंद करते हैं।",
+        "es": "A menudo ayuda a sus vecinos, así que todos la quieren.",
         "options": [
           "rarely",
           "never",
@@ -538,25 +678,49 @@
           "text": "пацан",
           "share": 20
         }
+      ],
+      "hi": [
+        {
+          "text": "बच्चा",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "niño",
+          "share": 65
+        },
+        {
+          "text": "hijo",
+          "share": 35
+        }
       ]
     },
     "definition": "A child or young person; a more casual word than child.",
     "examples": [
       {
         "en": "How many kids do you have?",
-        "ru": "Сколько у тебя детей?"
+        "ru": "Сколько у тебя детей?",
+        "hi": "तुम्हारे कितने बच्चे हैं?",
+        "es": "¿Cuántos hijos tienes?"
       },
       {
         "en": "The kids are playing outside.",
-        "ru": "Дети играют на улице."
+        "ru": "Дети играют на улице.",
+        "hi": "बच्चे बाहर खेल रहे हैं।",
+        "es": "Los niños están jugando afuera."
       },
       {
         "en": "When I was a kid, I loved cartoons.",
-        "ru": "В детстве я обожал мультики."
+        "ru": "В детстве я обожал мультики.",
+        "hi": "जब मैं बच्चा था, मुझे कार्टून बहुत पसंद थे।",
+        "es": "Cuando era niño, me encantaban los dibujos animados."
       },
       {
         "en": "Her little kid goes to school now.",
-        "ru": "Её малыш теперь ходит в школу."
+        "ru": "Её малыш теперь ходит в школу.",
+        "hi": "उसका छोटा बच्चा अब स्कूल जाता है।",
+        "es": "Su hijo pequeño ya va a la escuela."
       }
     ],
     "collocations": [
@@ -569,13 +733,17 @@
       {
         "word": "child",
         "note": {
-          "ru": "нейтральное и официальное слово, подходит для документов; kid — разговорное, так говорят в обычной речи."
+          "ru": "нейтральное и официальное слово, подходит для документов; kid — разговорное, так говорят в обычной речи.",
+          "hi": "मतलब वही, «बच्चा», पर सामान्य और ज़्यादा औपचारिक शब्द; kid बोलचाल का है, दोस्तों और परिवार के बीच।",
+          "es": "niño o hijo, palabra neutral y más formal; kid significa lo mismo pero es coloquial, para hablar con amigos o en familia."
         }
       },
       {
         "word": "toddler",
         "note": {
-          "ru": "малыш примерно от года до трёх лет; kid — ребёнок любого возраста, чаще от трёх и старше."
+          "ru": "малыш примерно от года до трёх лет; kid — ребёнок любого возраста, чаще от трёх и старше.",
+          "hi": "एक से तीन साल का छोटा बच्चा जो अभी चलना सीख रहा है; kid किसी भी उम्र का बच्चा हो सकता है।",
+          "es": "un niño pequeño que apenas está aprendiendo a caminar, de uno a tres años; kid sirve para cualquier edad infantil."
         }
       }
     ],
@@ -583,6 +751,8 @@
       {
         "en": "My {{kid}} is six and loves dinosaurs.",
         "ru": "Моему ребёнку шесть, и он обожает динозавров.",
+        "hi": "मेरा बच्चा छह साल का है और उसे डायनासोर बहुत पसंद हैं।",
+        "es": "Mi hijo tiene seis años y le encantan los dinosaurios.",
         "options": [
           "boss",
           "uncle",
@@ -597,6 +767,8 @@
       {
         "en": "Their {{kids}} go to the same school.",
         "ru": "Их дети ходят в одну школу.",
+        "hi": "उनके बच्चे एक ही स्कूल में जाते हैं।",
+        "es": "Sus hijos van a la misma escuela.",
         "options": [
           "pets",
           "cars",
@@ -611,6 +783,8 @@
       {
         "en": "That {{kid}} is only five but already reads well.",
         "ru": "Этому малышу всего пять, а он уже хорошо читает.",
+        "hi": "वह बच्चा सिर्फ़ पाँच साल का है, पर अभी से अच्छा पढ़ लेता है।",
+        "es": "Ese niño tiene solo cinco años, pero ya lee bien.",
         "options": [
           "dog",
           "horse",
@@ -625,6 +799,8 @@
       {
         "en": "The {{kids}} built a snowman in the yard.",
         "ru": "Дети слепили во дворе снеговика.",
+        "hi": "बच्चों ने आँगन में बर्फ़ का पुतला बनाया।",
+        "es": "Los niños hicieron un muñeco de nieve en el patio.",
         "options": [
           "cats",
           "dogs",
@@ -639,6 +815,8 @@
       {
         "en": "He is just a {{kid}}; he is only eight.",
         "ru": "Он же ещё ребёнок, ему всего восемь.",
+        "hi": "वह अभी बच्चा है; वह सिर्फ़ आठ साल का है।",
+        "es": "Es solo un niño; tiene apenas ocho años.",
         "options": [
           "soldier",
           "manager",
@@ -677,25 +855,45 @@
           "text": "занять",
           "share": 25
         }
+      ],
+      "hi": [
+        {
+          "text": "उधार लेना",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "pedir prestado",
+          "share": 100
+        }
       ]
     },
     "definition": "To take something from someone and give it back after a time.",
     "examples": [
       {
         "en": "Can I borrow your pen?",
-        "ru": "Можно одолжить твою ручку?"
+        "ru": "Можно одолжить твою ручку?",
+        "hi": "क्या मैं थोड़ी देर के लिए तुम्हारा पेन ले लूँ?",
+        "es": "¿Me prestas tu bolígrafo?"
       },
       {
         "en": "She borrowed money from her sister.",
-        "ru": "Она заняла деньги у сестры."
+        "ru": "Она заняла деньги у сестры.",
+        "hi": "उसने अपनी बहन से पैसे उधार लिए।",
+        "es": "Le pidió dinero prestado a su hermana."
       },
       {
         "en": "I borrowed this book from the library.",
-        "ru": "Я взял эту книгу в библиотеке."
+        "ru": "Я взял эту книгу в библиотеке.",
+        "hi": "मैंने यह किताब लाइब्रेरी से ली है।",
+        "es": "Saqué este libro de la biblioteca."
       },
       {
         "en": "They are borrowing a car for the weekend.",
-        "ru": "Они берут машину на выходные."
+        "ru": "Они берут машину на выходные.",
+        "hi": "वे वीकेंड के लिए एक कार उधार ले रहे हैं।",
+        "es": "Les van a prestar un auto para el fin de semana."
       }
     ],
     "collocations": [
@@ -708,13 +906,17 @@
       {
         "word": "lend",
         "note": {
-          "ru": "дать что-то взаймы; borrow — взять у кого-то. Это одно действие с двух сторон: ты borrow, тебе lend."
+          "ru": "дать что-то взаймы; borrow — взять у кого-то. Это одно действие с двух сторон: ты borrow, тебе lend.",
+          "hi": "उधार देना: अपनी चीज़ किसी और को कुछ समय के लिए देना; borrow उल्टा है, तुम किसी से लेते हो।",
+          "es": "prestar, dar algo tuyo a otra persona por un tiempo; borrow es pedir prestado, recibir algo de otro."
         }
       },
       {
         "word": "rent",
         "note": {
-          "ru": "взять напрокат или в аренду за деньги; borrow — взять бесплатно и потом вернуть."
+          "ru": "взять напрокат или в аренду за деньги; borrow — взять бесплатно и потом вернуть.",
+          "hi": "किराये पर लेना या देना, यानी पैसे देकर; borrow में पैसे नहीं लगते।",
+          "es": "alquilar, pagar por usar algo durante un tiempo; con borrow no pagas nada."
         }
       }
     ],
@@ -722,6 +924,8 @@
       {
         "en": "I'll {{borrow}} your umbrella and return it tomorrow.",
         "ru": "Я возьму твой зонт и верну его завтра.",
+        "hi": "मैं तुम्हारा छाता ले जाता हूँ और कल लौटा दूँगा।",
+        "es": "Te tomo prestado el paraguas y te lo devuelvo mañana.",
         "options": [
           "lend",
           "sell",
@@ -734,6 +938,8 @@
       {
         "en": "He {{borrowed}} my car and returned it with an empty tank.",
         "ru": "Он взял мою машину и вернул её с пустым баком.",
+        "hi": "उसने मेरी कार उधार ली और ख़ाली टंकी के साथ लौटाई।",
+        "es": "Me pidió prestado el auto y me lo devolvió con el tanque vacío.",
         "options": [
           "stole",
           "sold",
@@ -747,6 +953,8 @@
       {
         "en": "We are {{borrowing}} our neighbours' ladder and returning it tonight.",
         "ru": "Мы берём лестницу у соседей и сегодня вечером вернём.",
+        "hi": "हम पड़ोसियों की सीढ़ी उधार ले रहे हैं और आज रात लौटा देंगे।",
+        "es": "Los vecinos nos prestan su escalera y se la devolvemos esta noche.",
         "options": [
           "buying",
           "stealing",
@@ -759,6 +967,8 @@
       {
         "en": "This laptop isn't mine; I've {{borrowed}} it from work.",
         "ru": "Этот ноутбук не мой, я взял его на время с работы.",
+        "hi": "यह लैपटॉप मेरा नहीं है; मैंने इसे ऑफ़िस से लिया है।",
+        "es": "Esta laptop no es mía; me la prestaron en el trabajo.",
         "options": [
           "bought",
           "sold",
@@ -772,6 +982,8 @@
       {
         "en": "My brother always {{borrows}} my pens and never gives them back.",
         "ru": "Брат вечно берёт мои ручки и никогда их не возвращает.",
+        "hi": "मेरा भाई हमेशा मेरे पेन ले लेता है और कभी वापस नहीं करता।",
+        "es": "Mi hermano siempre me pide prestados los bolígrafos y nunca me los devuelve.",
         "options": [
           "lends",
           "sells",
@@ -805,25 +1017,49 @@
           "text": "недорогой",
           "share": 30
         }
+      ],
+      "hi": [
+        {
+          "text": "सस्ता",
+          "share": 85
+        },
+        {
+          "text": "घटिया",
+          "share": 15
+        }
+      ],
+      "es": [
+        {
+          "text": "barato",
+          "share": 100
+        }
       ]
     },
     "definition": "Low in price, or costing less than usual.",
     "examples": [
       {
         "en": "This hotel is cheap and clean.",
-        "ru": "Этот отель дешёвый и чистый."
+        "ru": "Этот отель дешёвый и чистый.",
+        "hi": "यह होटल सस्ता और साफ़ है।",
+        "es": "Este hotel es barato y limpio."
       },
       {
         "en": "Fruit is cheaper at the market.",
-        "ru": "На рынке фрукты дешевле."
+        "ru": "На рынке фрукты дешевле.",
+        "hi": "बाज़ार में फल ज़्यादा सस्ते मिलते हैं।",
+        "es": "La fruta es más barata en el mercado."
       },
       {
         "en": "We found the cheapest flight.",
-        "ru": "Мы нашли самый дешёвый рейс."
+        "ru": "Мы нашли самый дешёвый рейс.",
+        "hi": "हमें सबसे सस्ती फ़्लाइट मिल गई।",
+        "es": "Encontramos el vuelo más barato."
       },
       {
         "en": "It was a cheap plastic toy.",
-        "ru": "Это была дешёвая пластмассовая игрушка."
+        "ru": "Это была дешёвая пластмассовая игрушка.",
+        "hi": "वह प्लास्टिक का एक घटिया खिलौना था।",
+        "es": "Era un juguete barato de plástico."
       }
     ],
     "collocations": [
@@ -836,13 +1072,17 @@
       {
         "word": "inexpensive",
         "note": {
-          "ru": "вежливое «недорогой», без намёка на плохое качество; cheap — просто дешёвый, иногда ещё и некачественный."
+          "ru": "вежливое «недорогой», без намёка на плохое качество; cheap — просто дешёвый, иногда ещё и некачественный.",
+          "hi": "ज़्यादा महँगा नहीं; थोड़ा औपचारिक और नरम शब्द; cheap में कभी-कभी «घटिया» का भाव भी होता है, inexpensive में नहीं।",
+          "es": "económico, que no cuesta mucho; suena más neutral y no sugiere mala calidad, como a veces cheap."
         }
       },
       {
         "word": "affordable",
         "note": {
-          "ru": "доступный по цене, такой, что можно себе позволить; cheap — просто низкая цена, без оценки доступности."
+          "ru": "доступный по цене, такой, что можно себе позволить; cheap — просто низкая цена, без оценки доступности.",
+          "hi": "जिसे लोग अपनी जेब के हिसाब से ख़रीद सकें; cheap बस बताता है कि क़ीमत कम है।",
+          "es": "accesible, a un precio que la gente puede pagar; cheap es simplemente de precio bajo."
         }
       }
     ],
@@ -850,6 +1090,8 @@
       {
         "en": "We stayed in a {{cheap}} hotel because we had little money.",
         "ru": "Мы жили в дешёвом отеле, потому что денег было мало.",
+        "hi": "हम एक सस्ते होटल में रुके क्योंकि हमारे पास पैसे कम थे।",
+        "es": "Nos quedamos en un hotel barato porque teníamos poco dinero.",
         "options": [
           "luxury",
           "fancy",
@@ -860,6 +1102,8 @@
       {
         "en": "Buses are {{cheaper}} than taxis, so I save money.",
         "ru": "Автобусы дешевле такси, так что я экономлю.",
+        "hi": "बसें टैक्सियों से सस्ती हैं, इसलिए मेरे पैसे बचते हैं।",
+        "es": "Los autobuses son más baratos que los taxis, así que ahorro dinero.",
         "options": [
           "dearer",
           "slower",
@@ -870,6 +1114,8 @@
       {
         "en": "I only had ten euros, so I bought the {{cheapest}} ticket.",
         "ru": "У меня было всего десять евро, поэтому я купил самый дешёвый билет.",
+        "hi": "मेरे पास सिर्फ़ दस यूरो थे, इसलिए मैंने सबसे सस्ता टिकट लिया।",
+        "es": "Solo tenía diez euros, así que compré el boleto más barato.",
         "options": [
           "priciest",
           "fastest",
@@ -880,6 +1126,8 @@
       {
         "en": "Everything in this shop is really {{cheap}}.",
         "ru": "В этом магазине всё очень дёшево.",
+        "hi": "इस दुकान में सब कुछ सच में सस्ता है।",
+        "es": "Todo en esta tienda es muy barato.",
         "options": [
           "dark",
           "quiet",
@@ -893,6 +1141,8 @@
       {
         "en": "This phone costs too much; do you have anything {{cheaper}}?",
         "ru": "Этот телефон слишком дорогой, у вас есть что-нибудь подешевле?",
+        "hi": "यह फ़ोन बहुत महँगा है; क्या आपके पास कुछ सस्ता है?",
+        "es": "Este teléfono cuesta demasiado; ¿tiene algo más barato?",
         "options": [
           "bigger",
           "newer",
@@ -926,25 +1176,49 @@
           "text": "путь",
           "share": 20
         }
+      ],
+      "hi": [
+        {
+          "text": "सफ़र",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "viaje",
+          "share": 80
+        },
+        {
+          "text": "trayecto",
+          "share": 20
+        }
       ]
     },
     "definition": "The act of travelling from one place to another, especially over a long distance.",
     "examples": [
       {
         "en": "The journey to Moscow takes ten hours.",
-        "ru": "Поездка в Москву занимает десять часов."
+        "ru": "Поездка в Москву занимает десять часов.",
+        "hi": "मॉस्को तक का सफ़र दस घंटे का है।",
+        "es": "El viaje a Moscú dura diez horas."
       },
       {
         "en": "Have a safe journey!",
-        "ru": "Счастливого пути!"
+        "ru": "Счастливого пути!",
+        "hi": "तुम्हारा सफ़र सुरक्षित रहे!",
+        "es": "¡Buen viaje!"
       },
       {
         "en": "Their journeys across Asia lasted years.",
-        "ru": "Их путешествия по Азии длились годами."
+        "ru": "Их путешествия по Азии длились годами.",
+        "hi": "एशिया भर में उनके सफ़र बरसों चले।",
+        "es": "Sus viajes por Asia duraron años."
       },
       {
         "en": "Life is a journey, not a destination.",
-        "ru": "Жизнь — это путь, а не конечная цель."
+        "ru": "Жизнь — это путь, а не конечная цель.",
+        "hi": "ज़िंदगी एक सफ़र है, मंज़िल नहीं।",
+        "es": "La vida es un viaje, no un destino."
       }
     ],
     "collocations": [
@@ -957,13 +1231,17 @@
       {
         "word": "trip",
         "note": {
-          "ru": "короткая поездка туда и обратно, по делам или ради отдыха; journey — сам путь, часто долгий и в один конец."
+          "ru": "короткая поездка туда и обратно, по делам или ради отдыха; journey — сам путь, часто долгий и в один конец.",
+          "hi": "छोटी यात्रा, कहीं जाकर लौट आना, जैसे छुट्टी या काम के लिए; journey एक जगह से दूसरी जगह तक का रास्ता है, अक्सर लंबा।",
+          "es": "un viaje corto o una salida, contando la estancia (a business trip); journey es sobre todo el trayecto de un lugar a otro."
         }
       },
       {
         "word": "voyage",
         "note": {
-          "ru": "долгое путешествие по морю или в космосе; journey — любая поездка, на любом транспорте."
+          "ru": "долгое путешествие по морю или в космосе; journey — любая поездка, на любом транспорте.",
+          "hi": "समुद्र या अंतरिक्ष की लंबी यात्रा; journey किसी भी तरह के सफ़र के लिए है।",
+          "es": "un viaje largo por mar o por el espacio, suena literario; journey es cualquier viaje, normalmente por tierra."
         }
       }
     ],
@@ -971,6 +1249,8 @@
       {
         "en": "On the {{journey}} home, we listened to music in the car.",
         "ru": "По дороге домой мы слушали в машине музыку.",
+        "hi": "घर वापसी के सफ़र में हमने कार में संगीत सुना।",
+        "es": "En el camino a casa escuchamos música en el auto.",
         "options": [
           "ticket",
           "weather",
@@ -985,6 +1265,8 @@
       {
         "en": "I read a whole book during the long train {{journey}}.",
         "ru": "За долгую поездку на поезде я прочитал целую книгу.",
+        "hi": "ट्रेन के लंबे सफ़र में मैंने पूरी किताब पढ़ डाली।",
+        "es": "Leí un libro entero durante el largo viaje en tren.",
         "options": [
           "station",
           "ticket",
@@ -998,6 +1280,8 @@
       {
         "en": "Marco Polo wrote about his {{journeys}} to China.",
         "ru": "Марко Поло писал о своих путешествиях в Китай.",
+        "hi": "मार्को पोलो ने चीन के अपने सफ़रों के बारे में लिखा।",
+        "es": "Marco Polo escribió sobre sus viajes a China.",
         "options": [
           "lessons",
           "dinners",
@@ -1012,6 +1296,8 @@
       {
         "en": "After a long and tiring {{journey}}, we finally reached the village.",
         "ru": "После долгой и утомительной дороги мы наконец добрались до деревни.",
+        "hi": "लंबे और थका देने वाले सफ़र के बाद आख़िरकार हम गाँव पहुँच गए।",
+        "es": "Después de un viaje largo y agotador, por fin llegamos al pueblo.",
         "options": [
           "lesson",
           "meeting",
@@ -1026,6 +1312,8 @@
       {
         "en": "We started our {{journey}} at dawn and drove all day.",
         "ru": "Мы отправились в путь на рассвете и ехали весь день.",
+        "hi": "हमने सुबह-सुबह अपना सफ़र शुरू किया और दिन भर गाड़ी चलाई।",
+        "es": "Empezamos nuestro viaje al amanecer y manejamos todo el día.",
         "options": [
           "homework",
           "dinner",
@@ -1059,25 +1347,45 @@
           "text": "отличный",
           "share": 25
         }
+      ],
+      "hi": [
+        {
+          "text": "ज़बरदस्त",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "genial",
+          "share": 100
+        }
       ]
     },
     "definition": "Extremely good or impressive; in casual speech it often just means great.",
     "examples": [
       {
         "en": "The concert was awesome!",
-        "ru": "Концерт был потрясающий!"
+        "ru": "Концерт был потрясающий!",
+        "hi": "कॉन्सर्ट ज़बरदस्त था!",
+        "es": "¡El concierto estuvo genial!"
       },
       {
         "en": "You did an awesome job.",
-        "ru": "Ты проделал потрясающую работу."
+        "ru": "Ты проделал потрясающую работу.",
+        "hi": "तुमने ज़बरदस्त काम किया।",
+        "es": "Hiciste un trabajo increíble."
       },
       {
         "en": "That sounds awesome, count me in.",
-        "ru": "Звучит классно, я с вами."
+        "ru": "Звучит классно, я с вами.",
+        "hi": "यह तो ज़बरदस्त लग रहा है, मैं भी चलूँगा।",
+        "es": "Suena genial, cuenta conmigo."
       },
       {
         "en": "Your new bike looks awesome.",
-        "ru": "Твой новый велосипед выглядит классно."
+        "ru": "Твой новый велосипед выглядит классно.",
+        "hi": "तुम्हारी नई साइकिल ज़बरदस्त लग रही है।",
+        "es": "Tu bici nueva se ve genial."
       }
     ],
     "collocations": [
@@ -1090,13 +1398,17 @@
       {
         "word": "great",
         "note": {
-          "ru": "универсальное «отлично», подходит в любой ситуации; awesome — эмоциональнее и звучит только в разговоре."
+          "ru": "универсальное «отлично», подходит в любой ситуации; awesome — эмоциональнее и звучит только в разговоре.",
+          "hi": "बहुत अच्छा, बढ़िया; आम शब्द, हर जगह चलता है; awesome ज़्यादा जोशीला और बोलचाल का है।",
+          "es": "muy bueno, genial; más neutral y común en cualquier situación; awesome es más entusiasta y coloquial."
         }
       },
       {
         "word": "amazing",
         "note": {
-          "ru": "удивительный, вызывает изумление; awesome — просто очень круто, без оттенка удивления."
+          "ru": "удивительный, вызывает изумление; awesome — просто очень круто, без оттенка удивления.",
+          "hi": "हैरान कर देने वाला, अद्भुत; awesome जैसा ही, पर इसमें हैरानी ज़्यादा है और यह कम बोलचाल वाला है।",
+          "es": "increíble, asombroso; sirve también en contextos serios; awesome es más de conversación informal."
         }
       }
     ],
@@ -1104,6 +1416,8 @@
       {
         "en": "I can't wait to play this game, it looks {{awesome}}!",
         "ru": "Не терпится поиграть в эту игру, она выглядит потрясающе!",
+        "hi": "मुझसे यह गेम खेलने का इंतज़ार नहीं हो रहा, यह ज़बरदस्त लग रहा है!",
+        "es": "¡Me muero por jugar este juego, se ve genial!",
         "options": [
           "boring",
           "ugly",
@@ -1119,6 +1433,8 @@
       {
         "en": "Your party was totally {{awesome}}, thank you!",
         "ru": "Твоя вечеринка была просто потрясающей, спасибо!",
+        "hi": "तुम्हारी पार्टी एकदम ज़बरदस्त थी, शुक्रिया!",
+        "es": "Tu fiesta estuvo genial, ¡gracias!",
         "options": [
           "terrible",
           "awful",
@@ -1132,6 +1448,8 @@
       {
         "en": "Free pizza for everyone? That's {{awesome}}!",
         "ru": "Бесплатная пицца для всех? Это классно!",
+        "hi": "सबके लिए मुफ़्त पिज़्ज़ा? यह तो ज़बरदस्त है!",
+        "es": "¿Pizza gratis para todos? ¡Qué genial!",
         "options": [
           "boring",
           "awful",
@@ -1148,6 +1466,8 @@
       {
         "en": "We had {{awesome}} weather in Spain, sunny every day.",
         "ru": "В Испании у нас была потрясающая погода, солнце каждый день.",
+        "hi": "स्पेन में मौसम ज़बरदस्त था, हर दिन धूप।",
+        "es": "Tuvimos un clima genial en España, soleado todos los días.",
         "options": [
           "terrible",
           "rainy",
@@ -1164,6 +1484,8 @@
       {
         "en": "Wow, her voice is {{awesome}}, she should be a singer!",
         "ru": "Вау, у неё потрясающий голос, ей надо стать певицей!",
+        "hi": "वाह, उसकी आवाज़ ज़बरदस्त है, उसे गायिका बनना चाहिए!",
+        "es": "¡Guau, su voz es increíble, debería ser cantante!",
         "options": [
           "weak",
           "thin",
@@ -1200,25 +1522,45 @@
           "text": "стремительно",
           "share": 8
         }
+      ],
+      "hi": [
+        {
+          "text": "जल्दी",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "rápido",
+          "share": 100
+        }
       ]
     },
     "definition": "At a fast speed, or in a short amount of time.",
     "examples": [
       {
         "en": "Please come quickly!",
-        "ru": "Пожалуйста, приходи скорее!"
+        "ru": "Пожалуйста, приходи скорее!",
+        "hi": "प्लीज़ जल्दी आओ!",
+        "es": "¡Por favor, ven rápido!"
       },
       {
         "en": "She quickly finished her homework.",
-        "ru": "Она быстро закончила домашнюю работу."
+        "ru": "Она быстро закончила домашнюю работу.",
+        "hi": "उसने जल्दी से अपना होमवर्क ख़त्म कर लिया।",
+        "es": "Terminó rápido la tarea."
       },
       {
         "en": "News travels quickly in a small town.",
-        "ru": "В маленьком городе новости разлетаются быстро."
+        "ru": "В маленьком городе новости разлетаются быстро.",
+        "hi": "छोटे शहर में ख़बर जल्दी फैलती है।",
+        "es": "En un pueblo pequeño las noticias corren rápido."
       },
       {
         "en": "Quickly, hide behind that tree!",
-        "ru": "Быстро, прячься за то дерево!"
+        "ru": "Быстро, прячься за то дерево!",
+        "hi": "जल्दी, उस पेड़ के पीछे छिप जाओ!",
+        "es": "¡Rápido, escóndete detrás de ese árbol!"
       }
     ],
     "collocations": [
@@ -1231,13 +1573,17 @@
       {
         "word": "fast",
         "note": {
-          "ru": "быстро по скорости движения, ещё и прилагательное (a fast car); quickly — быстро по времени, за которое сделали действие."
+          "ru": "быстро по скорости движения, ещё и прилагательное (a fast car); quickly — быстро по времени, за которое сделали действие.",
+          "hi": "यह भी «तेज़, जल्दी», पर अक्सर रफ़्तार के लिए, जैसे run fast; quickly बताता है कि काम कम समय में हुआ।",
+          "es": "rápido también, pero es adjetivo y adverbio a la vez (a fast car, drive fast); quickly es solo adverbio y se usa más para acciones que terminan pronto."
         }
       },
       {
         "word": "rapidly",
         "note": {
-          "ru": "стремительно, о быстрых изменениях и росте; quickly — обычное слово на каждый день."
+          "ru": "стремительно, о быстрых изменениях и росте; quickly — обычное слово на каждый день.",
+          "hi": "तेज़ी से, ज़्यादा औपचारिक; अक्सर बदलाव या बढ़ोतरी के लिए, जैसे prices rose rapidly; बोलचाल में quickly ज़्यादा आम है।",
+          "es": "rápidamente, más formal, para cambios o crecimiento (prices rose rapidly); en la conversación se dice quickly."
         }
       }
     ],
@@ -1245,6 +1591,8 @@
       {
         "en": "Please answer {{quickly}}, we are late.",
         "ru": "Отвечай быстро, мы опаздываем.",
+        "hi": "प्लीज़ जल्दी जवाब दो, हमें देर हो रही है।",
+        "es": "Contesta rápido, por favor, que vamos tarde.",
         "options": [
           "slowly",
           "rarely",
@@ -1257,6 +1605,8 @@
       {
         "en": "The ice cream melted {{quickly}} in the hot sun.",
         "ru": "Мороженое быстро растаяло на жарком солнце.",
+        "hi": "तेज़ धूप में आइसक्रीम जल्दी पिघल गई।",
+        "es": "El helado se derritió rápido con el sol.",
         "options": [
           "slowly",
           "rarely",
@@ -1269,6 +1619,8 @@
       {
         "en": "Children learn languages {{quickly}}, often in just a few months.",
         "ru": "Дети учат языки быстро, часто всего за несколько месяцев.",
+        "hi": "बच्चे भाषाएँ जल्दी सीख लेते हैं, अक्सर कुछ ही महीनों में।",
+        "es": "Los niños aprenden idiomas rápido, a menudo en unos pocos meses.",
         "options": [
           "slowly",
           "badly",
@@ -1281,6 +1633,8 @@
       {
         "en": "Run {{quickly}} or we'll miss the train!",
         "ru": "Беги быстрее, а то опоздаем на поезд!",
+        "hi": "जल्दी भागो, वरना ट्रेन छूट जाएगी!",
+        "es": "¡Corre rápido o vamos a perder el tren!",
         "options": [
           "slowly",
           "rarely",
@@ -1293,6 +1647,8 @@
       {
         "en": "The doctor came {{quickly}}, just five minutes after my call.",
         "ru": "Врач приехал быстро, всего через пять минут после звонка.",
+        "hi": "डॉक्टर जल्दी आ गए, मेरे फ़ोन के सिर्फ़ पाँच मिनट बाद।",
+        "es": "El médico llegó rápido, solo cinco minutos después de mi llamada.",
         "options": [
           "slowly",
           "rarely",
@@ -1331,25 +1687,49 @@
           "text": "совершенствовать",
           "share": 25
         }
+      ],
+      "hi": [
+        {
+          "text": "सुधारना",
+          "share": 55
+        },
+        {
+          "text": "सुधरना",
+          "share": 45
+        }
+      ],
+      "es": [
+        {
+          "text": "mejorar",
+          "share": 100
+        }
       ]
     },
     "definition": "To become better, or to make something better than it was.",
     "examples": [
       {
         "en": "Your English is improving fast.",
-        "ru": "Твой английский быстро улучшается."
+        "ru": "Твой английский быстро улучшается.",
+        "hi": "तुम्हारी अंग्रेज़ी तेज़ी से सुधर रही है।",
+        "es": "Tu inglés está mejorando rápido."
       },
       {
         "en": "We need to improve our service.",
-        "ru": "Нам нужно улучшить наш сервис."
+        "ru": "Нам нужно улучшить наш сервис.",
+        "hi": "हमें अपनी सर्विस सुधारनी होगी।",
+        "es": "Tenemos que mejorar nuestro servicio."
       },
       {
         "en": "The weather improved in the afternoon.",
-        "ru": "Днём погода улучшилась."
+        "ru": "Днём погода улучшилась.",
+        "hi": "दोपहर में मौसम सुधर गया।",
+        "es": "El clima mejoró por la tarde."
       },
       {
         "en": "She improves a little every day.",
-        "ru": "Она понемногу прогрессирует каждый день."
+        "ru": "Она понемногу прогрессирует каждый день.",
+        "hi": "वह हर दिन थोड़ा-थोड़ा बेहतर होती जाती है।",
+        "es": "Ella mejora un poco cada día."
       }
     ],
     "collocations": [
@@ -1362,13 +1742,17 @@
       {
         "word": "enhance",
         "note": {
-          "ru": "усилить то, что уже хорошо (качество, вкус, вид); improve — просто сделать лучше, в том числе исправить плохое."
+          "ru": "усилить то, что уже хорошо (качество, вкус, вид); improve — просто сделать лучше, в том числе исправить плохое.",
+          "hi": "किसी अच्छी चीज़ को और निखारना, जैसे स्वाद या ख़ूबसूरती; औपचारिक शब्द; improve कमज़ोर चीज़ को बेहतर बनाने के लिए भी है।",
+          "es": "realzar o potenciar algo que ya es bueno (la calidad, el sabor, la imagen), más formal; improve es mejorar cualquier cosa, también lo que está mal."
         }
       },
       {
         "word": "boost",
         "note": {
-          "ru": "резко поднять показатель, например продажи или настроение; improve — улучшить в целом и обычно постепенно."
+          "ru": "резко поднять показатель, например продажи или настроение; improve — улучшить в целом и обычно постепенно.",
+          "hi": "किसी चीज़ को तेज़ी से बढ़ाना, जैसे बिक्री या हौसला; improve का मतलब है चीज़ पहले से बेहतर होना।",
+          "es": "impulsar, aumentar con fuerza y rápido (las ventas, la energía, la confianza); improve es mejorar en general."
         }
       }
     ],
@@ -1376,6 +1760,8 @@
       {
         "en": "Regular practice will {{improve}} your pronunciation.",
         "ru": "Регулярная практика улучшит ваше произношение.",
+        "hi": "रोज़ अभ्यास करने से तुम्हारा उच्चारण सुधरेगा।",
+        "es": "Practicar con regularidad va a mejorar tu pronunciación.",
         "options": [
           "ruin",
           "hide",
@@ -1389,6 +1775,8 @@
       {
         "en": "Her health has {{improved}} a lot, and she feels great.",
         "ru": "Её здоровье сильно улучшилось, и она прекрасно себя чувствует.",
+        "hi": "उसकी सेहत बहुत सुधर गई है, और वह बहुत अच्छा महसूस करती है।",
+        "es": "Su salud ha mejorado mucho y se siente muy bien.",
         "options": [
           "worsened",
           "suffered",
@@ -1399,6 +1787,8 @@
       {
         "en": "We are {{improving}} the app to make it faster.",
         "ru": "Мы улучшаем приложение, чтобы оно работало быстрее.",
+        "hi": "हम ऐप को तेज़ बनाने के लिए उसे सुधार रहे हैं।",
+        "es": "Estamos mejorando la app para que sea más rápida.",
         "options": [
           "breaking",
           "deleting",
@@ -1412,6 +1802,8 @@
       {
         "en": "Exercise {{improves}} your mood and helps you sleep.",
         "ru": "Спорт улучшает настроение и помогает лучше спать.",
+        "hi": "कसरत तुम्हारा मूड सुधारती है और नींद में मदद करती है।",
+        "es": "El ejercicio mejora tu estado de ánimo y te ayuda a dormir.",
         "options": [
           "worsens",
           "ruins",
@@ -1425,6 +1817,8 @@
       {
         "en": "The new bridge {{improved}} traffic, so jams are rare now.",
         "ru": "Новый мост улучшил движение, и пробки теперь редкость.",
+        "hi": "नए पुल से ट्रैफ़िक सुधर गया, इसलिए अब जाम कम ही लगते हैं।",
+        "es": "El nuevo puente mejoró el tráfico, así que ya casi no hay embotellamientos.",
         "options": [
           "blocked",
           "painted",
@@ -1458,25 +1852,45 @@
           "text": "добросовестный",
           "share": 10
         }
+      ],
+      "hi": [
+        {
+          "text": "भरोसेमंद",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "confiable",
+          "share": 100
+        }
       ]
     },
     "definition": "Able to be trusted to work well, tell the truth or do what is expected.",
     "examples": [
       {
         "en": "This car is cheap and reliable.",
-        "ru": "Эта машина дешёвая и надёжная."
+        "ru": "Эта машина дешёвая и надёжная.",
+        "hi": "यह कार सस्ती और भरोसेमंद है।",
+        "es": "Este auto es barato y confiable."
       },
       {
         "en": "Is the information reliable?",
-        "ru": "Эта информация достоверна?"
+        "ru": "Эта информация достоверна?",
+        "hi": "क्या यह जानकारी भरोसेमंद है?",
+        "es": "¿Es confiable la información?"
       },
       {
         "en": "He is a reliable colleague.",
-        "ru": "Он добросовестный коллега."
+        "ru": "Он добросовестный коллега.",
+        "hi": "वह एक भरोसेमंद सहकर्मी है।",
+        "es": "Es un colega confiable."
       },
       {
         "en": "We need a reliable internet connection.",
-        "ru": "Нам нужен надёжный интернет."
+        "ru": "Нам нужен надёжный интернет.",
+        "hi": "हमें एक भरोसेमंद इंटरनेट कनेक्शन चाहिए।",
+        "es": "Necesitamos una conexión a internet confiable."
       }
     ],
     "collocations": [
@@ -1489,13 +1903,17 @@
       {
         "word": "dependable",
         "note": {
-          "ru": "человек, на которого можно положиться в трудную минуту; reliable — шире, подходит и для вещей, и для информации."
+          "ru": "человек, на которого можно положиться в трудную минуту; reliable — шире, подходит и для вещей, и для информации.",
+          "hi": "मतलब लगभग वही, «जिस पर निर्भर रहा जा सके», पर कम आम और ज़्यादातर लोगों के लिए; reliable लोगों, मशीनों और जानकारी, सबके लिए चलता है।",
+          "es": "alguien con quien puedes contar, que no falla; casi lo mismo que reliable, pero se dice más de personas."
         }
       },
       {
         "word": "trustworthy",
         "note": {
-          "ru": "заслуживающий доверия как честный человек; reliable — ещё и стабильно делающий то, что от него ждут."
+          "ru": "заслуживающий доверия как честный человек; reliable — ещё и стабильно делающий то, что от него ждут.",
+          "hi": "ईमानदार, जिस पर भरोसा हो कि धोखा नहीं देगा; reliable का मतलब है जो हमेशा ठीक से काम करे।",
+          "es": "digno de confianza, honesto, que no te va a engañar; reliable es que funciona o cumple siempre."
         }
       }
     ],
@@ -1503,6 +1921,8 @@
       {
         "en": "Our old fridge has never broken down; it's very {{reliable}}.",
         "ru": "Наш старый холодильник ни разу не ломался, он очень надёжный.",
+        "hi": "हमारा पुराना फ़्रिज कभी ख़राब नहीं हुआ; वह बहुत भरोसेमंद है।",
+        "es": "Nuestro refrigerador viejo nunca se ha descompuesto; es muy confiable.",
         "options": [
           "comfortable",
           "beautiful",
@@ -1513,6 +1933,8 @@
       {
         "en": "Wikipedia is not always a {{reliable}} source.",
         "ru": "Википедия не всегда надёжный источник.",
+        "hi": "विकिपीडिया हमेशा भरोसेमंद स्रोत नहीं होता।",
+        "es": "Wikipedia no siempre es una fuente confiable.",
         "options": [
           "famous",
           "free",
@@ -1525,6 +1947,8 @@
       {
         "en": "I need a {{reliable}} person to look after my cat.",
         "ru": "Мне нужен надёжный человек, чтобы присмотреть за кошкой.",
+        "hi": "मुझे अपनी बिल्ली की देखभाल के लिए एक भरोसेमंद इंसान चाहिए।",
+        "es": "Necesito una persona confiable que cuide a mi gato.",
         "options": [
           "tall",
           "rich",
@@ -1538,6 +1962,8 @@
       {
         "en": "Our buses are {{reliable}}: they always come on time.",
         "ru": "Наши автобусы надёжные: всегда приходят вовремя.",
+        "hi": "हमारी बसें भरोसेमंद हैं: वे हमेशा समय पर आती हैं।",
+        "es": "Nuestros autobuses son confiables: siempre llegan a tiempo.",
         "options": [
           "crowded",
           "noisy",
@@ -1550,6 +1976,8 @@
       {
         "en": "Is this website {{reliable}}, or is it fake?",
         "ru": "Этот сайт надёжный или он фальшивый?",
+        "hi": "क्या यह वेबसाइट भरोसेमंद है, या नक़ली है?",
+        "es": "¿Este sitio web es confiable o es falso?",
         "options": [
           "popular",
           "colourful",
@@ -1584,25 +2012,45 @@
           "text": "купить",
           "share": 35
         }
+      ],
+      "hi": [
+        {
+          "text": "ख़रीदना",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "adquirir",
+          "share": 100
+        }
       ]
     },
     "definition": "To buy something, especially in a formal or official situation.",
     "examples": [
       {
         "en": "She purchased a house in 2020.",
-        "ru": "Она приобрела дом в 2020 году."
+        "ru": "Она приобрела дом в 2020 году.",
+        "hi": "उसने 2020 में एक मकान ख़रीदा।",
+        "es": "Adquirió una casa en 2020."
       },
       {
         "en": "You can purchase tickets online.",
-        "ru": "Билеты можно приобрести онлайн."
+        "ru": "Билеты можно приобрести онлайн.",
+        "hi": "टिकट ऑनलाइन ख़रीदे जा सकते हैं।",
+        "es": "Puedes adquirir los boletos en línea."
       },
       {
         "en": "The company purchased new equipment.",
-        "ru": "Компания закупила новое оборудование."
+        "ru": "Компания закупила новое оборудование.",
+        "hi": "कंपनी ने नए उपकरण ख़रीदे।",
+        "es": "La empresa adquirió equipo nuevo."
       },
       {
         "en": "He is purchasing a gift for his wife.",
-        "ru": "Он приобретает подарок для жены."
+        "ru": "Он приобретает подарок для жены.",
+        "hi": "वह अपनी पत्नी के लिए एक उपहार ख़रीद रहा है।",
+        "es": "Está comprando un regalo para su esposa."
       }
     ],
     "collocations": [
@@ -1615,13 +2063,17 @@
       {
         "word": "buy",
         "note": {
-          "ru": "обычное слово в разговоре; purchase — то же самое, но официально: в документах, договорах и деловой речи."
+          "ru": "обычное слово в разговоре; purchase — то же самое, но официально: в документах, договорах и деловой речи.",
+          "hi": "मतलब वही, «ख़रीदना», पर आम बोलचाल का शब्द; purchase औपचारिक है, दुकानों, दस्तावेज़ों और कारोबार की भाषा में।",
+          "es": "comprar, la palabra de todos los días; purchase es más formal y se ve en tiendas, contratos y avisos."
         }
       },
       {
         "word": "acquire",
         "note": {
-          "ru": "получить, часто не просто купить, а заполучить ценное (компанию, навык); purchase — именно купить за деньги."
+          "ru": "получить, часто не просто купить, а заполучить ценное (компанию, навык); purchase — именно купить за деньги.",
+          "hi": "हासिल करना, अक्सर कंपनी या संपत्ति ख़रीदना, या कोई हुनर पाना; purchase सिर्फ़ पैसे देकर ख़रीदना है।",
+          "es": "adquirir u obtener, también sin pagar (conocimientos, una empresa entera); purchase es siempre comprar pagando."
         }
       }
     ],
@@ -1629,6 +2081,8 @@
       {
         "en": "Passengers can {{purchase}} snacks on board the train.",
         "ru": "Пассажиры могут приобрести закуски прямо в поезде.",
+        "hi": "यात्री ट्रेन में नाश्ता ख़रीद सकते हैं।",
+        "es": "Los pasajeros pueden adquirir refrigerios a bordo del tren.",
         "options": [
           "borrow",
           "repair",
@@ -1643,6 +2097,8 @@
       {
         "en": "The museum {{purchased}} the painting for two million dollars.",
         "ru": "Музей приобрёл картину за два миллиона долларов.",
+        "hi": "संग्रहालय ने वह पेंटिंग बीस लाख डॉलर में ख़रीदी।",
+        "es": "El museo adquirió el cuadro por dos millones de dólares.",
         "options": [
           "stole",
           "borrowed",
@@ -1656,6 +2112,8 @@
       {
         "en": "We are {{purchasing}} new computers for the office.",
         "ru": "Мы закупаем новые компьютеры для офиса.",
+        "hi": "हम दफ़्तर के लिए नए कंप्यूटर ख़रीद रहे हैं।",
+        "es": "Estamos adquiriendo computadoras nuevas para la oficina.",
         "options": [
           "repairing",
           "cleaning",
@@ -1670,6 +2128,8 @@
       {
         "en": "She {{purchases}} all her vegetables from a local farmer.",
         "ru": "Все овощи она покупает у местного фермера.",
+        "hi": "वह अपनी सारी सब्ज़ियाँ एक स्थानीय किसान से ख़रीदती है।",
+        "es": "Compra todas sus verduras a un agricultor local.",
         "options": [
           "sells",
           "grows",
@@ -1683,6 +2143,8 @@
       {
         "en": "He has {{purchased}} a flat and no longer pays rent.",
         "ru": "Он приобрёл квартиру и больше не платит за аренду.",
+        "hi": "उसने एक फ़्लैट ख़रीद लिया है और अब किराया नहीं देता।",
+        "es": "Adquirió un departamento y ya no paga alquiler.",
         "options": [
           "painted",
           "visited",
@@ -1722,25 +2184,53 @@
           "text": "ребята",
           "share": 10
         }
+      ],
+      "hi": [
+        {
+          "text": "बंदा",
+          "share": 65
+        },
+        {
+          "text": "लड़का",
+          "share": 35
+        }
+      ],
+      "es": [
+        {
+          "text": "tipo",
+          "share": 75
+        },
+        {
+          "text": "chico",
+          "share": 25
+        }
       ]
     },
     "definition": "A man in casual speech; in the plural, a group of people of any gender.",
     "examples": [
       {
         "en": "He is a really nice guy.",
-        "ru": "Он очень хороший парень."
+        "ru": "Он очень хороший парень.",
+        "hi": "वह सच में बहुत अच्छा बंदा है।",
+        "es": "Es un tipo muy agradable."
       },
       {
         "en": "Who is that guy over there?",
-        "ru": "Кто этот парень вон там?"
+        "ru": "Кто этот парень вон там?",
+        "hi": "वहाँ वह लड़का कौन है?",
+        "es": "¿Quién es ese tipo de allá?"
       },
       {
         "en": "Hey guys, dinner is ready!",
-        "ru": "Эй, ребята, ужин готов!"
+        "ru": "Эй, ребята, ужин готов!",
+        "hi": "अरे दोस्तो, खाना तैयार है!",
+        "es": "¡Oigan, chicos, la cena está lista!"
       },
       {
         "en": "Some guys from work came over.",
-        "ru": "Заходили ребята с работы."
+        "ru": "Заходили ребята с работы.",
+        "hi": "ऑफ़िस के कुछ बंदे घर आए थे।",
+        "es": "Vinieron unos chicos del trabajo."
       }
     ],
     "collocations": [
@@ -1753,13 +2243,17 @@
       {
         "word": "man",
         "note": {
-          "ru": "нейтральное слово для взрослого мужчины, подходит везде; guy — разговорное, звучит проще и дружелюбнее."
+          "ru": "нейтральное слово для взрослого мужчины, подходит везде; guy — разговорное, звучит проще и дружелюбнее.",
+          "hi": "आदमी; सामान्य और तटस्थ शब्द; guy बोलचाल का है, जैसे हिंदी में «बंदा»।",
+          "es": "hombre, palabra neutral; guy es coloquial, como «tipo» o «chico»."
         }
       },
       {
         "word": "dude",
         "note": {
-          "ru": "ещё более разговорное и молодёжное, «чувак»; guy — подходит почти в любой неформальной ситуации."
+          "ru": "ещё более разговорное и молодёжное, «чувак»; guy — подходит почти в любой неформальной ситуации.",
+          "hi": "और भी ज़्यादा बेतकल्लुफ़, अक्सर किसी को सीधे बुलाने के लिए, जैसे «यार» या «भाई»; guy किसी के बारे में बात करने के लिए ज़्यादा आम है।",
+          "es": "todavía más de jerga, se usa mucho para dirigirse a un amigo (hey, dude); guy es más común y sirve en más situaciones."
         }
       }
     ],
@@ -1767,6 +2261,8 @@
       {
         "en": "I met a {{guy}} at the gym who speaks Russian.",
         "ru": "В спортзале я познакомился с парнем, который говорит по-русски.",
+        "hi": "जिम में मुझे एक बंदा मिला जो रूसी बोलता है।",
+        "es": "Conocí a un tipo en el gimnasio que habla ruso.",
         "options": [
           "plan",
           "idea",
@@ -1780,6 +2276,8 @@
       {
         "en": "Are you {{guys}} coming to the party tonight?",
         "ru": "Ребята, вы придёте сегодня на вечеринку?",
+        "hi": "क्या तुम लोग आज रात पार्टी में आ रहे हो?",
+        "es": "¿Ustedes van a venir a la fiesta esta noche, chicos?",
         "options": [
           "pets",
           "bags",
@@ -1793,6 +2291,8 @@
       {
         "en": "The {{guy}} at the coffee shop knows my name.",
         "ru": "Парень из кофейни знает, как меня зовут.",
+        "hi": "कॉफ़ी शॉप वाला लड़का मेरा नाम जानता है।",
+        "es": "El chico de la cafetería sabe mi nombre.",
         "options": [
           "book",
           "tree",
@@ -1809,6 +2309,8 @@
       {
         "en": "Two {{guys}} helped me carry the sofa upstairs.",
         "ru": "Двое парней помогли мне занести диван наверх.",
+        "hi": "दो बंदों ने सोफ़ा ऊपर ले जाने में मेरी मदद की।",
+        "es": "Dos tipos me ayudaron a subir el sofá.",
         "options": [
           "books",
           "desks",
@@ -1825,6 +2327,8 @@
       {
         "en": "He looks like a tough {{guy}}, but he is shy.",
         "ru": "Он выглядит крутым парнем, но на самом деле стеснителен.",
+        "hi": "वह सख़्त बंदा लगता है, पर असल में शर्मीला है।",
+        "es": "Parece un tipo rudo, pero es tímido.",
         "options": [
           "tree",
           "bag",
@@ -1858,25 +2362,53 @@
           "text": "со временем",
           "share": 20
         }
+      ],
+      "hi": [
+        {
+          "text": "आख़िरकार",
+          "share": 80
+        },
+        {
+          "text": "देर-सवेर",
+          "share": 20
+        }
+      ],
+      "es": [
+        {
+          "text": "al final",
+          "share": 70
+        },
+        {
+          "text": "con el tiempo",
+          "share": 30
+        }
       ]
     },
     "definition": "After a long time or a series of events; in the end.",
     "examples": [
       {
         "en": "We eventually found a parking space.",
-        "ru": "В конце концов мы нашли место для парковки."
+        "ru": "В конце концов мы нашли место для парковки.",
+        "hi": "आख़िरकार हमें पार्किंग की जगह मिल गई।",
+        "es": "Al final encontramos estacionamiento."
       },
       {
         "en": "He eventually learned to swim.",
-        "ru": "В итоге он научился плавать."
+        "ru": "В итоге он научился плавать.",
+        "hi": "आख़िरकार उसने तैरना सीख लिया।",
+        "es": "Con el tiempo aprendió a nadar."
       },
       {
         "en": "You will eventually get used to it.",
-        "ru": "Со временем ты к этому привыкнешь."
+        "ru": "Со временем ты к этому привыкнешь.",
+        "hi": "देर-सवेर तुम्हें इसकी आदत पड़ जाएगी।",
+        "es": "Con el tiempo te vas a acostumbrar."
       },
       {
         "en": "Eventually, the rain stopped.",
-        "ru": "В конце концов дождь прекратился."
+        "ru": "В конце концов дождь прекратился.",
+        "hi": "आख़िरकार बारिश रुक गई।",
+        "es": "Al final, dejó de llover."
       }
     ],
     "collocations": [
@@ -1889,13 +2421,17 @@
       {
         "word": "finally",
         "note": {
-          "ru": "наконец, после ожидания и с облегчением; eventually — в итоге, подчёркивает долгий путь и результат."
+          "ru": "наконец, после ожидания и с облегчением; eventually — в итоге, подчёркивает долгий путь и результат.",
+          "hi": "हिंदी में यह भी «आख़िरकार» है, पर इसमें लंबे इंतज़ार के बाद राहत का भाव है, या यह सूची की आख़िरी बात बताता है; eventually बताता है कि बहुत समय या कई कोशिशों के बाद नतीजा आया।",
+          "es": "por fin, después de esperar mucho, a menudo con alivio; eventually subraya que pasó tras mucho tiempo o esfuerzo. Ojo: eventually no es «eventualmente»."
         }
       },
       {
         "word": "ultimately",
         "note": {
-          "ru": "в конечном счёте, когда подводишь итог и называешь главное; eventually — просто спустя время."
+          "ru": "в конечном счёте, когда подводишь итог и называешь главное; eventually — просто спустя время.",
+          "hi": "अंत में, सब कुछ मिलाकर, यानी आख़िरी नतीजा या सबसे अहम बात; ज़्यादा औपचारिक; eventually समय पर ज़ोर देता है।",
+          "es": "en última instancia, al final de todo, también en el sentido de «lo más importante»; es más formal que eventually."
         }
       }
     ],
@@ -1903,6 +2439,8 @@
       {
         "en": "After many failed attempts, she {{eventually}} passed her driving test.",
         "ru": "После многих неудачных попыток она в итоге сдала на права.",
+        "hi": "कई बार नाकाम होने के बाद आख़िरकार उसने ड्राइविंग टेस्ट पास कर लिया।",
+        "es": "Después de muchos intentos fallidos, al final aprobó el examen de manejo.",
         "options": [
           "hardly",
           "rarely",
@@ -1916,6 +2454,8 @@
       {
         "en": "She {{eventually}} became a famous writer.",
         "ru": "В конце концов она стала известной писательницей.",
+        "hi": "आख़िरकार वह एक मशहूर लेखिका बन गई।",
+        "es": "Con el tiempo se convirtió en una escritora famosa.",
         "options": [
           "often",
           "rarely",
@@ -1929,6 +2469,8 @@
       {
         "en": "Keep trying and you will {{eventually}} succeed.",
         "ru": "Не сдавайся, и в конце концов у тебя всё получится.",
+        "hi": "कोशिश करते रहो, देर-सवेर तुम्हें कामयाबी मिल जाएगी।",
+        "es": "Sigue intentándolo y con el tiempo lo vas a lograr.",
         "options": [
           "hardly",
           "rarely",
@@ -1942,6 +2484,8 @@
       {
         "en": "We waited for an hour, and {{eventually}} the bus came.",
         "ru": "Мы прождали час, и в конце концов автобус пришёл.",
+        "hi": "हमने एक घंटा इंतज़ार किया, और आख़िरकार बस आ गई।",
+        "es": "Esperamos una hora y al final llegó el autobús.",
         "options": [
           "recently",
           "sometimes",
@@ -1955,6 +2499,8 @@
       {
         "en": "He tried to fix the car for hours and {{eventually}} gave up.",
         "ru": "Он несколько часов пытался починить машину и в итоге сдался.",
+        "hi": "वह घंटों कार ठीक करने की कोशिश करता रहा और आख़िरकार उसने हार मान ली।",
+        "es": "Intentó arreglar el auto durante horas y al final se rindió.",
         "options": [
           "recently",
           "rarely",
@@ -1993,21 +2539,43 @@
           "text": "разместить",
           "share": 13
         }
+      ],
+      "hi": [
+        {
+          "text": "डिप्लॉय करना",
+          "share": 55
+        },
+        {
+          "text": "तैनात करना",
+          "share": 45
+        }
+      ],
+      "es": [
+        {
+          "text": "desplegar",
+          "share": 100
+        }
       ]
     },
     "definition": "To put something into use or action, especially software, troops or resources, so that it starts working where it is needed.",
     "examples": [
       {
         "en": "We deploy the new version every Friday.",
-        "ru": "Мы разворачиваем новую версию каждую пятницу."
+        "ru": "Мы разворачиваем новую версию каждую пятницу.",
+        "hi": "हम हर शुक्रवार नया वर्ज़न डिप्लॉय करते हैं।",
+        "es": "Desplegamos la nueva versión todos los viernes."
       },
       {
         "en": "The army deployed troops along the border.",
-        "ru": "Армия разместила войска вдоль границы."
+        "ru": "Армия разместила войска вдоль границы.",
+        "hi": "सेना ने सीमा पर सैनिक तैनात किए।",
+        "es": "El ejército desplegó tropas a lo largo de la frontera."
       },
       {
         "en": "The company deployed the system in all its offices.",
-        "ru": "Компания внедрила систему во всех своих офисах."
+        "ru": "Компания внедрила систему во всех своих офисах.",
+        "hi": "कंपनी ने यह सिस्टम अपने सभी दफ़्तरों में लागू कर दिया।",
+        "es": "La empresa implementó el sistema en todas sus oficinas."
       }
     ],
     "collocations": [
@@ -2020,13 +2588,17 @@
       {
         "word": "implement",
         "note": {
-          "ru": "внедрить решение или план целиком; deploy — именно запустить в работу, выкатить, разместить."
+          "ru": "внедрить решение или план целиком; deploy — именно запустить в работу, выкатить, разместить.",
+          "hi": "किसी योजना, नियम या फ़ीचर को लागू करना, या उसे कोड लिखकर बनाना; deploy तैयार चीज़ को काम की जगह पर चालू करना है।",
+          "es": "implementar, poner en práctica un plan, una ley o un sistema; deploy es poner algo en funcionamiento o en su lugar, sobre todo software o tropas."
         }
       },
       {
         "word": "install",
         "note": {
-          "ru": "установить на конкретное устройство; deploy — раскатить на серверы или в среду, где этим будут пользоваться."
+          "ru": "установить на конкретное устройство; deploy — раскатить на серверы или в среду, где этим будут пользоваться.",
+          "hi": "किसी प्रोग्राम या मशीन को एक कंप्यूटर या जगह पर लगाना; deploy अक्सर पूरे सिस्टम या सर्वर के लिए, या सैनिक तैनात करने के लिए होता है।",
+          "es": "instalar un programa o aparato en un equipo concreto; deploy es publicar o poner en marcha una versión para todos los usuarios."
         }
       }
     ],
@@ -2034,6 +2606,8 @@
       {
         "en": "They {{deployed}} the fix overnight.",
         "ru": "Они выкатили исправление за ночь.",
+        "hi": "उन्होंने रात भर में फ़िक्स डिप्लॉय कर दिया।",
+        "es": "Desplegaron la corrección durante la noche.",
         "options": [
           "deleted",
           "forgot",
@@ -2049,6 +2623,8 @@
       {
         "en": "We {{deploy}} to production twice a week.",
         "ru": "Мы выкатываем в продакшен два раза в неделю.",
+        "hi": "हम हफ़्ते में दो बार प्रोडक्शन पर डिप्लॉय करते हैं।",
+        "es": "Desplegamos a producción dos veces por semana.",
         "options": [
           "travel",
           "walk",
@@ -2063,6 +2639,8 @@
       {
         "en": "The team is {{deploying}} the update right now.",
         "ru": "Команда прямо сейчас выкатывает обновление.",
+        "hi": "टीम अभी अपडेट डिप्लॉय कर रही है।",
+        "es": "El equipo está desplegando la actualización en este momento.",
         "options": [
           "painting",
           "cooking",
@@ -2078,6 +2656,8 @@
       {
         "en": "She {{deploys}} every change through a pipeline.",
         "ru": "Она выкатывает каждое изменение через пайплайн.",
+        "hi": "वह हर बदलाव पाइपलाइन के ज़रिए डिप्लॉय करती है।",
+        "es": "Ella despliega cada cambio mediante un pipeline.",
         "options": [
           "paints",
           "cooks",
@@ -2092,6 +2672,8 @@
       {
         "en": "The UN {{deployed}} peacekeepers to the region.",
         "ru": "ООН направила миротворцев в регион.",
+        "hi": "संयुक्त राष्ट्र ने उस इलाक़े में शांति सैनिक तैनात किए।",
+        "es": "La ONU desplegó fuerzas de paz en la región.",
         "options": [
           "sold",
           "fed",
@@ -2128,25 +2710,45 @@
           "text": "итог",
           "share": 15
         }
+      ],
+      "hi": [
+        {
+          "text": "नतीजा",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "resultado",
+          "share": 100
+        }
       ]
     },
     "definition": "The final result of an action or event, especially when it was not certain at the start.",
     "examples": [
       {
         "en": "We are happy with the outcome.",
-        "ru": "Мы довольны результатом."
+        "ru": "Мы довольны результатом.",
+        "hi": "हम नतीजे से ख़ुश हैं।",
+        "es": "Estamos contentos con el resultado."
       },
       {
         "en": "The outcome of the match surprised everyone.",
-        "ru": "Исход матча удивил всех."
+        "ru": "Исход матча удивил всех.",
+        "hi": "मैच के नतीजे ने सबको हैरान कर दिया।",
+        "es": "El resultado del partido sorprendió a todos."
       },
       {
         "en": "Different methods give different outcomes.",
-        "ru": "Разные методы дают разные результаты."
+        "ru": "Разные методы дают разные результаты.",
+        "hi": "अलग-अलग तरीक़ों से अलग-अलग नतीजे मिलते हैं।",
+        "es": "Distintos métodos dan distintos resultados."
       },
       {
         "en": "Nobody knows the outcome of the vote yet.",
-        "ru": "Пока никто не знает итогов голосования."
+        "ru": "Пока никто не знает итогов голосования.",
+        "hi": "वोटिंग का नतीजा अभी किसी को नहीं पता।",
+        "es": "Todavía nadie sabe el resultado de la votación."
       }
     ],
     "collocations": [
@@ -2159,13 +2761,17 @@
       {
         "word": "result",
         "note": {
-          "ru": "конкретный измеримый результат (оценка, счёт, анализ); outcome — общий итог всей ситуации или процесса."
+          "ru": "конкретный измеримый результат (оценка, счёт, анализ); outcome — общий итог всей ситуации или процесса.",
+          "hi": "मतलब लगभग वही, «नतीजा», पर ज़्यादा आम, और अंकों या परीक्षा के नतीजों के लिए भी; outcome किसी घटना या प्रक्रिया का आख़िरी अंजाम है।",
+          "es": "resultado también; result es más común y sirve para números, exámenes y marcadores; outcome es cómo termina una situación al final."
         }
       },
       {
         "word": "consequence",
         "note": {
-          "ru": "следствие, чаще неприятное, то, к чему привёл поступок; outcome — нейтральный итог, хороший или плохой."
+          "ru": "следствие, чаще неприятное, то, к чему привёл поступок; outcome — нейтральный итог, хороший или плохой.",
+          "hi": "किसी काम का असर या परिणाम, अक्सर बुरा; outcome बस बताता है कि आख़िर में क्या हुआ।",
+          "es": "consecuencia, lo que pasa después por culpa de algo, a menudo malo; outcome es el desenlace, bueno o malo."
         }
       }
     ],
@@ -2173,6 +2779,8 @@
       {
         "en": "The surgery was risky, but the {{outcome}} was good.",
         "ru": "Операция была рискованной, но исход оказался благополучным.",
+        "hi": "ऑपरेशन जोखिम भरा था, पर नतीजा अच्छा रहा।",
+        "es": "La operación era arriesgada, pero el resultado fue bueno.",
         "options": [
           "topic",
           "colour",
@@ -2185,6 +2793,8 @@
       {
         "en": "The game has three possible {{outcomes}}: win, lose or draw.",
         "ru": "У игры три возможных исхода: победа, поражение или ничья.",
+        "hi": "खेल के तीन संभावित नतीजे हैं: जीत, हार या ड्रॉ।",
+        "es": "El juego tiene tres resultados posibles: ganar, perder o empatar.",
         "options": [
           "prices",
           "names",
@@ -2197,6 +2807,8 @@
       {
         "en": "The {{outcome}} of the talks will affect thousands of workers.",
         "ru": "Итог переговоров затронет тысячи работников.",
+        "hi": "बातचीत के नतीजे का असर हज़ारों मज़दूरों पर पड़ेगा।",
+        "es": "El resultado de las negociaciones afectará a miles de trabajadores.",
         "options": [
           "building",
           "poster",
@@ -2209,6 +2821,8 @@
       {
         "en": "One goal in the last minute changed the {{outcome}}.",
         "ru": "Один гол на последней минуте изменил исход.",
+        "hi": "आख़िरी मिनट के एक गोल ने नतीजा बदल दिया।",
+        "es": "Un gol en el último minuto cambió el resultado.",
         "options": [
           "poster",
           "colour",
@@ -2222,6 +2836,8 @@
       {
         "en": "Good planning leads to better {{outcomes}}.",
         "ru": "Хорошее планирование приводит к лучшим результатам.",
+        "hi": "अच्छी योजना से बेहतर नतीजे मिलते हैं।",
+        "es": "Una buena planificación lleva a mejores resultados.",
         "options": [
           "houses",
           "jokes",
@@ -2259,25 +2875,53 @@
           "text": "дотошный",
           "share": 10
         }
+      ],
+      "hi": [
+        {
+          "text": "गहन",
+          "share": 65
+        },
+        {
+          "text": "बारीक़ी से काम करने वाला",
+          "share": 35
+        }
+      ],
+      "es": [
+        {
+          "text": "minucioso",
+          "share": 65
+        },
+        {
+          "text": "exhaustivo",
+          "share": 35
+        }
       ]
     },
     "definition": "Done with great care and attention to every detail, so that nothing is missed.",
     "examples": [
       {
         "en": "The police made a thorough search.",
-        "ru": "Полиция провела тщательный обыск."
+        "ru": "Полиция провела тщательный обыск.",
+        "hi": "पुलिस ने गहन तलाशी ली।",
+        "es": "La policía hizo una búsqueda exhaustiva."
       },
       {
         "en": "She is very thorough in her work.",
-        "ru": "Она очень дотошна в работе."
+        "ru": "Она очень дотошна в работе.",
+        "hi": "वह अपना काम बहुत बारीक़ी से करती है।",
+        "es": "Es muy minuciosa en su trabajo."
       },
       {
         "en": "We need a thorough review of the plan.",
-        "ru": "Нам нужен основательный пересмотр плана."
+        "ru": "Нам нужен основательный пересмотр плана.",
+        "hi": "हमें योजना की गहन समीक्षा करनी होगी।",
+        "es": "Necesitamos una revisión a fondo del plan."
       },
       {
         "en": "A thorough check takes about an hour.",
-        "ru": "Тщательная проверка занимает около часа."
+        "ru": "Тщательная проверка занимает около часа.",
+        "hi": "पूरी जाँच में लगभग एक घंटा लगता है।",
+        "es": "Una revisión minuciosa toma alrededor de una hora."
       }
     ],
     "collocations": [
@@ -2290,13 +2934,17 @@
       {
         "word": "careful",
         "note": {
-          "ru": "осторожный и внимательный, чтобы не ошибиться; thorough — доводящий дело до конца, ничего не упускающий."
+          "ru": "осторожный и внимательный, чтобы не ошибиться; thorough — доводящий дело до конца, ничего не упускающий.",
+          "hi": "सावधान, जो ग़लती से बचने के लिए ध्यान रखे; thorough का मतलब है कोई भी हिस्सा छोड़े बिना पूरा काम करना।",
+          "es": "cuidadoso, que pone atención para no cometer errores; thorough es además completo, que no deja nada sin revisar."
         }
       },
       {
         "word": "detailed",
         "note": {
-          "ru": "подробный, с множеством деталей; thorough — полный и тщательный, проверенный со всех сторон."
+          "ru": "подробный, с множеством деталей; thorough — полный и тщательный, проверенный со всех сторон.",
+          "hi": "विस्तृत, जिसमें बहुत सारी जानकारी या छोटी-छोटी बातें हों, ज़्यादातर रिपोर्ट या विवरण के लिए; thorough काम करने के तरीक़े और इंसान के लिए भी है।",
+          "es": "detallado, con muchos detalles (un mapa, un informe); thorough describe un trabajo o una persona que lo revisa todo."
         }
       }
     ],
@@ -2304,6 +2952,8 @@
       {
         "en": "The inspection took all day because it was so {{thorough}}.",
         "ru": "Проверка заняла весь день, потому что была очень тщательной.",
+        "hi": "जाँच इतनी गहन थी कि पूरा दिन लग गया।",
+        "es": "La inspección duró todo el día porque fue muy minuciosa.",
         "options": [
           "quick",
           "short",
@@ -2317,6 +2967,8 @@
       {
         "en": "Our accountant is {{thorough}} and checks every number twice.",
         "ru": "Наш бухгалтер очень дотошный и проверяет каждую цифру дважды.",
+        "hi": "हमारा अकाउंटेंट बहुत बारीक़ी से काम करता है और हर आँकड़ा दो बार जाँचता है।",
+        "es": "Nuestro contador es minucioso y revisa cada número dos veces.",
         "options": [
           "lucky",
           "polite",
@@ -2329,6 +2981,8 @@
       {
         "en": "The report is long and {{thorough}}; it covers every detail.",
         "ru": "Отчёт длинный и основательный: в нём учтена каждая деталь.",
+        "hi": "रिपोर्ट लंबी और गहन है; उसमें हर छोटी बात शामिल है।",
+        "es": "El informe es largo y exhaustivo; cubre cada detalle.",
         "options": [
           "careless",
           "vague",
@@ -2342,6 +2996,8 @@
       {
         "en": "Please give me a {{thorough}} explanation, not a short one.",
         "ru": "Дай мне подробное объяснение, а не короткое.",
+        "hi": "प्लीज़ मुझे थोड़े में नहीं, अच्छी तरह पूरी बात समझाओ।",
+        "es": "Por favor, dame una explicación completa, no una corta.",
         "options": [
           "funny",
           "rude",
@@ -2356,6 +3012,8 @@
       {
         "en": "After a {{thorough}} cleaning, the kitchen looked new.",
         "ru": "После генеральной уборки кухня выглядела как новая.",
+        "hi": "अच्छी तरह सफ़ाई के बाद रसोई नई जैसी लगने लगी।",
+        "es": "Después de una limpieza a fondo, la cocina se veía como nueva.",
         "options": [
           "poor",
           "rare",
@@ -2399,25 +3057,53 @@
           "text": "остыть",
           "share": 10
         }
+      ],
+      "hi": [
+        {
+          "text": "चिल करना",
+          "share": 75
+        },
+        {
+          "text": "शांत रहना",
+          "share": 25
+        }
+      ],
+      "es": [
+        {
+          "text": "relajarse",
+          "share": 70
+        },
+        {
+          "text": "calmarse",
+          "share": 30
+        }
       ]
     },
     "definition": "To relax and do nothing stressful, or to calm down when you are upset.",
     "examples": [
       {
         "en": "We just chilled at home all weekend.",
-        "ru": "Мы все выходные просто отдыхали дома."
+        "ru": "Мы все выходные просто отдыхали дома.",
+        "hi": "हमने पूरा वीकेंड बस घर पर चिल किया।",
+        "es": "Pasamos todo el fin de semana en casa sin hacer nada."
       },
       {
         "en": "Chill, it's only a small mistake.",
-        "ru": "Остынь, это всего лишь небольшая ошибка."
+        "ru": "Остынь, это всего лишь небольшая ошибка.",
+        "hi": "चिल करो, यह बस छोटी-सी ग़लती है।",
+        "es": "Tranquilo, es solo un pequeño error."
       },
       {
         "en": "He is chilling on the sofa with a game.",
-        "ru": "Он расслабляется на диване с игрой."
+        "ru": "Он расслабляется на диване с игрой.",
+        "hi": "वह सोफ़े पर गेम खेलते हुए चिल कर रहा है।",
+        "es": "Está relajándose en el sofá con un videojuego."
       },
       {
         "en": "Do you want to chill after class?",
-        "ru": "Хочешь потусить после занятий?"
+        "ru": "Хочешь потусить после занятий?",
+        "hi": "क्लास के बाद चिल करना है?",
+        "es": "¿Quieres pasar el rato después de clase?"
       }
     ],
     "collocations": [
@@ -2430,13 +3116,17 @@
       {
         "word": "relax",
         "note": {
-          "ru": "нейтральное «расслабиться», подходит везде; chill — разговорное слово про ленивый отдых и про «успокойся»."
+          "ru": "нейтральное «расслабиться», подходит везде; chill — разговорное слово про ленивый отдых и про «успокойся».",
+          "hi": "आराम करना, थकान या तनाव दूर करना; आम शब्द, हर जगह चलता है; chill स्लैंग है, दोस्तों के बीच।",
+          "es": "relajarse, palabra neutral; chill es lo mismo, pero en jerga, entre amigos."
         }
       },
       {
         "word": "hang out",
         "note": {
-          "ru": "проводить время с кем-то, тусоваться; chill — ещё и ничего не делать, можно в одиночестве."
+          "ru": "проводить время с кем-то, тусоваться; chill — ещё и ничего не делать, можно в одиночестве.",
+          "hi": "दोस्तों के साथ वक़्त बिताना, घूमना-फिरना; chill अकेले आराम करना भी हो सकता है।",
+          "es": "pasar el rato con alguien, juntarse; chill es más bien estar tranquilo sin hacer nada, solo o acompañado."
         }
       }
     ],
@@ -2444,6 +3134,8 @@
       {
         "en": "Let's {{chill}} at my place and watch a film tonight.",
         "ru": "Давай вечером потусим у меня и посмотрим фильм.",
+        "hi": "आज रात मेरे घर पर चिल करते हैं और फ़िल्म देखते हैं।",
+        "es": "Vamos a mi casa a relajarnos y a ver una película esta noche.",
         "options": [
           "argue",
           "fight",
@@ -2456,6 +3148,8 @@
       {
         "en": "After the exams, we {{chilled}} by the pool for a week.",
         "ru": "После экзаменов мы целую неделю отдыхали у бассейна.",
+        "hi": "परीक्षाओं के बाद हमने एक हफ़्ता पूल के पास चिल किया।",
+        "es": "Después de los exámenes, nos relajamos junto a la piscina una semana.",
         "options": [
           "worked",
           "studied",
@@ -2468,6 +3162,8 @@
       {
         "en": "Don't call him, he's {{chilling}} after a long shift.",
         "ru": "Не звони ему, он отдыхает после долгой смены.",
+        "hi": "उसे फ़ोन मत करो, वह लंबी शिफ़्ट के बाद चिल कर रहा है।",
+        "es": "No lo llames, está descansando después de un turno largo.",
         "options": [
           "working",
           "shouting",
@@ -2482,6 +3178,8 @@
       {
         "en": "She {{chills}} with a book every evening.",
         "ru": "Каждый вечер она отдыхает с книгой.",
+        "hi": "वह हर शाम किताब के साथ चिल करती है।",
+        "es": "Ella se relaja con un libro todas las noches.",
         "options": [
           "works",
           "argues",
@@ -2494,6 +3192,8 @@
       {
         "en": "Just {{chill}}, we have plenty of time.",
         "ru": "Остынь, у нас полно времени.",
+        "hi": "बस चिल करो, हमारे पास बहुत वक़्त है।",
+        "es": "Calma, tenemos tiempo de sobra.",
         "options": [
           "hurry",
           "run",
@@ -2527,25 +3227,49 @@
           "text": "несмотря на это",
           "share": 15
         }
+      ],
+      "hi": [
+        {
+          "text": "फिर भी",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "sin embargo",
+          "share": 70
+        },
+        {
+          "text": "aun así",
+          "share": 30
+        }
       ]
     },
     "definition": "In spite of what has just been said; however.",
     "examples": [
       {
         "en": "It was raining. Nevertheless, we went out.",
-        "ru": "Шёл дождь. Тем не менее мы вышли."
+        "ru": "Шёл дождь. Тем не менее мы вышли.",
+        "hi": "बारिश हो रही थी। फिर भी, हम बाहर गए।",
+        "es": "Estaba lloviendo. Sin embargo, salimos."
       },
       {
         "en": "The plan is risky; nevertheless, it may work.",
-        "ru": "План рискованный, но всё же может сработать."
+        "ru": "План рискованный, но всё же может сработать.",
+        "hi": "योजना जोखिम भरी है; फिर भी, यह कामयाब हो सकती है।",
+        "es": "El plan es arriesgado; sin embargo, puede funcionar."
       },
       {
         "en": "She was tired but nevertheless kept working.",
-        "ru": "Она устала, но всё же продолжала работать."
+        "ru": "Она устала, но всё же продолжала работать.",
+        "hi": "वह थकी हुई थी, फिर भी काम करती रही।",
+        "es": "Estaba cansada, pero aun así siguió trabajando."
       },
       {
         "en": "The test was hard. Nevertheless, most students passed.",
-        "ru": "Тест был трудным. Несмотря на это, большинство сдало."
+        "ru": "Тест был трудным. Несмотря на это, большинство сдало.",
+        "hi": "परीक्षा कठिन थी। इसके बावजूद, ज़्यादातर छात्र पास हो गए।",
+        "es": "El examen era difícil. Sin embargo, la mayoría de los estudiantes aprobó."
       }
     ],
     "collocations": [
@@ -2558,13 +3282,17 @@
       {
         "word": "however",
         "note": {
-          "ru": "«однако», самое частое слово для контраста, подходит почти для любого текста; nevertheless — сильнее: «несмотря на всё это»."
+          "ru": "«однако», самое частое слово для контраста, подходит почти для любого текста; nevertheless — сильнее: «несмотря на всё это».",
+          "hi": "लेकिन, हालाँकि; बस विरोध दिखाता है; nevertheless ज़ोर देता है कि पिछली बात के बावजूद ऐसा हुआ।",
+          "es": "sin embargo también; however es más común y menos formal; nevertheless subraya que algo pasa a pesar de lo dicho antes."
         }
       },
       {
         "word": "still",
         "note": {
-          "ru": "разговорное «всё равно»; nevertheless — официальное, для письма и серьёзной речи."
+          "ru": "разговорное «всё равно»; nevertheless — официальное, для письма и серьёзной речи.",
+          "hi": "इसका मतलब भी «फिर भी» है, पर यह बोलचाल का है और अक्सर वाक्य के बीच में आता है; nevertheless ज़्यादा औपचारिक है।",
+          "es": "aun así, todavía; es palabra de conversación (but I still love him); nevertheless es más formal y escrito."
         }
       }
     ],
@@ -2572,6 +3300,8 @@
       {
         "en": "The road was icy. {{Nevertheless}}, we drove on.",
         "ru": "Дорога была скользкой. Тем не менее мы поехали дальше.",
+        "hi": "सड़क पर बर्फ़ जमी थी। फिर भी, हम गाड़ी चलाते रहे।",
+        "es": "La carretera estaba congelada. Sin embargo, seguimos manejando.",
         "options": [
           "Therefore",
           "Meanwhile",
@@ -2586,6 +3316,8 @@
       {
         "en": "It was a small win, but {{nevertheless}} an important one.",
         "ru": "Это была небольшая победа, но тем не менее важная.",
+        "hi": "यह छोटी जीत थी, पर फिर भी अहम थी।",
+        "es": "Fue una victoria pequeña, pero aun así importante.",
         "options": [
           "therefore",
           "moreover",
@@ -2598,6 +3330,8 @@
       {
         "en": "Few people believed him; he was, {{nevertheless}}, telling the truth.",
         "ru": "Мало кто ему верил, но он тем не менее говорил правду.",
+        "hi": "कम लोगों ने उस पर यक़ीन किया; फिर भी, वह सच बोल रहा था।",
+        "es": "Pocos le creían; sin embargo, decía la verdad.",
         "options": [
           "therefore",
           "moreover",
@@ -2611,6 +3345,8 @@
       {
         "en": "The results were poor. {{Nevertheless}}, the team stayed positive.",
         "ru": "Результаты были плохие. Всё же команда не падала духом.",
+        "hi": "नतीजे ख़राब थे। इसके बावजूद, टीम का हौसला बना रहा।",
+        "es": "Los resultados fueron malos. Sin embargo, el equipo se mantuvo positivo.",
         "options": [
           "Furthermore",
           "Therefore",
@@ -2625,6 +3361,8 @@
       {
         "en": "Prices rose sharply. Sales, {{nevertheless}}, continued to grow.",
         "ru": "Цены резко выросли. Продажи тем не менее продолжали расти.",
+        "hi": "क़ीमतें तेज़ी से बढ़ीं। फिर भी, बिक्री बढ़ती रही।",
+        "es": "Los precios subieron mucho. Las ventas, sin embargo, siguieron creciendo.",
         "options": [
           "therefore",
           "otherwise",
@@ -2663,25 +3401,45 @@
           "text": "снизить",
           "share": 20
         }
+      ],
+      "hi": [
+        {
+          "text": "कम करना",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "mitigar",
+          "share": 100
+        }
       ]
     },
     "definition": "To make something harmful, such as a risk, damage or pain, less serious.",
     "examples": [
       {
         "en": "Trees mitigate the effects of heat.",
-        "ru": "Деревья смягчают последствия жары."
+        "ru": "Деревья смягчают последствия жары.",
+        "hi": "पेड़ गर्मी के असर को कम करते हैं।",
+        "es": "Los árboles mitigan los efectos del calor."
       },
       {
         "en": "We must mitigate the risk of data loss.",
-        "ru": "Мы должны снизить риск потери данных."
+        "ru": "Мы должны снизить риск потери данных.",
+        "hi": "हमें डेटा खोने का जोखिम कम करना होगा।",
+        "es": "Debemos mitigar el riesgo de pérdida de datos."
       },
       {
         "en": "Insurance mitigated the cost of repairs.",
-        "ru": "Страховка уменьшила расходы на ремонт."
+        "ru": "Страховка уменьшила расходы на ремонт.",
+        "hi": "बीमे से मरम्मत का ख़र्च कम हो गया।",
+        "es": "El seguro mitigó el costo de las reparaciones."
       },
       {
         "en": "Better planning could mitigate the damage.",
-        "ru": "Лучшее планирование могло бы смягчить ущерб."
+        "ru": "Лучшее планирование могло бы смягчить ущерб.",
+        "hi": "बेहतर योजना से नुक़सान कम हो सकता है।",
+        "es": "Una mejor planificación podría mitigar los daños."
       }
     ],
     "collocations": [
@@ -2694,13 +3452,17 @@
       {
         "word": "reduce",
         "note": {
-          "ru": "уменьшить что угодно (цену, шум, вес); mitigate — смягчить именно вред, риск или тяжесть последствий."
+          "ru": "уменьшить что угодно (цену, шум, вес); mitigate — смягчить именно вред, риск или тяжесть последствий.",
+          "hi": "किसी चीज़ की मात्रा, आकार या संख्या घटाना; आम शब्द; mitigate औपचारिक है और बुरे असर, जोखिम या नुक़सान को कम करने के लिए आता है।",
+          "es": "reducir, hacer algo más pequeño en cantidad, palabra cotidiana; mitigate es formal y se usa con daños, riesgos y efectos negativos."
         }
       },
       {
         "word": "alleviate",
         "note": {
-          "ru": "облегчить боль, бедность, страдания живых людей; mitigate — снизить вред или риск, часто в деловых текстах."
+          "ru": "облегчить боль, бедность, страдания живых людей; mitigate — снизить вред или риск, часто в деловых текстах.",
+          "hi": "दर्द, तकलीफ़ या परेशानी को हल्का करना, राहत देना; mitigate जोखिम और नुक़सान के लिए ज़्यादा आता है।",
+          "es": "aliviar, sobre todo un dolor, un sufrimiento o un problema que la gente ya siente; mitigate es reducir el daño, a menudo antes de que ocurra."
         }
       }
     ],
@@ -2708,6 +3470,8 @@
       {
         "en": "Sea walls can {{mitigate}} the impact of floods.",
         "ru": "Дамбы могут смягчить последствия наводнений.",
+        "hi": "समुद्री दीवारें बाढ़ का असर कम कर सकती हैं।",
+        "es": "Los diques pueden mitigar el impacto de las inundaciones.",
         "options": [
           "increase",
           "ignore",
@@ -2723,6 +3487,8 @@
       {
         "en": "Thanks to quick action, the government {{mitigated}} the effects of the crisis.",
         "ru": "Благодаря быстрым мерам правительство смягчило последствия кризиса.",
+        "hi": "तुरंत कार्रवाई की बदौलत सरकार ने संकट के असर को कम कर दिया।",
+        "es": "Gracias a su rápida reacción, el gobierno mitigó los efectos de la crisis.",
         "options": [
           "worsened",
           "ignored",
@@ -2737,6 +3503,8 @@
       {
         "en": "Farmers are {{mitigating}} the drought with new irrigation.",
         "ru": "Фермеры смягчают последствия засухи новым орошением.",
+        "hi": "किसान नई सिंचाई से सूखे का असर कम कर रहे हैं।",
+        "es": "Los agricultores están mitigando la sequía con nuevos sistemas de riego.",
         "options": [
           "celebrating",
           "ignoring",
@@ -2749,6 +3517,8 @@
       {
         "en": "Wearing a helmet {{mitigates}} the risk of serious head injury.",
         "ru": "Шлем снижает риск серьёзной травмы головы.",
+        "hi": "हेलमेट पहनने से सिर में गंभीर चोट का ख़तरा कम हो जाता है।",
+        "es": "Usar casco mitiga el riesgo de sufrir una lesión grave en la cabeza.",
         "options": [
           "increases",
           "causes",
@@ -2763,6 +3533,8 @@
       {
         "en": "The company has {{mitigated}} the damage with a quick public apology.",
         "ru": "Компания смягчила ущерб, быстро принеся публичные извинения.",
+        "hi": "कंपनी ने तुरंत सार्वजनिक माफ़ी माँगकर नुक़सान कम कर लिया है।",
+        "es": "La empresa ha mitigado el daño con una rápida disculpa pública.",
         "options": [
           "increased",
           "caused",
@@ -2798,25 +3570,45 @@
           "text": "широко распространённый",
           "share": 15
         }
+      ],
+      "hi": [
+        {
+          "text": "सर्वव्यापी",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "omnipresente",
+          "share": 100
+        }
       ]
     },
     "definition": "Seeming to be present everywhere at the same time.",
     "examples": [
       {
         "en": "Smartphones are now ubiquitous in big cities.",
-        "ru": "Смартфоны теперь повсеместны в больших городах."
+        "ru": "Смартфоны теперь повсеместны в больших городах.",
+        "hi": "बड़े शहरों में अब स्मार्टफ़ोन हर जगह हैं।",
+        "es": "Hoy los teléfonos inteligentes son omnipresentes en las grandes ciudades."
       },
       {
         "en": "Coffee shops are ubiquitous in this area.",
-        "ru": "Кофейни в этом районе буквально на каждом шагу."
+        "ru": "Кофейни в этом районе буквально на каждом шагу.",
+        "hi": "इस इलाक़े में हर तरफ़ कॉफ़ी शॉप हैं।",
+        "es": "En esta zona hay cafeterías por todas partes."
       },
       {
         "en": "Advertising is ubiquitous in modern life.",
-        "ru": "Реклама вездесуща в современной жизни."
+        "ru": "Реклама вездесуща в современной жизни.",
+        "hi": "आधुनिक जीवन में विज्ञापन सर्वव्यापी है।",
+        "es": "La publicidad es omnipresente en la vida moderna."
       },
       {
         "en": "The ubiquitous logo appears on every bottle.",
-        "ru": "Вездесущий логотип есть на каждой бутылке."
+        "ru": "Вездесущий логотип есть на каждой бутылке.",
+        "hi": "हर जगह दिखने वाला वह लोगो हर बोतल पर है।",
+        "es": "El omnipresente logotipo aparece en cada botella."
       }
     ],
     "collocations": [
@@ -2829,13 +3621,17 @@
       {
         "word": "widespread",
         "note": {
-          "ru": "широко распространённый, но не обязательно везде; ubiquitous — буквально встречается повсюду."
+          "ru": "широко распространённый, но не обязательно везде; ubiquitous — буквально встречается повсюду.",
+          "hi": "बहुत से लोगों या इलाक़ों में फैला हुआ, जैसे कोई बीमारी या राय; ubiquitous का मतलब है इतना आम कि हर जगह दिखे।",
+          "es": "extendido, muy común en muchos lugares o entre mucha gente (una idea, una enfermedad); ubiquitous es que está literalmente en todas partes."
         }
       },
       {
         "word": "omnipresent",
         "note": {
-          "ru": "присутствующий везде, часто о силе или чувстве; ubiquitous — о предмете или явлении, которое видишь на каждом шагу."
+          "ru": "присутствующий везде, часто о силе или чувстве; ubiquitous — о предмете или явлении, которое видишь на каждом шагу.",
+          "hi": "हर जगह और हर समय मौजूद, अक्सर भगवान या किसी असर के लिए; ज़्यादा किताबी; चीज़ों के लिए ubiquitous ज़्यादा आम है।",
+          "es": "omnipresente también, pero suena aún más formal o religioso; en textos normales se usa más ubiquitous."
         }
       }
     ],
@@ -2843,6 +3639,8 @@
       {
         "en": "Plastic is {{ubiquitous}}; it is found even in Arctic ice.",
         "ru": "Пластик вездесущ: его находят даже в арктических льдах.",
+        "hi": "प्लास्टिक हर जगह है; यह आर्कटिक की बर्फ़ में भी मिलता है।",
+        "es": "El plástico es omnipresente; se encuentra hasta en el hielo del Ártico.",
         "options": [
           "rare",
           "forbidden",
@@ -2856,6 +3654,8 @@
       {
         "en": "Security cameras are {{ubiquitous}}: you see them on every corner.",
         "ru": "Камеры наблюдения повсюду: их видно на каждом углу.",
+        "hi": "सुरक्षा कैमरे हर जगह हैं: हर नुक्कड़ पर दिखते हैं।",
+        "es": "Las cámaras de seguridad son omnipresentes: las ves en cada esquina.",
         "options": [
           "unnecessary",
           "illegal",
@@ -2869,6 +3669,8 @@
       {
         "en": "The {{ubiquitous}} yellow taxis are a symbol of New York.",
         "ru": "Вездесущие жёлтые такси — символ Нью-Йорка.",
+        "hi": "हर जगह दिखने वाली पीली टैक्सियाँ न्यूयॉर्क की पहचान हैं।",
+        "es": "Los omnipresentes taxis amarillos son un símbolo de Nueva York.",
         "options": [
           "secret",
           "invisible",
@@ -2882,6 +3684,8 @@
       {
         "en": "Tattoos were once rare, but now they are {{ubiquitous}}.",
         "ru": "Когда-то татуировки были редкостью, а теперь они повсюду.",
+        "hi": "कभी टैटू कम दिखते थे, पर अब वे हर जगह हैं।",
+        "es": "Antes los tatuajes eran raros, pero ahora están por todas partes.",
         "options": [
           "unknown",
           "secret",
@@ -2897,6 +3701,8 @@
       {
         "en": "Free Wi-Fi is almost {{ubiquitous}}: every café and hotel has it.",
         "ru": "Бесплатный Wi-Fi теперь почти повсюду: он есть в каждом кафе и отеле.",
+        "hi": "मुफ़्त वाई-फ़ाई लगभग हर जगह है: हर कैफ़े और होटल में मिलता है।",
+        "es": "El wifi gratis es casi omnipresente: todos los cafés y hoteles lo tienen.",
         "options": [
           "unknown",
           "forbidden",
@@ -2937,25 +3743,49 @@
           "text": "головная боль",
           "share": 10
         }
+      ],
+      "hi": [
+        {
+          "text": "झंझट",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "lío",
+          "share": 60
+        },
+        {
+          "text": "molestia",
+          "share": 40
+        }
       ]
     },
     "definition": "A situation that is annoying because it causes trouble or takes extra effort.",
     "examples": [
       {
         "en": "Moving house is such a hassle.",
-        "ru": "Переезд — такая морока."
+        "ru": "Переезд — такая морока.",
+        "hi": "घर बदलना बहुत बड़ा झंझट है।",
+        "es": "Mudarse es un lío tremendo."
       },
       {
         "en": "I don't want any more hassle.",
-        "ru": "Мне больше не нужны хлопоты."
+        "ru": "Мне больше не нужны хлопоты.",
+        "hi": "मुझे और कोई झंझट नहीं चाहिए।",
+        "es": "No quiero más problemas."
       },
       {
         "en": "Flying with kids is a big hassle.",
-        "ru": "Лететь с детьми — большая головная боль."
+        "ru": "Лететь с детьми — большая головная боль.",
+        "hi": "बच्चों के साथ हवाई सफ़र बड़ा झंझट है।",
+        "es": "Viajar en avión con niños es un gran lío."
       },
       {
         "en": "Small hassles build up during the day.",
-        "ru": "За день накапливаются мелкие неудобства."
+        "ru": "За день накапливаются мелкие неудобства.",
+        "hi": "दिन भर में छोटे-छोटे झंझट जमा होते जाते हैं।",
+        "es": "Las pequeñas molestias se acumulan durante el día."
       }
     ],
     "collocations": [
@@ -2968,13 +3798,17 @@
       {
         "word": "trouble",
         "note": {
-          "ru": "серьёзные проблемы и неприятности; hassle — мелкая досадная возня, которая просто раздражает."
+          "ru": "серьёзные проблемы и неприятности; hassle — мелкая досадная возня, которая просто раздражает.",
+          "hi": "परेशानी, मुसीबत; कोई भी दिक़्क़त, छोटी या गंभीर; hassle बोलचाल का है और खीज दिलाने वाली छोटी झंझट के लिए है।",
+          "es": "problemas o dificultades en general, también graves (be in trouble); hassle es una molestia más pequeña y fastidiosa que te hace perder tiempo."
         }
       },
       {
         "word": "inconvenience",
         "note": {
-          "ru": "неудобство в вежливой, формальной речи; hassle — разговорная морока, о которой жалуются друзьям."
+          "ru": "неудобство в вежливой, формальной речи; hassle — разговорная морока, о которой жалуются друзьям.",
+          "hi": "असुविधा; औपचारिक शब्द, अक्सर माफ़ी में, जैसे sorry for the inconvenience; hassle बोलचाल का है।",
+          "es": "inconveniente o molestia, palabra más formal y educada (sorry for the inconvenience); hassle es coloquial."
         }
       }
     ],
@@ -2982,6 +3816,8 @@
       {
         "en": "The old printer was such a {{hassle}} that I replaced it.",
         "ru": "Со старым принтером было столько мороки, что я его заменил.",
+        "hi": "पुराना प्रिंटर इतना बड़ा झंझट था कि मैंने उसे बदल दिया।",
+        "es": "La impresora vieja daba tantos problemas que la cambié.",
         "options": [
           "pleasure",
           "bargain",
@@ -2996,6 +3832,8 @@
       {
         "en": "If it's not too much {{hassle}}, could you pick me up?",
         "ru": "Если тебе не сложно, можешь меня забрать?",
+        "hi": "अगर ज़्यादा झंझट न हो, तो क्या तुम मुझे लेने आ सकते हो?",
+        "es": "Si no es mucha molestia, ¿podrías pasar por mí?",
         "options": [
           "luck",
           "fun",
@@ -3009,6 +3847,8 @@
       {
         "en": "Working from home has its own {{hassles}}, like noisy neighbours.",
         "ru": "У работы из дома свои неудобства, например шумные соседи.",
+        "hi": "घर से काम करने के अपने झंझट हैं, जैसे शोर करने वाले पड़ोसी।",
+        "es": "Trabajar desde casa tiene sus propias molestias, como los vecinos ruidosos.",
         "options": [
           "gifts",
           "jokes",
@@ -3023,6 +3863,8 @@
       {
         "en": "Online booking saves us the {{hassle}} of queuing.",
         "ru": "Онлайн-бронирование избавляет нас от мороки с очередями.",
+        "hi": "ऑनलाइन बुकिंग से हम लाइन में लगने के झंझट से बच जाते हैं।",
+        "es": "Reservar en línea nos ahorra la molestia de hacer fila.",
         "options": [
           "petrol",
           "paper",
@@ -3037,6 +3879,8 @@
       {
         "en": "Getting a visa is a real {{hassle}} for tourists.",
         "ru": "Получение визы — настоящая морока для туристов.",
+        "hi": "टूरिस्टों के लिए वीज़ा लेना सच में बड़ा झंझट है।",
+        "es": "Sacar una visa es un verdadero lío para los turistas.",
         "options": [
           "gift",
           "joy",
@@ -3076,25 +3920,61 @@
           "text": "рычаг",
           "share": 15
         }
+      ],
+      "hi": [
+        {
+          "text": "दबाव बनाने की ताक़त",
+          "share": 70
+        },
+        {
+          "text": "लीवरेज",
+          "share": 20
+        },
+        {
+          "text": "उत्तोलन",
+          "share": 10
+        }
+      ],
+      "es": [
+        {
+          "text": "poder de negociación",
+          "share": 55
+        },
+        {
+          "text": "apalancamiento",
+          "share": 25
+        },
+        {
+          "text": "fuerza de palanca",
+          "share": 20
+        }
       ]
     },
     "definition": "Power or an advantage that helps you get what you want; also the extra force a lever gives.",
     "examples": [
       {
         "en": "Our size gives us leverage in negotiations.",
-        "ru": "Наш размер даёт нам рычаг влияния на переговорах."
+        "ru": "Наш размер даёт нам рычаг влияния на переговорах.",
+        "hi": "हमारा आकार हमें मोल-भाव में दबाव बनाने की ताक़त देता है।",
+        "es": "Nuestro tamaño nos da poder de negociación."
       },
       {
         "en": "He used the photos as leverage.",
-        "ru": "Он использовал фото как рычаг давления."
+        "ru": "Он использовал фото как рычаг давления.",
+        "hi": "उसने तस्वीरों को दबाव बनाने के लिए इस्तेमाल किया।",
+        "es": "Usó las fotos para presionar."
       },
       {
         "en": "A long pole gives you more leverage.",
-        "ru": "Длинный шест даёт выигрыш в силе."
+        "ru": "Длинный шест даёт выигрыш в силе.",
+        "hi": "लंबे डंडे से उठाने में ज़्यादा ज़ोर मिलता है।",
+        "es": "Una vara larga te da más fuerza de palanca."
       },
       {
         "en": "Many firms use leverage to buy assets.",
-        "ru": "Многие компании используют кредитное плечо для покупки активов."
+        "ru": "Многие компании используют кредитное плечо для покупки активов.",
+        "hi": "कई कंपनियाँ संपत्ति ख़रीदने के लिए लीवरेज, यानी उधार का पैसा, इस्तेमाल करती हैं।",
+        "es": "Muchas empresas recurren al apalancamiento para comprar activos."
       }
     ],
     "collocations": [
@@ -3107,13 +3987,17 @@
       {
         "word": "influence",
         "note": {
-          "ru": "общее влияние на людей и решения; leverage — конкретный козырь, с помощью которого можно добиться своего."
+          "ru": "общее влияние на людей и решения; leverage — конкретный козырь, с помощью которого можно добиться своего.",
+          "hi": "प्रभाव, असर, लोगों या फ़ैसलों पर; leverage वह ख़ास ताक़त है जिससे दबाव बनाकर अपनी बात मनवाई जाए।",
+          "es": "influencia, capacidad de afectar a personas o decisiones en general; leverage es una ventaja concreta que puedes usar para presionar y conseguir lo que quieres."
         }
       },
       {
         "word": "advantage",
         "note": {
-          "ru": "любое преимущество; leverage — преимущество, которым можно надавить на другую сторону."
+          "ru": "любое преимущество; leverage — преимущество, которым можно надавить на другую сторону.",
+          "hi": "किसी भी तरह का फ़ायदा या बढ़त; leverage वह बढ़त है जिससे बातचीत में दूसरे पर दबाव बने।",
+          "es": "ventaja, cualquier cosa que te pone en mejor posición; leverage es la ventaja que sirve para presionar a otro, sobre todo al negociar."
         }
       }
     ],
@@ -3121,6 +4005,8 @@
       {
         "en": "The union has little {{leverage}} in these talks.",
         "ru": "У профсоюза мало рычагов влияния на этих переговорах.",
+        "hi": "इस बातचीत में यूनियन के पास दबाव बनाने की ताक़त कम है।",
+        "es": "El sindicato tiene poco poder de negociación en estas conversaciones.",
         "options": [
           "humour",
           "space",
@@ -3134,6 +4020,8 @@
       {
         "en": "Use a crowbar; it gives you the {{leverage}} to lift the stone.",
         "ru": "Возьми лом: он даст выигрыш в силе, чтобы поднять камень.",
+        "hi": "सब्बल इस्तेमाल करो; उससे पत्थर उठाने के लिए ज़्यादा ज़ोर मिलेगा।",
+        "es": "Usa una barra de hierro; te da la fuerza de palanca para levantar la piedra.",
         "options": [
           "weight",
           "colour",
@@ -3147,6 +4035,8 @@
       {
         "en": "Owning the only bridge gave the town {{leverage}} over its neighbours.",
         "ru": "Единственный мост давал городу рычаг давления на соседей.",
+        "hi": "इकलौता पुल अपने पास होने से उस क़स्बे को पड़ोसियों पर दबाव बनाने की ताक़त मिल गई।",
+        "es": "Ser dueño del único puente le dio al pueblo poder sobre sus vecinos.",
         "options": [
           "insurance",
           "evidence",
@@ -3161,6 +4051,8 @@
       {
         "en": "Some brokers offer {{leverage}} of up to 1:100.",
         "ru": "Некоторые брокеры предлагают кредитное плечо до 1:100.",
+        "hi": "कुछ ब्रोकर 1:100 तक का लीवरेज देते हैं।",
+        "es": "Algunos brókers ofrecen un apalancamiento de hasta 1:100.",
         "options": [
           "colour",
           "holiday",
@@ -3171,6 +4063,8 @@
       {
         "en": "A second job offer gave him {{leverage}} to ask for more money.",
         "ru": "Второе предложение о работе дало ему козырь, чтобы просить больше денег.",
+        "hi": "दूसरी नौकरी के ऑफ़र से उसे ज़्यादा पैसे माँगने का दम मिल गया।",
+        "es": "Una segunda oferta de trabajo le dio poder de negociación para pedir más dinero.",
         "options": [
           "pleasure",
           "patience",
@@ -3204,25 +4098,45 @@
           "text": "по некоторым данным",
           "share": 15
         }
+      ],
+      "hi": [
+        {
+          "text": "कथित तौर पर",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "presuntamente",
+          "share": 100
+        }
       ]
     },
     "definition": "Used to say that something is claimed to be true, although it has not been proved.",
     "examples": [
       {
         "en": "He allegedly stole the money.",
-        "ru": "Он якобы украл деньги."
+        "ru": "Он якобы украл деньги.",
+        "hi": "उसने कथित तौर पर पैसे चुराए।",
+        "es": "Presuntamente robó el dinero."
       },
       {
         "en": "The driver was allegedly drunk.",
-        "ru": "Водитель, предположительно, был пьян."
+        "ru": "Водитель, предположительно, был пьян.",
+        "hi": "ड्राइवर कथित तौर पर नशे में था।",
+        "es": "El conductor presuntamente estaba ebrio."
       },
       {
         "en": "The company allegedly ignored safety rules.",
-        "ru": "Компания, по некоторым данным, игнорировала правила безопасности."
+        "ru": "Компания, по некоторым данным, игнорировала правила безопасности.",
+        "hi": "कंपनी ने कथित तौर पर सुरक्षा नियमों की अनदेखी की।",
+        "es": "La empresa presuntamente ignoró las normas de seguridad."
       },
       {
         "en": "She allegedly lived in Paris for years.",
-        "ru": "Она якобы много лет жила в Париже."
+        "ru": "Она якобы много лет жила в Париже.",
+        "hi": "वह कथित तौर पर बरसों पेरिस में रही।",
+        "es": "Presuntamente vivió en París durante años."
       }
     ],
     "collocations": [
@@ -3235,13 +4149,17 @@
       {
         "word": "reportedly",
         "note": {
-          "ru": "по сообщениям СМИ или источников, нейтрально; allegedly — кто-то обвиняет, но это не доказано."
+          "ru": "по сообщениям СМИ или источников, нейтрально; allegedly — кто-то обвиняет, но это не доказано.",
+          "hi": "ख़बरों के मुताबिक़, यानी मीडिया या लोग ऐसा बता रहे हैं; allegedly में किसी पर आरोप होता है जो अभी साबित नहीं हुआ।",
+          "es": "según informes o según dicen los medios; allegedly es que alguien acusa o afirma algo sin pruebas, a menudo un delito."
         }
       },
       {
         "word": "supposedly",
         "note": {
-          "ru": "якобы, с сомнением говорящего («так считается, но я не верю»); allegedly — в новостях и судах, о возможной вине."
+          "ru": "якобы, с сомнением говорящего («так считается, но я не верю»); allegedly — в новостях и судах, о возможной вине.",
+          "hi": "माना जाता है, कहते हैं, अक्सर इस शक के साथ कि शायद यह सच नहीं; allegedly ज़्यादा औपचारिक है, ख़बरों और अदालत की भाषा में।",
+          "es": "supuestamente, más coloquial y a veces con duda o ironía; allegedly es el término formal de noticias y juicios."
         }
       }
     ],
@@ -3249,6 +4167,8 @@
       {
         "en": "The mayor {{allegedly}} took bribes, but he denies everything.",
         "ru": "Мэр якобы брал взятки, но он всё отрицает.",
+        "hi": "मेयर ने कथित तौर पर रिश्वत ली, पर वह हर बात से इनकार करता है।",
+        "es": "El alcalde presuntamente aceptó sobornos, pero él lo niega todo.",
         "options": [
           "clearly",
           "proudly",
@@ -3262,6 +4182,8 @@
       {
         "en": "The suspect was {{allegedly}} seen near the station, but nobody is sure.",
         "ru": "Подозреваемого якобы видели у вокзала, но никто не уверен.",
+        "hi": "संदिग्ध को कथित तौर पर स्टेशन के पास देखा गया, पर किसी को पक्का नहीं पता।",
+        "es": "Al sospechoso presuntamente lo vieron cerca de la estación, pero nadie está seguro.",
         "options": [
           "clearly",
           "definitely",
@@ -3276,6 +4198,8 @@
       {
         "en": "The bank {{allegedly}} hid its losses; the court will decide.",
         "ru": "Банк якобы скрывал убытки, решение примет суд.",
+        "hi": "बैंक ने कथित तौर पर अपना घाटा छिपाया; फ़ैसला अदालत करेगी।",
+        "es": "El banco presuntamente ocultó sus pérdidas; el tribunal decidirá.",
         "options": [
           "proudly",
           "openly",
@@ -3289,6 +4213,8 @@
       {
         "en": "The athlete {{allegedly}} used banned drugs, but no test proved it.",
         "ru": "Спортсмен якобы принимал допинг, но ни один тест этого не доказал.",
+        "hi": "खिलाड़ी ने कथित तौर पर प्रतिबंधित दवाएँ लीं, पर कोई टेस्ट इसे साबित नहीं कर सका।",
+        "es": "El atleta presuntamente usó sustancias prohibidas, pero ningún análisis lo demostró.",
         "options": [
           "clearly",
           "proudly",
@@ -3302,6 +4228,8 @@
       {
         "en": "He {{allegedly}} lied to the police, but there is no proof.",
         "ru": "Он якобы солгал полиции, но доказательств нет.",
+        "hi": "उसने कथित तौर पर पुलिस से झूठ बोला, पर कोई सबूत नहीं है।",
+        "es": "Presuntamente le mintió a la policía, pero no hay pruebas.",
         "options": [
           "clearly",
           "bravely",
@@ -3336,25 +4264,45 @@
           "text": "эфемерный",
           "share": 20
         }
+      ],
+      "hi": [
+        {
+          "text": "क्षणभंगुर",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "efímero",
+          "share": 100
+        }
       ]
     },
     "definition": "Lasting for only a very short time.",
     "examples": [
       {
         "en": "Fame in pop music is often ephemeral.",
-        "ru": "Слава в поп-музыке часто недолговечна."
+        "ru": "Слава в поп-музыке часто недолговечна.",
+        "hi": "पॉप संगीत में शोहरत अक्सर क्षणभंगुर होती है।",
+        "es": "La fama en la música pop suele ser efímera."
       },
       {
         "en": "Cherry blossoms are beautiful but ephemeral.",
-        "ru": "Цветы сакуры прекрасны, но недолговечны."
+        "ru": "Цветы сакуры прекрасны, но недолговечны.",
+        "hi": "चेरी के फूल सुंदर होते हैं, पर क्षणभंगुर।",
+        "es": "Las flores de cerezo son hermosas pero efímeras."
       },
       {
         "en": "He felt an ephemeral joy.",
-        "ru": "Он почувствовал мимолётную радость."
+        "ru": "Он почувствовал мимолётную радость.",
+        "hi": "उसे पल भर की ख़ुशी महसूस हुई।",
+        "es": "Sintió una alegría efímera."
       },
       {
         "en": "Stories on social media are ephemeral by design.",
-        "ru": "Сторис в соцсетях недолговечны по задумке."
+        "ru": "Сторис в соцсетях недолговечны по задумке.",
+        "hi": "सोशल मीडिया की स्टोरीज़ जानबूझकर थोड़ी देर के लिए ही बनाई जाती हैं।",
+        "es": "Las historias en redes sociales están hechas para ser efímeras."
       }
     ],
     "collocations": [
@@ -3367,13 +4315,17 @@
       {
         "word": "temporary",
         "note": {
-          "ru": "временный, заранее рассчитанный на ограниченный срок; ephemeral — исчезающий очень быстро, часто с оттенком хрупкой красоты."
+          "ru": "временный, заранее рассчитанный на ограниченный срок; ephemeral — исчезающий очень быстро, часто с оттенком хрупкой красоты.",
+          "hi": "अस्थायी, जो कुछ समय के लिए हो और फिर ख़त्म हो जाए या बदल जाए, जैसे temporary job; ephemeral किताबी है और बहुत छोटी, नाज़ुक चीज़ों के लिए है।",
+          "es": "temporal, que dura un tiempo limitado y luego cambia (un trabajo temporal); ephemeral es formal y dice que dura muy poco, casi un instante."
         }
       },
       {
         "word": "fleeting",
         "note": {
-          "ru": "мимолётный, о моменте, взгляде или чувстве; ephemeral — книжнее, о явлениях, славе, жизни целиком."
+          "ru": "мимолётный, о моменте, взгляде или чувстве; ephemeral — книжнее, о явлениях, славе, жизни целиком.",
+          "hi": "पल भर का, बहुत जल्दी गुज़र जाने वाला, जैसे कोई नज़र या एहसास; ephemeral ज़्यादा औपचारिक है और चीज़ के स्वभाव के बारे में बताता है।",
+          "es": "fugaz, que pasa muy rápido (una mirada fugaz); muy parecido a ephemeral, pero más para momentos y sensaciones."
         }
       }
     ],
@@ -3381,6 +4333,8 @@
       {
         "en": "Summer romances are often {{ephemeral}}, over by September.",
         "ru": "Летние романы часто мимолётны и заканчиваются к сентябрю.",
+        "hi": "गर्मियों के रोमांस अक्सर क्षणभंगुर होते हैं, सितंबर तक ख़त्म।",
+        "es": "Los romances de verano suelen ser efímeros: terminan en septiembre.",
         "options": [
           "eternal",
           "local",
@@ -3395,6 +4349,8 @@
       {
         "en": "Rainbows are {{ephemeral}}, so take a photo quickly.",
         "ru": "Радуга недолговечна, так что фотографируй скорее.",
+        "hi": "इंद्रधनुष पल भर के होते हैं, इसलिए जल्दी फ़ोटो ले लो।",
+        "es": "Los arcoíris son efímeros, así que toma una foto rápido.",
         "options": [
           "permanent",
           "hidden",
@@ -3408,6 +4364,8 @@
       {
         "en": "The {{ephemeral}} sunset lasted only a few minutes.",
         "ru": "Мимолётный закат длился всего несколько минут.",
+        "hi": "वह क्षणभंगुर सूर्यास्त कुछ ही मिनट रहा।",
+        "es": "El efímero atardecer duró solo unos minutos.",
         "options": [
           "endless",
           "empty",
@@ -3422,6 +4380,8 @@
       {
         "en": "Online trends are {{ephemeral}} and soon forgotten.",
         "ru": "Тренды в интернете недолговечны и скоро забываются.",
+        "hi": "ऑनलाइन ट्रेंड क्षणभंगुर होते हैं और जल्दी भुला दिए जाते हैं।",
+        "es": "Las tendencias en internet son efímeras y pronto se olvidan.",
         "options": [
           "lasting",
           "valuable",
@@ -3435,6 +4395,8 @@
       {
         "en": "Snowflakes are {{ephemeral}}, melting within seconds.",
         "ru": "Снежинки недолговечны и тают за секунды.",
+        "hi": "बर्फ़ के फाहे क्षणभंगुर होते हैं, कुछ ही सेकंड में पिघल जाते हैं।",
+        "es": "Los copos de nieve son efímeros: se derriten en segundos.",
         "options": [
           "solid",
           "dangerous",
@@ -3473,25 +4435,49 @@
           "text": "скрывать смысл",
           "share": 25
         }
+      ],
+      "hi": [
+        {
+          "text": "अस्पष्ट बनाना",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "oscurecer",
+          "share": 70
+        },
+        {
+          "text": "ofuscar",
+          "share": 30
+        }
       ]
     },
     "definition": "To make something unclear or hard to understand, often on purpose.",
     "examples": [
       {
         "en": "Politicians often obfuscate simple questions.",
-        "ru": "Политики часто запутывают простые вопросы."
+        "ru": "Политики часто запутывают простые вопросы.",
+        "hi": "नेता अक्सर सीधे-सादे सवालों को गोलमोल कर देते हैं।",
+        "es": "Los políticos suelen enredar las preguntas sencillas."
       },
       {
         "en": "The report obfuscated the real costs.",
-        "ru": "Отчёт затушевал реальные расходы."
+        "ru": "Отчёт затушевал реальные расходы.",
+        "hi": "रिपोर्ट ने असली ख़र्चों को अस्पष्ट बना दिया।",
+        "es": "El informe oscurecía los costos reales."
       },
       {
         "en": "Don't obfuscate the issue with jargon.",
-        "ru": "Не затуманивайте вопрос жаргоном."
+        "ru": "Не затуманивайте вопрос жаргоном.",
+        "hi": "तकनीकी शब्दों से मुद्दे को उलझाओ मत।",
+        "es": "No compliques el asunto con jerga."
       },
       {
         "en": "Some developers obfuscate their code on purpose.",
-        "ru": "Некоторые разработчики намеренно запутывают свой код."
+        "ru": "Некоторые разработчики намеренно запутывают свой код.",
+        "hi": "कुछ डेवलपर जानबूझकर अपने कोड को अस्पष्ट बनाते हैं।",
+        "es": "Algunos programadores ofuscan su código a propósito."
       }
     ],
     "collocations": [
@@ -3504,13 +4490,17 @@
       {
         "word": "confuse",
         "note": {
-          "ru": "запутать кого-то, чаще случайно; obfuscate — намеренно сделать что-то тёмным и непонятным."
+          "ru": "запутать кого-то, чаще случайно; obfuscate — намеренно сделать что-то тёмным и непонятным.",
+          "hi": "किसी को उलझन में डालना, अक्सर अनजाने में; obfuscate जानबूझकर किसी बात को धुंधला और समझने में मुश्किल बनाना है।",
+          "es": "confundir, hacer que alguien no entienda, a menudo sin querer; obfuscate es oscurecer algo a propósito para que no se entienda."
         }
       },
       {
         "word": "conceal",
         "note": {
-          "ru": "спрятать, чтобы никто не увидел; obfuscate — оставить на виду, но сделать невнятным и запутанным."
+          "ru": "спрятать, чтобы никто не увидел; obfuscate — оставить на виду, но сделать невнятным и запутанным.",
+          "hi": "छिपाना, ताकि कोई देख या जान न सके; obfuscate में चीज़ सामने रहती है, पर इतनी उलझी हुई कि समझ न आए।",
+          "es": "ocultar, esconder algo por completo; con obfuscate la información está ahí, pero tan enredada que no se ve."
         }
       }
     ],
@@ -3518,6 +4508,8 @@
       {
         "en": "Complex terms of service {{obfuscate}} what users actually agree to.",
         "ru": "Запутанные пользовательские соглашения скрывают, на что люди на самом деле соглашаются.",
+        "hi": "सेवा की उलझी हुई शर्तें यह अस्पष्ट बना देती हैं कि यूज़र असल में किस बात पर सहमत हो रहे हैं।",
+        "es": "Los términos de servicio complicados no dejan ver lo que los usuarios realmente aceptan.",
         "options": [
           "explain",
           "clarify",
@@ -3532,6 +4524,8 @@
       {
         "en": "The minister {{obfuscated}} the question with long, confusing answers.",
         "ru": "Министр утопил вопрос в длинных туманных ответах.",
+        "hi": "मंत्री ने लंबे, उलझाने वाले जवाबों से सवाल को गोलमोल कर दिया।",
+        "es": "El ministro enredó la pregunta con respuestas largas y confusas.",
         "options": [
           "clarified",
           "revealed",
@@ -3546,6 +4540,8 @@
       {
         "en": "She is {{obfuscating}} the truth with vague answers to protect him.",
         "ru": "Уклончивыми ответами она скрывает правду, чтобы защитить его.",
+        "hi": "उसे बचाने के लिए वह गोलमोल जवाब देकर सच को धुंधला कर रही है।",
+        "es": "Ella está enturbiando la verdad con respuestas vagas para protegerlo.",
         "options": [
           "revealing",
           "explaining",
@@ -3560,6 +4556,8 @@
       {
         "en": "The new tax form {{obfuscates}} more than it explains.",
         "ru": "Новая налоговая форма больше запутывает, чем объясняет.",
+        "hi": "नया टैक्स फ़ॉर्म समझाता कम है और उलझाता ज़्यादा है।",
+        "es": "El nuevo formulario de impuestos confunde más de lo que explica.",
         "options": [
           "clarifies",
           "reveals",
@@ -3573,6 +4571,8 @@
       {
         "en": "Their lawyers have {{obfuscated}} the facts to confuse the jury.",
         "ru": "Их адвокаты запутали факты, чтобы сбить присяжных с толку.",
+        "hi": "उनके वकीलों ने जूरी को भ्रमित करने के लिए तथ्यों को उलझा दिया है।",
+        "es": "Sus abogados han enredado los hechos para confundir al jurado.",
         "options": [
           "checked",
           "stated",
@@ -3610,25 +4610,49 @@
           "text": "безвыходное положение",
           "share": 25
         }
+      ],
+      "hi": [
+        {
+          "text": "दलदल",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "atolladero",
+          "share": 70
+        },
+        {
+          "text": "lodazal",
+          "share": 30
+        }
       ]
     },
     "definition": "A difficult situation that is hard to escape from, or an area of soft, wet ground.",
     "examples": [
       {
         "en": "The talks turned into a political quagmire.",
-        "ru": "Переговоры превратились в политическую трясину."
+        "ru": "Переговоры превратились в политическую трясину.",
+        "hi": "बातचीत एक राजनीतिक दलदल में बदल गई।",
+        "es": "Las negociaciones se convirtieron en un atolladero político."
       },
       {
         "en": "The path became a muddy quagmire.",
-        "ru": "Тропа превратилась в грязное болото."
+        "ru": "Тропа превратилась в грязное болото.",
+        "hi": "रास्ता कीचड़ भरा दलदल बन गया।",
+        "es": "El sendero se volvió un lodazal."
       },
       {
         "en": "Our project is stuck in a legal quagmire.",
-        "ru": "Наш проект увяз в юридическом тупике."
+        "ru": "Наш проект увяз в юридическом тупике.",
+        "hi": "हमारा प्रोजेक्ट क़ानूनी दलदल में फँसा है।",
+        "es": "Nuestro proyecto está atascado en un atolladero legal."
       },
       {
         "en": "Wars can become quagmires for big powers.",
-        "ru": "Войны могут стать трясиной для великих держав."
+        "ru": "Войны могут стать трясиной для великих держав.",
+        "hi": "युद्ध बड़ी ताक़तों के लिए दलदल बन सकते हैं।",
+        "es": "Las guerras pueden convertirse en atolladeros para las grandes potencias."
       }
     ],
     "collocations": [
@@ -3641,13 +4665,17 @@
       {
         "word": "swamp",
         "note": {
-          "ru": "настоящее заболоченное место; quagmire — чаще образно, о положении, из которого трудно выбраться."
+          "ru": "настоящее заболоченное место; quagmire — чаще образно, о положении, из которого трудно выбраться.",
+          "hi": "असली दलदल, पानी और पेड़-पौधों वाली गीली ज़मीन; quagmire ज़्यादातर ऐसी मुश्किल स्थिति के लिए है जिससे निकलना कठिन हो।",
+          "es": "pantano, terreno siempre cubierto de agua y plantas; quagmire es más a menudo una situación difícil de la que no puedes salir."
         }
       },
       {
         "word": "mess",
         "note": {
-          "ru": "просто беспорядок или неприятность; quagmire — когда проблема затягивает всё глубже и выбраться трудно."
+          "ru": "просто беспорядок или неприятность; quagmire — когда проблема затягивает всё глубже и выбраться трудно.",
+          "hi": "गड़बड़, अव्यवस्था; बोलचाल का शब्द; quagmire ज़्यादा गंभीर है, ऐसी उलझन जिसमें तुम फँस जाओ।",
+          "es": "desorden o lío, palabra cotidiana; quagmire es más grave: una situación complicada en la que te quedas atrapado."
         }
       }
     ],
@@ -3655,6 +4683,8 @@
       {
         "en": "The divorce became a financial {{quagmire}} that lasted ten years.",
         "ru": "Развод превратился в финансовую трясину на десять лет.",
+        "hi": "तलाक़ एक आर्थिक दलदल बन गया जो दस साल चला।",
+        "es": "El divorcio se convirtió en un atolladero económico que duró diez años.",
         "options": [
           "victory",
           "triumph",
@@ -3669,6 +4699,8 @@
       {
         "en": "Horses sank to their knees in the {{quagmire}}.",
         "ru": "Лошади увязли в трясине по колено.",
+        "hi": "घोड़े दलदल में घुटनों तक धँस गए।",
+        "es": "Los caballos se hundieron hasta las rodillas en el lodazal.",
         "options": [
           "garden",
           "mountain",
@@ -3684,6 +4716,8 @@
       {
         "en": "Big IT projects often turn into expensive {{quagmires}}.",
         "ru": "Крупные IT-проекты часто превращаются в дорогостоящую трясину.",
+        "hi": "बड़े आईटी प्रोजेक्ट अक्सर महँगे दलदल बन जाते हैं।",
+        "es": "Los grandes proyectos de informática a menudo se convierten en atolladeros costosos.",
         "options": [
           "gifts",
           "bargains",
@@ -3698,6 +4732,8 @@
       {
         "en": "Tax law is a {{quagmire}} that even experts get lost in.",
         "ru": "Налоговое право — это трясина, в которой путаются даже эксперты.",
+        "hi": "टैक्स क़ानून ऐसा दलदल है जिसमें विशेषज्ञ भी भटक जाते हैं।",
+        "es": "El derecho fiscal es un laberinto en el que hasta los expertos se pierden.",
         "options": [
           "adventure",
           "picnic",
@@ -3713,6 +4749,8 @@
       {
         "en": "We must avoid a bureaucratic {{quagmire}} at all costs.",
         "ru": "Нужно любой ценой избежать бюрократической трясины.",
+        "hi": "हमें हर हाल में सरकारी झमेलों के दलदल से बचना होगा।",
+        "es": "Debemos evitar un atolladero burocrático a toda costa.",
         "options": [
           "success",
           "victory",
@@ -3748,25 +4786,45 @@
           "text": "в шоке",
           "share": 20
         }
+      ],
+      "hi": [
+        {
+          "text": "हक्का-बक्का",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "boquiabierto",
+          "share": 100
+        }
       ]
     },
     "definition": "So shocked and surprised that you can hardly speak.",
     "examples": [
       {
         "en": "I was gobsmacked when I saw the price.",
-        "ru": "Я был в шоке, когда увидел цену."
+        "ru": "Я был в шоке, когда увидел цену.",
+        "hi": "क़ीमत देखकर मैं हक्का-बक्का रह गया।",
+        "es": "Me quedé con la boca abierta cuando vi el precio."
       },
       {
         "en": "She looked gobsmacked by the news.",
-        "ru": "Она выглядела ошеломлённой этой новостью."
+        "ru": "Она выглядела ошеломлённой этой новостью.",
+        "hi": "ख़बर सुनकर वह हक्की-बक्की लग रही थी।",
+        "es": "Se quedó boquiabierta con la noticia."
       },
       {
         "en": "We were totally gobsmacked by his talent.",
-        "ru": "Мы были потрясены его талантом."
+        "ru": "Мы были потрясены его талантом.",
+        "hi": "उसका टैलेंट देखकर हम पूरी तरह हक्के-बक्के रह गए।",
+        "es": "Su talento nos dejó totalmente boquiabiertos."
       },
       {
         "en": "He stood there, completely gobsmacked.",
-        "ru": "Он стоял там, совершенно ошеломлённый."
+        "ru": "Он стоял там, совершенно ошеломлённый.",
+        "hi": "वह पूरी तरह हक्का-बक्का वहीं खड़ा रहा।",
+        "es": "Se quedó ahí parado, completamente boquiabierto."
       }
     ],
     "collocations": [
@@ -3779,13 +4837,17 @@
       {
         "word": "astonished",
         "note": {
-          "ru": "нейтральное и более формальное «поражён»; gobsmacked — разговорное, британское, с лёгким юмором."
+          "ru": "нейтральное и более формальное «поражён»; gobsmacked — разговорное, британское, с лёгким юмором.",
+          "hi": "बहुत हैरान, चकित; सामान्य और थोड़ा औपचारिक शब्द; gobsmacked स्लैंग है और ज़्यादा ज़ोरदार।",
+          "es": "asombrado, muy sorprendido, palabra neutral o formal; gobsmacked es jerga británica y más fuerte: te quedas sin palabras."
         }
       },
       {
         "word": "speechless",
         "note": {
-          "ru": "потерял дар речи от шока или восторга; gobsmacked — то же, но именно от сильного удивления."
+          "ru": "потерял дар речи от шока или восторга; gobsmacked — то же, но именно от сильного удивления.",
+          "hi": "अवाक्, इतना हैरान या भावुक कि कुछ बोल न पाओ, ख़ुशी या ग़ुस्से से भी; gobsmacked सिर्फ़ झटके और हैरानी के लिए है।",
+          "es": "sin palabras, sin poder hablar por la emoción, la sorpresa o el enojo; gobsmacked es siempre por una sorpresa enorme."
         }
       }
     ],
@@ -3793,6 +4855,8 @@
       {
         "en": "When she said she was quitting, we were {{gobsmacked}}.",
         "ru": "Когда она сказала, что увольняется, мы были в шоке.",
+        "hi": "जब उसने कहा कि वह नौकरी छोड़ रही है, तो हम हक्के-बक्के रह गए।",
+        "es": "Cuando dijo que renunciaba, nos quedamos boquiabiertos.",
         "options": [
           "relaxed",
           "grateful",
@@ -3809,6 +4873,8 @@
       {
         "en": "He was {{gobsmacked}} to learn he had won the lottery.",
         "ru": "Он был ошеломлён, узнав, что выиграл в лотерею.",
+        "hi": "यह जानकर कि उसकी लॉटरी लगी है, वह हक्का-बक्का रह गया।",
+        "es": "Se quedó boquiabierto al enterarse de que había ganado la lotería.",
         "options": [
           "bored",
           "annoyed",
@@ -3825,6 +4891,8 @@
       {
         "en": "Fans were {{gobsmacked}} when the star suddenly retired at 25.",
         "ru": "Фанаты были в шоке, когда звезда внезапно завершила карьеру в 25 лет.",
+        "hi": "जब स्टार ने 25 की उम्र में अचानक संन्यास ले लिया, तो फ़ैन्स हक्के-बक्के रह गए।",
+        "es": "Los fans quedaron boquiabiertos cuando la estrella se retiró de repente a los 25.",
         "options": [
           "amused",
           "bored",
@@ -3839,6 +4907,8 @@
       {
         "en": "She was so {{gobsmacked}} that she couldn't say a word.",
         "ru": "Она была так ошеломлена, что не могла вымолвить ни слова.",
+        "hi": "वह इतनी हक्की-बक्की थी कि एक शब्द भी नहीं बोल सकी।",
+        "es": "Estaba tan boquiabierta que no pudo decir ni una palabra.",
         "options": [
           "relaxed",
           "bored",
@@ -3854,6 +4924,8 @@
       {
         "en": "Everyone was {{gobsmacked}} when the team won.",
         "ru": "Все были в шоке, когда команда победила.",
+        "hi": "जब टीम जीती तो सब हक्के-बक्के रह गए।",
+        "es": "Todos quedaron boquiabiertos cuando el equipo ganó.",
         "options": [
           "tired",
           "bored",
@@ -3892,25 +4964,45 @@
           "text": "огонь",
           "share": 20
         }
+      ],
+      "hi": [
+        {
+          "text": "धांसू",
+          "share": 100
+        }
+      ],
+      "es": [
+        {
+          "text": "genial",
+          "share": 100
+        }
       ]
     },
     "definition": "Excellent or very cool; used in informal slang, especially by young people.",
     "examples": [
       {
         "en": "That new track is dope.",
-        "ru": "Этот новый трек огонь."
+        "ru": "Этот новый трек огонь.",
+        "hi": "वह नया ट्रैक धांसू है।",
+        "es": "Ese tema nuevo está genial."
       },
       {
         "en": "Your jacket looks so dope.",
-        "ru": "Твоя куртка выглядит очень круто."
+        "ru": "Твоя куртка выглядит очень круто.",
+        "hi": "तुम्हारी जैकेट बहुत धांसू लग रही है।",
+        "es": "Tu chaqueta se ve genial."
       },
       {
         "en": "She has the dopest sneakers.",
-        "ru": "У неё самые крутые кроссовки."
+        "ru": "У неё самые крутые кроссовки.",
+        "hi": "उसके स्नीकर्स सबसे धांसू हैं।",
+        "es": "Ella tiene las zapatillas más geniales."
       },
       {
         "en": "We saw a dope show last night.",
-        "ru": "Вчера вечером мы видели классное шоу."
+        "ru": "Вчера вечером мы видели классное шоу.",
+        "hi": "कल रात हमने एक धांसू शो देखा।",
+        "es": "Anoche vimos un show genial."
       }
     ],
     "collocations": [
@@ -3923,13 +5015,17 @@
       {
         "word": "cool",
         "note": {
-          "ru": "универсальное «круто», безопасно в любой компании; dope — сленг, чаще о музыке и моде, звучит по-уличному."
+          "ru": "универсальное «круто», безопасно в любой компании; dope — сленг, чаще о музыке и моде, звучит по-уличному.",
+          "hi": "बढ़िया, स्टाइलिश; बहुत आम बोलचाल का शब्द, हर उम्र के लोग कहते हैं; dope ज़्यादा स्लैंग है और युवाओं की ज़बान का।",
+          "es": "genial, palabra de jerga muy común y menos marcada; dope es más de jerga juvenil y de la cultura hip-hop."
         }
       },
       {
         "word": "sick",
         "note": {
-          "ru": "тоже сленг, «офигенный» о трюках и навыках; dope — о стиле, музыке и вещах."
+          "ru": "тоже сленг, «офигенный» о трюках и навыках; dope — о стиле, музыке и вещах.",
+          "hi": "स्लैंग में dope जैसा ही, «ज़बरदस्त», ख़ासकर स्टंट, खेल या संगीत के लिए; पर इसका आम मतलब «बीमार» है, इसलिए संदर्भ देखो।",
+          "es": "también «genial» en jerga juvenil, aunque literalmente es «enfermo»; dope es muy parecido, pero se usa más para música y estilo."
         }
       }
     ],
@@ -3937,6 +5033,8 @@
       {
         "en": "This beat is so {{dope}}, everyone started dancing.",
         "ru": "Этот бит такой крутой, что все пустились в пляс.",
+        "hi": "यह बीट इतनी धांसू है कि सब नाचने लगे।",
+        "es": "Este ritmo está tan genial que todos se pusieron a bailar.",
         "options": [
           "sad",
           "sleepy",
@@ -3952,6 +5050,8 @@
       {
         "en": "That was the {{dopest}} party ever; I'm going again next year.",
         "ru": "Это была самая крутая вечеринка, в следующем году пойду снова.",
+        "hi": "वह अब तक की सबसे धांसू पार्टी थी; मैं अगले साल फिर जाऊँगा।",
+        "es": "Fue la fiesta más genial de todas; voy a volver el próximo año.",
         "options": [
           "saddest",
           "dullest",
@@ -3967,6 +5067,8 @@
       {
         "en": "Wow, your new haircut is {{dope}}! Where did you get it done?",
         "ru": "Вау, новая стрижка — огонь! Где ты так подстригся?",
+        "hi": "वाह, तुम्हारा नया हेयरकट धांसू है! कहाँ से करवाया?",
+        "es": "¡Guau, tu nuevo corte de pelo está genial! ¿Dónde te lo hiciste?",
         "options": [
           "ugly",
           "dull",
@@ -3982,6 +5084,8 @@
       {
         "en": "Their new album is so {{dope}}, I play it every day.",
         "ru": "Их новый альбом такой крутой, слушаю его каждый день.",
+        "hi": "उनका नया एल्बम इतना धांसू है कि मैं इसे रोज़ बजाता हूँ।",
+        "es": "Su nuevo álbum está tan genial que lo escucho todos los días.",
         "options": [
           "boring",
           "weak",
@@ -3996,6 +5100,8 @@
       {
         "en": "The graffiti on that wall looks {{dope}}; take a photo!",
         "ru": "Граффити на той стене выглядит круто, сфотографируй!",
+        "hi": "उस दीवार पर बनी ग्रैफ़िटी धांसू लग रही है; फ़ोटो लो!",
+        "es": "El grafiti de esa pared se ve genial; ¡tómale una foto!",
         "options": [
           "boring",
           "sad",

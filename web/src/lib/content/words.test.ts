@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { parseCloze } from '$lib/domain/cloze';
-import { LOCALES } from '$lib/i18n/locale';
+import { LOCALES, type Locale } from '$lib/i18n/locale';
 import { words } from './index';
 import { missingLanguages, projectWord } from './project';
 import raw from './words.json';
@@ -8,6 +8,9 @@ import { LEVELS, POS_LIST, REGISTERS, type I18nWord } from './types';
 
 const lc = (s: string) => s.toLowerCase();
 const records = raw as I18nWord[];
+
+// The note starts with the word as a whole word, like content/src/content/translate/rules.py: the Spanish «implementar» does not start with `implement`.
+const startsWithWord = (note: string, word: string) => new RegExp(`^${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{M}\\p{N}_])`, 'iu').test(note);
 
 const CYRILLIC = /[\u0400-\u04FF]/;
 const DEVANAGARI = /[\u0900-\u097F]/;
@@ -49,15 +52,31 @@ describe('words.json: i18n form', () => {
 		expect(records.map((r) => r.id)).toEqual(words.map((w) => w.id));
 	});
 
-	test('every record has Russian, the language of the mock', () => {
-		expect(Object.keys(missingLanguages(records))).not.toContain('ru');
+	test('every record has every language of the app', () => {
+		expect(missingLanguages(records)).toEqual({});
+	});
+
+	test('no record has a language key outside LOCALES', () => {
+		const known = new Set<string>(LOCALES);
+		const stray = (keys: string[], skip: string[]) => keys.filter((k) => !skip.includes(k) && !known.has(k));
+		for (const r of records) {
+			expect(stray(Object.keys(r.translations), []), `${r.id}: translations`).toEqual([]);
+			for (const e of r.examples) expect(stray(Object.keys(e), ['en']), `${r.id}: ${e.en}`).toEqual([]);
+			for (const s of r.similar) expect(stray(Object.keys(s.note), []), `${r.id}: ${s.word}`).toEqual([]);
+			for (const c of r.cloze) expect(stray(Object.keys(c), ['en', 'options', 'alsoFits']), `${r.id}: ${c.en}`).toEqual([]);
+		}
 	});
 });
 
-describe.each(records.map((r) => [r.id, r] as const))('words.json: %s', (_id, record) => {
-	const w = projectWord(record, 'ru');
+/** The record in one language; fails with a readable message (not at collection time) when the language is missing. */
+function project(record: I18nWord, locale: Locale) {
+	expect(missingLanguages([record]), `${record.id} lacks a language`).not.toHaveProperty(locale);
+	return projectWord(record, locale);
+}
 
+describe.each(records.map((r) => [r.id, r] as const))('words.json: %s', (_id, record) => {
 	test('card blocks are complete', () => {
+		const w = project(record, 'ru');
 		expect(LEVELS).toContain(w.level);
 		expect(POS_LIST).toContain(w.pos);
 		expect(REGISTERS).toContain(w.register);
@@ -73,11 +92,12 @@ describe.each(records.map((r) => [r.id, r] as const))('words.json: %s', (_id, re
 		for (const s of w.similar) {
 			expect(s.note.length).toBeGreaterThan(10);
 			// The card prints «word — note», so the note must not start with the word again.
-			expect(lc(s.note).startsWith(lc(s.word)), `${w.id}: ${s.note}`).toBe(false);
+			expect(startsWithWord(s.note, s.word), `${w.id}: ${s.note}`).toBe(false);
 		}
 	});
 
 	test('cloze sentences: one gap in a known form, three distinct wrong options', () => {
+		const w = project(record, 'ru');
 		expect(w.cloze.length).toBe(5);
 		const allowed = [w.word, ...w.forms].map(lc);
 		for (const c of w.cloze) {
@@ -99,10 +119,12 @@ describe.each(records.map((r) => [r.id, r] as const))('words.json: %s', (_id, re
 	});
 
 	test('forms are plain words that the sentence tokenizer can link', () => {
+		const w = project(record, 'ru');
 		for (const f of [w.word, ...w.forms]) expect(f, f).toMatch(/^[A-Za-z]+(?:'[A-Za-z]+)?$/);
 	});
 
 	test('cloze sentences do not repeat the card examples', () => {
+		const w = project(record, 'ru');
 		const examples = w.examples.map((e) => lc(e.en));
 		for (const c of w.cloze) {
 			const { before, answer, after } = parseCloze(c.en);
@@ -111,9 +133,8 @@ describe.each(records.map((r) => [r.id, r] as const))('words.json: %s', (_id, re
 	});
 });
 
-// The rules of data/README.md for every language the record has.
-describe.each(records.flatMap((r) => LOCALES.filter((l) => r.translations[l]).map((l) => [r.id, l, r] as const)))('words.json: %s in %s', (_id, locale, record) => {
-	const w = projectWord(record, locale);
+// The rules of data/README.md for every language of the app. Russian keeps the words.json rules: no cap, no script check.
+describe.each(records.flatMap((r) => LOCALES.map((l) => [r.id, l, r] as const)))('words.json: %s in %s', (_id, locale, record) => {
 	const script = (text: string) => {
 		if (locale === 'ru') return;
 		expect(text, text).not.toMatch(CYRILLIC);
@@ -122,8 +143,9 @@ describe.each(records.flatMap((r) => LOCALES.filter((l) => r.translations[l]).ma
 	};
 
 	test('translations: 1-4 distinct texts, integer shares over 0 that sum to 100, largest first', () => {
+		const w = project(record, locale);
 		expect(w.translations.length).toBeGreaterThanOrEqual(1);
-		expect(w.translations.length).toBeLessThanOrEqual(4);
+		if (locale !== 'ru') expect(w.translations.length).toBeLessThanOrEqual(4);
 		const texts = w.translations.map((t) => t.text);
 		for (const t of texts) {
 			expect(t.length).toBeGreaterThan(0);
@@ -137,6 +159,7 @@ describe.each(records.flatMap((r) => LOCALES.filter((l) => r.translations[l]).ma
 	});
 
 	test('example and Cloze translations are non-empty without braces', () => {
+		const w = project(record, locale);
 		for (const text of [...w.examples.map((e) => e.text), ...w.cloze.map((c) => c.text)]) {
 			expect(text.length).toBeGreaterThan(0);
 			expect(text).not.toMatch(/[{}]/);
@@ -145,9 +168,10 @@ describe.each(records.flatMap((r) => LOCALES.filter((l) => r.translations[l]).ma
 	});
 
 	test('similar notes are longer than 10 characters and do not start with the word', () => {
+		const w = project(record, locale);
 		for (const s of w.similar) {
 			expect(s.note.length).toBeGreaterThan(10);
-			expect(lc(s.note).startsWith(lc(s.word)), s.note).toBe(false);
+			expect(startsWithWord(s.note, s.word), s.note).toBe(false);
 			script(s.note);
 		}
 	});
