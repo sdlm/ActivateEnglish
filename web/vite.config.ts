@@ -23,29 +23,31 @@ const DICTIONARY = '\0dictionary-source';
  */
 function dictionarySource(mode: string, command: 'build' | 'serve'): Plugin {
 	const file = new URL('../data/words.i18n.json', import.meta.url).pathname;
-	let swapped = false;
+	// Per build: the server and the client bundle each must swap, so one cannot cover for the other.
+	const swapped = new Set<string>();
 	return {
 		name: 'dictionary-source',
 		enforce: 'pre',
 		resolveId(id, importer) {
 			if (mode !== 'data' || id !== './source' || !importer?.endsWith('/lib/content/index.ts')) return;
-			swapped = true;
+			swapped.add(this.environment.name);
 			return DICTIONARY;
 		},
 		transform(code, id) {
 			// The swap above is keyed on this import; if index.ts stops making it, fail instead of serving the mock.
-			if (mode === 'data' && command === 'serve' && id.endsWith('/lib/content/index.ts') && !code.includes("'./source'"))
+			if (mode === 'data' && command === 'serve' && id.endsWith('/lib/content/index.ts') && !/['"]\.\/source['"]/.test(code))
 				this.error('--mode data: lib/content/index.ts no longer imports ./source, the dictionary would be the mock');
 		},
 		buildEnd(error) {
 			// A data build whose bundle never swapped ./source would ship the 30 mock words without a word of warning.
-			if (!error && mode === 'data' && command === 'build' && !swapped)
-				this.error('--mode data: ./source was not replaced by the dictionary, the build would ship the mock words');
+			if (!error && mode === 'data' && command === 'build' && !swapped.has(this.environment.name))
+				this.error(`--mode data: ./source was not replaced by the dictionary in the ${this.environment.name} build, it would ship the mock words`);
 		},
 		load(id, options) {
 			if (id !== DICTIONARY) return;
 			// The hash router has no SSR: the server bundle never shows a word.
 			if (options?.ssr) return 'export const loadDictionary = async () => [];\nexport const dictionaryUrl = () => null;';
+			if (!existsSync(file)) this.error('data/words.i18n.json not found: run assemble in content/');
 			if (command === 'serve') {
 				return [
 					`import raw from ${JSON.stringify(file)};`,
@@ -54,7 +56,6 @@ function dictionarySource(mode: string, command: 'build' | 'serve'): Plugin {
 					'export const dictionaryUrl = () => null;'
 				].join('\n');
 			}
-			if (!existsSync(file)) this.error('data/words.i18n.json not found: run assemble in content/');
 			const built = buildDictionaries(JSON.parse(readFileSync(file, 'utf8')));
 			const urls = LOCALES.map((locale) => {
 				const ref = this.emitFile({ type: 'asset', name: `words.${locale}.br`, source: built[locale] });
@@ -100,9 +101,9 @@ export default defineConfig(({ mode, command }) => ({
 				icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }]
 			},
 			workbox: {
-				globPatterns: ['**/*.{js,css,html,svg,json,webmanifest,br}'],
-				// words.<lang>.<hash>.br is ~1.7 MB; the default 2 MiB cap is too close.
-				maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+				// No `br`: each language's words.<lang>.<hash>.br (~1.7–1.8 MB) goes to the app's own Cache API
+				// bucket (lib/content/dictionary-cache.ts), so the precache holds one language, not all of them.
+				globPatterns: ['**/*.{js,css,html,svg,json,webmanifest}'],
 				// injectRegister: false keeps the plugin from setting these; without them «autoUpdate»
 				// waits until every tab and the installed app are closed.
 				skipWaiting: true,

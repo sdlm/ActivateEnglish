@@ -1,5 +1,6 @@
 import { decompress } from 'brotli/decompress';
 import { m } from '$lib/paraglide/messages';
+import { cachedFetch } from './dictionary-cache';
 import type { Word } from './types';
 
 const RELOADED_KEY = 'vocabroutine:words-reloaded';
@@ -15,7 +16,7 @@ export interface LoadDeps {
 }
 
 const browserDeps: LoadDeps = {
-	fetch: (url) => fetch(url),
+	fetch: (url) => cachedFetch(url),
 	wait: (ms) =>
 		new Promise((resolve) => {
 			const done = () => {

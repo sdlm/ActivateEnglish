@@ -1,6 +1,9 @@
 import { locale } from '$lib/i18n/boot'; // first: the dictionary loads once the language is known
-import { loadDictionary } from './source';
+import { dictionaryUrl, loadDictionary } from './source';
 import type { Word } from './types';
+
+/** Where this page's dictionary file lives; null while the words are bundled. */
+export const dictionaryFile: string | null = dictionaryUrl(locale);
 
 export const words: Word[] = await loadDictionary(locale);
 
