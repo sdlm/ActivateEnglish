@@ -1,6 +1,7 @@
 import { LOCALES, LOCALE_NAMES, detectLocale, savedLanguage, type Locale } from './locale';
 import { setLocale } from '$lib/paraglide/runtime';
 import { m } from '$lib/paraglide/messages';
+import { restoreAppState } from '$lib/state/durable';
 
 /** Mirrors STORAGE_KEY in state/persist.ts, which cannot be imported here: it leads back through content to this module. */
 const STORAGE_KEY = 'vocabroutine:v1';
@@ -60,6 +61,9 @@ const browserDeps: BootDeps = {
 };
 
 /** The language of this page: fixed for its lifetime, a change reloads. */
+// The app: a WebView storage wiped by the OS gets the durable copy back before anything reads it.
+if (typeof document !== 'undefined') await restoreAppState();
+
 export const locale: Locale = typeof document === 'undefined' ? 'ru' : await resolveLocale(browserDeps);
 
 if (typeof document !== 'undefined') {

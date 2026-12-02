@@ -1,5 +1,6 @@
 import { dictionaryUrl } from '$lib/content';
 import { isNative } from '$lib/platform';
+import { mirror as appMirror, type Mirror } from '$lib/state/durable';
 import { prefetchDictionary } from '$lib/content/dictionary-cache';
 import { STORAGE_KEY } from '$lib/state/persist';
 import { app } from '$lib/state/store.svelte';
@@ -19,7 +20,7 @@ export interface SwitchDeps {
 	prefetch(url: string, signal: AbortSignal): Promise<void>;
 	/** Keeps the choice for the next page load. */
 	save(l: Locale): void;
-	reload(): void;
+	reload(): void | Promise<void>;
 }
 
 /**
@@ -50,10 +51,16 @@ export function saveLanguage(next: Locale, storage: BlobStorage): void {
 	}
 }
 
-const browserStorage: BlobStorage = {
+/** localStorage, and the app's durable copy first: a blocked localStorage must not cost the app the choice. */
+const storageFor = (mirror: Mirror | null): BlobStorage => ({
 	read: () => localStorage.getItem(STORAGE_KEY),
-	write: (json) => localStorage.setItem(STORAGE_KEY, json)
-};
+	write: (json) => {
+		mirror?.write(json);
+		localStorage.setItem(STORAGE_KEY, json);
+	}
+});
+
+const browserStorage = storageFor(appMirror);
 
 /**
  * The choice for the next page load. `app` gets it too: the persistence effect re-saves the whole
@@ -65,11 +72,15 @@ export function rememberLanguage(next: Locale, storage: BlobStorage = browserSto
 }
 
 /** In the app every language's dictionary is in the package: nothing to download before the reload. */
-export const switchDepsFor = (native: boolean): SwitchDeps => ({
+export const switchDepsFor = (native: boolean, mirror: Mirror | null = appMirror): SwitchDeps => ({
 	url: native ? () => null : dictionaryUrl,
 	prefetch: (url, signal) => prefetchDictionary(url, signal),
-	save: (l) => rememberLanguage(l),
-	reload: () => location.reload()
+	save: (l) => rememberLanguage(l, storageFor(mirror)),
+	// The durable copy is written before the page goes: the reload must not land on the old language.
+	reload: async () => {
+		await mirror?.flush();
+		location.reload();
+	}
 });
 
 const browserDeps = switchDepsFor(isNative);
@@ -113,5 +124,5 @@ export async function chooseLanguage(next: Locale, deps: SwitchDeps = browserDep
 		current = null;
 	}
 	deps.save(next);
-	deps.reload();
+	await deps.reload();
 }

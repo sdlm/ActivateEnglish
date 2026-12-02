@@ -2,6 +2,7 @@ import { locale } from '$lib/i18n/boot';
 import { newEntry } from '$lib/domain/learning';
 import { bumpActivity, streakInfo } from '$lib/domain/streak';
 import { dayKey } from '$lib/domain/time';
+import { mirror } from './durable';
 import { parseState, STORAGE_KEY } from './persist';
 import type { AppState } from './schema';
 import { makeSeed } from './seed';
@@ -28,6 +29,7 @@ export const reachedAtLaunch: string | null = (() => {
 export function startPersistence(): void {
 	$effect(() => {
 		const json = JSON.stringify(app);
+		mirror?.write(json);
 		try {
 			localStorage.setItem(STORAGE_KEY, json);
 		} catch {

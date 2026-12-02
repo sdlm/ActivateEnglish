@@ -131,7 +131,7 @@ function stubs() {
 			return done.promise;
 		}),
 		save: vi.fn((l: Locale) => log.push(`save ${l}`)),
-		reload: vi.fn(() => log.push('reload'))
+		reload: vi.fn(() => void log.push('reload'))
 	};
 	return { deps, log, calls };
 }
@@ -264,5 +264,31 @@ describe('switchDepsFor(native)', () => {
 		expect(languageSwitch.status).toBe('idle');
 		expect(deps.save).toHaveBeenCalledWith(other);
 		expect(deps.reload).toHaveBeenCalled();
+	});
+});
+
+describe('switchDepsFor reload', () => {
+	afterEach(() => vi.unstubAllGlobals());
+
+	test('waits for the durable copy before the page goes', async () => {
+		const log: string[] = [];
+		vi.stubGlobal('location', { reload: () => log.push('reload') });
+		const mirror = {
+			write: vi.fn(),
+			flush: vi.fn(async () => {
+				await Promise.resolve();
+				log.push('flushed');
+			})
+		};
+		await switchDepsFor(true, mirror).reload();
+		expect(log).toEqual(['flushed', 'reload']);
+	});
+
+	test('the saved language reaches the mirror', () => {
+		const mirror = { write: vi.fn(), flush: vi.fn(async () => {}) };
+		const storage = { getItem: () => JSON.stringify(blob), setItem: vi.fn() };
+		vi.stubGlobal('localStorage', storage);
+		switchDepsFor(true, mirror).save('es');
+		expect(JSON.parse(mirror.write.mock.calls[0][0]).settings.language).toBe('es');
 	});
 });
