@@ -1,6 +1,7 @@
 import { wordById } from '$lib/content';
 import { isLocale } from '$lib/i18n/locale';
-import { defaultSettings, type AppState } from './schema';
+import { DEMO } from './demo';
+import { defaultSettings, emptyState, type AppState } from './schema';
 import type { ClozeSession } from '$lib/domain/cloze-session';
 import type { ForwardSession, ForwardStepKind } from '$lib/domain/forward-session';
 import type { SessionClock } from '$lib/domain/session';
@@ -41,14 +42,18 @@ function isForwardSession(v: unknown): v is ForwardSession {
 
 /**
  * Restore state saved by an earlier run. Missing, unreadable or foreign data
- * yields fresh demo data. Settings are merged over defaults, so new settings
- * added in later versions get their default values.
+ * yields a fresh state: empty, or demo data in a `VITE_DEMO=1` build. Settings are
+ * merged over defaults, so new settings added in later versions get their default values.
  */
-export function parseState(json: string | null, now: number): AppState {
-	if (!json) return makeSeed(now);
+export function parseState(
+	json: string | null,
+	now: number,
+	fresh: (now: number) => AppState = DEMO ? makeSeed : () => emptyState()
+): AppState {
+	if (!json) return fresh(now);
 	try {
 		const raw = JSON.parse(json);
-		if (!isObj(raw) || raw.version !== 1 || !isObj(raw.learning) || !isObj(raw.activity)) return makeSeed(now);
+		if (!isObj(raw) || raw.version !== 1 || !isObj(raw.learning) || !isObj(raw.activity)) return fresh(now);
 		const d = defaultSettings();
 		const s: Record<string, any> = isObj(raw.settings) ? raw.settings : {};
 		const sessions: Record<string, unknown> = isObj(raw.sessions) ? raw.sessions : {};
@@ -76,6 +81,6 @@ export function parseState(json: string | null, now: number): AppState {
 			}
 		};
 	} catch {
-		return makeSeed(now);
+		return fresh(now);
 	}
 }

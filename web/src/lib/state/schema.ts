@@ -63,3 +63,8 @@ export function defaultSettings(): Settings {
 		theme: 'auto'
 	};
 }
+
+/** A first run: no words, no activity, no sessions, default settings without a language. */
+export function emptyState(): AppState {
+	return { version: 1, learning: {}, settings: defaultSettings(), activity: {}, sessions: { forward: null, cloze: null } };
+}

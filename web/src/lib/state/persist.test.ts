@@ -2,19 +2,41 @@ import { describe, expect, test } from 'vitest';
 import { startClozeSession } from '$lib/domain/cloze-session';
 import { startForwardSession } from '$lib/domain/forward-session';
 import { parseState } from './persist';
-import { defaultSettings } from './schema';
+import { defaultSettings, emptyState } from './schema';
 import { makeSeed } from './seed';
 
 const NOW = new Date(2026, 9, 20, 12).getTime();
 
 describe('parseState', () => {
-	test('nothing saved → demo data', () => {
-		expect(parseState(null, NOW)).toEqual(makeSeed(NOW));
+	test('nothing saved, demo build → demo data', () => {
+		expect(parseState(null, NOW, makeSeed)).toEqual(makeSeed(NOW));
 	});
 
-	test('broken JSON or another version → demo data', () => {
-		expect(parseState('{oops', NOW)).toEqual(makeSeed(NOW));
-		expect(parseState(JSON.stringify({ version: 2, learning: {}, activity: {} }), NOW)).toEqual(makeSeed(NOW));
+	test('broken JSON or another version, demo build → demo data', () => {
+		expect(parseState('{oops', NOW, makeSeed)).toEqual(makeSeed(NOW));
+		expect(parseState(JSON.stringify({ version: 2, learning: {}, activity: {} }), NOW, makeSeed)).toEqual(makeSeed(NOW));
+	});
+
+	test('nothing saved, no demo → empty state', () => {
+		expect(parseState(null, NOW, () => emptyState())).toEqual(emptyState());
+	});
+
+	test('broken or foreign JSON, no demo → empty state', () => {
+		expect(parseState('{oops', NOW, () => emptyState())).toEqual(emptyState());
+		expect(parseState(JSON.stringify({ version: 2, learning: {}, activity: {} }), NOW, () => emptyState())).toEqual(emptyState());
+	});
+
+	test('the default fresh state of a build without VITE_DEMO is empty', () => {
+		expect(parseState(null, NOW)).toEqual(emptyState());
+	});
+
+	test('emptyState has no words, no activity, no sessions and no language', () => {
+		const s = emptyState();
+		expect(s.learning).toEqual({});
+		expect(s.activity).toEqual({});
+		expect(s.sessions).toEqual({ forward: null, cloze: null });
+		expect(s.settings).toEqual(defaultSettings());
+		expect(s.settings.language).toBeUndefined();
 	});
 
 	test('round-trips a saved state', () => {
@@ -39,13 +61,13 @@ describe('parseState', () => {
 		expect(state.settings.queue.newPerDay).toBe(3);
 	});
 
-	test('learning: null → demo data', () => {
-		expect(parseState(JSON.stringify({ version: 1, learning: null, activity: {} }), NOW)).toEqual(makeSeed(NOW));
+	test('learning: null → fresh state', () => {
+		expect(parseState(JSON.stringify({ version: 1, learning: null, activity: {} }), NOW)).toEqual(emptyState());
 	});
 
-	test('learning: [] or activity: null → demo data', () => {
-		expect(parseState(JSON.stringify({ version: 1, learning: [], activity: {} }), NOW)).toEqual(makeSeed(NOW));
-		expect(parseState(JSON.stringify({ version: 1, learning: {}, activity: null }), NOW)).toEqual(makeSeed(NOW));
+	test('learning: [] or activity: null → fresh state', () => {
+		expect(parseState(JSON.stringify({ version: 1, learning: [], activity: {} }), NOW)).toEqual(emptyState());
+		expect(parseState(JSON.stringify({ version: 1, learning: {}, activity: null }), NOW)).toEqual(emptyState());
 	});
 
 	test('drops learning entries for unknown words or mismatched ids', () => {

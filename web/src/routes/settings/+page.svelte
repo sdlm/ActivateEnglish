@@ -14,6 +14,7 @@
 	import { LOCALE_NAMES } from '$lib/i18n/locale';
 	import { href } from '$lib/nav';
 	import { m } from '$lib/paraglide/messages';
+	import { DEMO } from '$lib/state/demo';
 	import type { Theme } from '$lib/state/schema';
 	import { app, resetDemo } from '$lib/state/store.svelte';
 	import Group from '$lib/ui/controls/Group.svelte';
@@ -63,9 +64,11 @@
 		<ListRow icon={Languages} label={m.settings_language()} value={LOCALE_NAMES[locale]} href={href('/settings/language')} />
 		<ListRow icon={Coffee} tone="warning" label={m.settings_support()} href="https://buymeacoffee.com/vocabroutine" external />
 	</Group>
-	<Group label={m.settings_group_prototype()}>
-		<button type="button" class="danger" onclick={reset}>{m.settings_reset()}</button>
-	</Group>
+	{#if DEMO}
+		<Group label={m.settings_group_prototype()}>
+			<button type="button" class="danger" onclick={reset}>{m.settings_reset()}</button>
+		</Group>
+	{/if}
 	<p class="version">{m.settings_version({ version: __APP_VERSION__ })}</p>
 </main>
 
