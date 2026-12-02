@@ -10,6 +10,10 @@ const config: CapacitorConfig = {
 		// starts with an empty localStorage for every user (the durable copy would then be all that is left).
 		hostname: 'localhost',
 		androidScheme: 'https'
+	},
+	plugins: {
+		// The launch screen stays until the page has something to show (lib/native/splash.ts), not over an empty WebView.
+		SplashScreen: { launchAutoHide: false, launchFadeOutDuration: 200 }
 	}
 };
 

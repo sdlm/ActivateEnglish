@@ -6,6 +6,7 @@
 	import { cleanDictionaries } from '$lib/content/dictionary-cache';
 	import { locale } from '$lib/i18n/boot';
 	import { applyBarStyle, startNativeShell } from '$lib/native/shell';
+	import { hideSplash } from '$lib/native/splash';
 	import { isNative } from '$lib/platform';
 	import TabBar from '$lib/ui/shell/TabBar.svelte';
 	import { badges, startBadges } from '$lib/badges.svelte';
@@ -51,6 +52,7 @@
 	onMount(async () => {
 		// With --mode data the layout mounts only once the dictionary has loaded.
 		document.getElementById('boot')?.remove();
+		hideSplash();
 		// The app has no Cache API copies to clean and no service worker: its files are in the package.
 		if (isNative) return;
 		if (dictionaryFile) {

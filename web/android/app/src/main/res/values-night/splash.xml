@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The launch screen background: the page's own (the bg token in app.css), so the first screen does not flash. -->
+    <color name="splash_background">#000000</color>
+</resources>

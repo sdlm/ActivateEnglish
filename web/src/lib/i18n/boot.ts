@@ -1,6 +1,7 @@
 import { LOCALES, LOCALE_NAMES, detectLocale, savedLanguage, type Locale } from './locale';
 import { setLocale } from '$lib/paraglide/runtime';
 import { m } from '$lib/paraglide/messages';
+import { hideSplash } from '$lib/native/splash';
 import { restoreAppState } from '$lib/state/durable';
 
 /** Mirrors STORAGE_KEY in state/persist.ts, which cannot be imported here: it leads back through content to this module. */
@@ -34,6 +35,7 @@ const ICON =
 function chooseInPage(): Promise<Locale> {
 	const boot = document.getElementById('boot');
 	if (!boot) return Promise.resolve('ru');
+	hideSplash();
 	return new Promise((resolve) => {
 		boot.className = 'lang-choice';
 		boot.innerHTML = ICON;
@@ -62,7 +64,11 @@ const browserDeps: BootDeps = {
 
 /** The language of this page: fixed for its lifetime, a change reloads. */
 // The app: a WebView storage wiped by the OS gets the durable copy back before anything reads it.
-if (typeof document !== 'undefined') await restoreAppState();
+if (typeof document !== 'undefined') {
+	// Never stuck behind the launch screen, whatever happens on the way to the first screen.
+	setTimeout(hideSplash, 5000);
+	await restoreAppState();
+}
 
 export const locale: Locale = typeof document === 'undefined' ? 'ru' : await resolveLocale(browserDeps);
 
