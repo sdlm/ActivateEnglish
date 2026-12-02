@@ -104,6 +104,8 @@ export default defineConfig(({ mode, command }) => ({
 				// No `br`: each language's words.<lang>.<hash>.br (~1.7–1.8 MB) goes to the app's own Cache API
 				// bucket (lib/content/dictionary-cache.ts), so the precache holds one language, not all of them.
 				globPatterns: ['**/*.{js,css,html,svg,json,webmanifest}'],
+				// The privacy policy is a page for the stores, not part of the app: it is not kept offline.
+				globIgnores: ['**/privacy.html'],
 				// injectRegister: false keeps the plugin from setting these; without them «autoUpdate»
 				// waits until every tab and the installed app are closed.
 				skipWaiting: true,

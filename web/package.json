@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
-    "build:android": "BASE_PATH= vite build --mode data && cap sync android",
+    "build:android": "BASE_PATH= vite build --mode data && rm -f build/privacy.html && cap sync android",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
     "check": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy globalVariable baseLocale --silent && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
