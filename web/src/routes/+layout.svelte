@@ -5,6 +5,7 @@
 	import { dictionaryFile } from '$lib/content';
 	import { cleanDictionaries } from '$lib/content/dictionary-cache';
 	import { locale } from '$lib/i18n/boot';
+	import { applyBarStyle, startNativeShell } from '$lib/native/shell';
 	import { isNative } from '$lib/platform';
 	import TabBar from '$lib/ui/shell/TabBar.svelte';
 	import { badges, startBadges } from '$lib/badges.svelte';
@@ -40,7 +41,12 @@
 		if (match[1] !== 'add') leaveAddTab();
 	});
 
-	$effect(() => applyTheme(app.settings.theme));
+	$effect(() => {
+		applyTheme(app.settings.theme);
+		if (isNative) applyBarStyle(app.settings.theme);
+	});
+
+	if (isNative) startNativeShell(() => ({ routeId: page.route.id, state: page.state }));
 
 	onMount(async () => {
 		// With --mode data the layout mounts only once the dictionary has loaded.
