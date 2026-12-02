@@ -19,3 +19,10 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Capacitor finds plugins and their methods by reflection (@CapacitorPlugin, @PluginMethod): R8 must not rename
+# or drop them, or the bridge calls never reach native and the page waits forever (a blank screen in release only).
+-keep class com.getcapacitor.** { *; }
+-keep @com.getcapacitor.annotation.CapacitorPlugin public class * { *; }
+-keepclassmembers class * { @com.getcapacitor.PluginMethod public <methods>; }
+-keep class com.capacitorjs.plugins.** { *; }
