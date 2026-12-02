@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VocabRoutine</string>
+    <string name="title_activity_main">VocabRoutine</string>
+    <string name="package_name">app.activateenglish.vocabroutine</string>
+    <string name="custom_url_scheme">app.activateenglish.vocabroutine</string>
+</resources>
