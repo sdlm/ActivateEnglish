@@ -1,5 +1,6 @@
 import { decompress } from 'brotli/decompress';
 import { m } from '$lib/paraglide/messages';
+import { isNative } from '$lib/platform';
 import { cachedFetch, evictDictionary } from './dictionary-cache';
 import type { Word } from './types';
 
@@ -17,7 +18,7 @@ export interface LoadDeps {
 	reloadOnce: (url: string) => void;
 }
 
-const browserDeps: LoadDeps = {
+const webDeps: LoadDeps = {
 	fetch: (url) => cachedFetch(url),
 	discard: (url) => evictDictionary(url),
 	wait: (ms) =>
@@ -45,6 +46,21 @@ const browserDeps: LoadDeps = {
 		location.reload();
 	}
 };
+
+/**
+ * The app reads its dictionaries from the package: no Cache API to keep or drop them in,
+ * and a missing file is not a newer build to reload into.
+ */
+const nativeDeps: LoadDeps = {
+	...webDeps,
+	fetch: (url) => fetch(url),
+	discard: async () => {},
+	reloadOnce: () => {}
+};
+
+export const loadDepsFor = (native: boolean): LoadDeps => (native ? nativeDeps : webDeps);
+
+const browserDeps = loadDepsFor(isNative);
 
 /** Pause before the next attempt: 1, 2, 4, 8, 16, then 30 s. */
 export function retryDelay(attempt: number): number {

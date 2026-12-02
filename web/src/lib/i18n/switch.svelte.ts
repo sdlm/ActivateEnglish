@@ -1,4 +1,5 @@
 import { dictionaryUrl } from '$lib/content';
+import { isNative } from '$lib/platform';
 import { prefetchDictionary } from '$lib/content/dictionary-cache';
 import { STORAGE_KEY } from '$lib/state/persist';
 import { app } from '$lib/state/store.svelte';
@@ -63,12 +64,15 @@ export function rememberLanguage(next: Locale, storage: BlobStorage = browserSto
 	saveLanguage(next, storage);
 }
 
-const browserDeps: SwitchDeps = {
-	url: dictionaryUrl,
+/** In the app every language's dictionary is in the package: nothing to download before the reload. */
+export const switchDepsFor = (native: boolean): SwitchDeps => ({
+	url: native ? () => null : dictionaryUrl,
 	prefetch: (url, signal) => prefetchDictionary(url, signal),
 	save: (l) => rememberLanguage(l),
 	reload: () => location.reload()
-};
+});
+
+const browserDeps = switchDepsFor(isNative);
 
 /** The switch in progress; a newer choice or a cancel aborts it, and an aborted one never saves or reloads. */
 let current: AbortController | null = null;

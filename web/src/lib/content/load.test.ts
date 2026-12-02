@@ -1,6 +1,6 @@
 import { brotliCompressSync } from 'node:zlib';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { decodeWords, loadWords, retryDelay, type LoadDeps } from './load';
+import { decodeWords, loadDepsFor, loadWords, retryDelay, type LoadDeps } from './load';
 
 const WORDS = [{ id: 'go', word: 'go' }, { id: 'идти', word: 'идти' }];
 // A plain Uint8Array copy: `Response` and the DOM types want an ArrayBuffer-backed view, not a Node Buffer.
@@ -119,5 +119,39 @@ describe('loadWords', () => {
 		expect(await loadWords('words.br', f.deps)).toEqual(WORDS);
 		expect(f.retries()).toBe(7);
 		expect(f.waits).toEqual([1000, 2000, 4000, 8000, 16000, 30000, 30000]);
+	});
+});
+
+describe('loadDepsFor(native)', () => {
+	afterEach(() => vi.unstubAllGlobals());
+
+	test('native fetch goes straight to the bundled file, never through the Cache API', async () => {
+		const open = vi.fn();
+		const fetch = vi.fn(async () => new Response('[]'));
+		vi.stubGlobal('caches', { open });
+		vi.stubGlobal('fetch', fetch);
+		await loadDepsFor(true).fetch('words.ru.x.br');
+		expect(fetch).toHaveBeenCalledWith('words.ru.x.br');
+		expect(open).not.toHaveBeenCalled();
+	});
+
+	test('native never reloads the page and never drops a cached file', async () => {
+		const reload = vi.fn();
+		const open = vi.fn();
+		vi.stubGlobal('location', { reload });
+		vi.stubGlobal('sessionStorage', { getItem: () => null, setItem: vi.fn() });
+		vi.stubGlobal('caches', { open });
+		loadDepsFor(true).reloadOnce('words.ru.x.br');
+		await loadDepsFor(true).discard('words.ru.x.br');
+		expect(reload).not.toHaveBeenCalled();
+		expect(open).not.toHaveBeenCalled();
+	});
+
+	test('web reloads once on a missing file (the same stubs, for contrast)', () => {
+		const reload = vi.fn();
+		vi.stubGlobal('location', { reload });
+		vi.stubGlobal('sessionStorage', { getItem: () => null, setItem: vi.fn() });
+		loadDepsFor(false).reloadOnce('words.ru.x.br');
+		expect(reload).toHaveBeenCalledOnce();
 	});
 });

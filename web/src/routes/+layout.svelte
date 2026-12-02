@@ -5,6 +5,7 @@
 	import { dictionaryFile } from '$lib/content';
 	import { cleanDictionaries } from '$lib/content/dictionary-cache';
 	import { locale } from '$lib/i18n/boot';
+	import { isNative } from '$lib/platform';
 	import TabBar from '$lib/ui/shell/TabBar.svelte';
 	import { badges, startBadges } from '$lib/badges.svelte';
 	import { startActivityTracking } from '$lib/state/activity.svelte';
@@ -44,6 +45,8 @@
 	onMount(async () => {
 		// With --mode data the layout mounts only once the dictionary has loaded.
 		document.getElementById('boot')?.remove();
+		// The app has no Cache API copies to clean and no service worker: its files are in the package.
+		if (isNative) return;
 		if (dictionaryFile) {
 			cleanDictionaries(dictionaryFile, locale, Date.now()).catch((e) => console.warn('cleanDictionaries', e));
 		}

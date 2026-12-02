@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { app } from '$lib/state/store.svelte';
 import { locale } from './boot';
-import type { Locale } from './locale';
-import { cancelLanguageSwitch, chooseLanguage, languageSwitch, rememberLanguage, saveLanguage, type SwitchDeps } from './switch.svelte';
+import { LOCALES, type Locale } from './locale';
+import { cancelLanguageSwitch, chooseLanguage, languageSwitch, rememberLanguage, saveLanguage, switchDepsFor, type SwitchDeps } from './switch.svelte';
 
 const blob = {
 	version: 1,
@@ -248,5 +248,21 @@ describe('chooseLanguage', () => {
 		calls[0].done.resolve();
 		await done;
 		expect(deps.reload).not.toHaveBeenCalled();
+	});
+});
+
+describe('switchDepsFor(native)', () => {
+	test('native: url is null for every locale', () => {
+		for (const l of LOCALES) expect(switchDepsFor(true).url(l)).toBeNull();
+	});
+
+	test('native: switching never downloads and never reports offline', async () => {
+		const other = LOCALES.find((l) => l !== locale)!;
+		const deps = { ...switchDepsFor(true), prefetch: vi.fn(), save: vi.fn(), reload: vi.fn() };
+		await chooseLanguage(other, deps);
+		expect(deps.prefetch).not.toHaveBeenCalled();
+		expect(languageSwitch.status).toBe('idle');
+		expect(deps.save).toHaveBeenCalledWith(other);
+		expect(deps.reload).toHaveBeenCalled();
 	});
 });
