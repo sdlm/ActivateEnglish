@@ -62,7 +62,7 @@
 			<Segmented compact label={m.settings_theme()} options={themes} bind:value={app.settings.theme} />
 		</ListRow>
 		<ListRow icon={Languages} label={m.settings_language()} value={LOCALE_NAMES[locale]} href={href('/settings/language')} />
-		<ListRow icon={Coffee} tone="warning" label={m.settings_support()} href="https://buymeacoffee.com/vocabroutine" external />
+		<ListRow icon={Coffee} tone="warning" label={m.settings_support()} href="https://buymeacoffee.com/activateenglish" external />
 	</Group>
 	{#if DEMO}
 		<Group label={m.settings_group_prototype()}>

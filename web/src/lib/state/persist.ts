@@ -9,7 +9,7 @@ import type { LearningEntry } from '$lib/domain/types';
 import { makeSeed } from './seed';
 import { normalizeTemplate } from './template';
 
-export const STORAGE_KEY = 'vocabroutine:v1';
+export const STORAGE_KEY = 'activateenglish:v1';
 
 const isObj = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
 

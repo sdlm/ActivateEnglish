@@ -25,7 +25,7 @@ export function detectLocale(saved: unknown, languages: readonly string[] | unde
 	return null;
 }
 
-/** `settings.language` from the raw `vocabroutine:v1` blob, without `parseState`. */
+/** `settings.language` from the raw `activateenglish:v1` blob, without `parseState`. */
 export function savedLanguage(json: string | null): Locale | null {
 	if (!json) return null;
 	try {

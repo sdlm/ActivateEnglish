@@ -1,9 +1,9 @@
 import { isLocale, type Locale } from '$lib/i18n/locale';
 
 /** The Cache API bucket for dictionary files; the service worker's precache is a different one. */
-export const CACHE_NAME = 'vocabroutine-dictionaries';
+export const CACHE_NAME = 'activateenglish-dictionaries';
 /** localStorage: `Partial<Record<Locale, number>>`, when each language last launched the app. */
-export const USED_KEY = 'vocabroutine:dictionaries';
+export const USED_KEY = 'activateenglish:dictionaries';
 
 const WEEK = 7 * 24 * 3600 * 1000;
 

@@ -5,7 +5,7 @@ import { hideSplash } from '$lib/native/splash';
 import { restoreAppState } from '$lib/state/durable';
 
 /** Mirrors STORAGE_KEY in state/persist.ts, which cannot be imported here: it leads back through content to this module. */
-const STORAGE_KEY = 'vocabroutine:v1';
+const STORAGE_KEY = 'activateenglish:v1';
 
 export interface BootDeps {
 	/** The raw saved app state; may throw where storage is blocked. */

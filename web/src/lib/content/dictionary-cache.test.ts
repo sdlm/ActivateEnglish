@@ -52,7 +52,7 @@ function fakeFetch(respond: () => Response | Promise<Response> = ok) {
 
 describe('dictionaryLocale', () => {
 	test('reads the language out of a built file name, with or without a path', () => {
-		expect(dictionaryLocale('/VocabRoutine/assets/words.hi.Ab3-x_9.br')).toBe('hi');
+		expect(dictionaryLocale('/ActivateEnglish/assets/words.hi.Ab3-x_9.br')).toBe('hi');
 		expect(dictionaryLocale('https://x.dev/a/words.es.H.br')).toBe('es');
 	});
 	test('a language that is not in LOCALES, or not a dictionary at all, is null', () => {
@@ -231,7 +231,7 @@ describe('cleanDictionaries', () => {
 			storage: { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v) }
 		};
 	}
-	const base = 'https://x.dev/VocabRoutine/';
+	const base = 'https://x.dev/ActivateEnglish/';
 	const url = (name: string) => `${base}assets/${name}`;
 
 	test('marks the language as used and removes what went stale', async () => {

@@ -11,7 +11,7 @@
 		<script>
 			// A fixed theme applied before the app boots, so a cold start does not flash the system one. Mirrors applyTheme in lib/theme.ts.
 			try {
-				const theme = JSON.parse(localStorage.getItem('vocabroutine:v1') || 'null')?.settings?.theme;
+				const theme = JSON.parse(localStorage.getItem('activateenglish:v1') || 'null')?.settings?.theme;
 				if (theme === 'light' || theme === 'dark') {
 					document.documentElement.dataset.theme = theme;
 					for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = theme === 'dark' ? '#000000' : '#ffffff';
@@ -109,10 +109,10 @@
 		</style>
 		<meta name="mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
-		<meta name="apple-mobile-web-app-title" content="VocabRoutine" />
+		<meta name="apple-mobile-web-app-title" content="Activate English" />
 		<link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
 		<link rel="icon" href="%sveltekit.assets%/icon.svg" type="image/svg+xml" />
-		<title>VocabRoutine</title>
+		<title>Activate English</title>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="tap">
@@ -132,7 +132,7 @@
 				const known = (v) => typeof v === 'string' && Object.prototype.hasOwnProperty.call(text, v);
 				let locale = null;
 				try {
-					const saved = JSON.parse(localStorage.getItem('vocabroutine:v1') || 'null')?.settings?.language;
+					const saved = JSON.parse(localStorage.getItem('activateenglish:v1') || 'null')?.settings?.language;
 					if (known(saved)) locale = saved;
 				} catch {}
 				try {

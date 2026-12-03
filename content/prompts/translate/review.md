@@ -1,6 +1,6 @@
-# Reviewing card translations for VocabRoutine
+# Reviewing card translations for Activate English
 
-VocabRoutine teaches English words. The English part of every card is already written, and a translator has written the part the learner reads in their own language. You are the second pair of eyes: a native speaker of that language who reads the translations against the English and fixes what is wrong.
+Activate English teaches English words. The English part of every card is already written, and a translator has written the part the learner reads in their own language. You are the second pair of eyes: a native speaker of that language who reads the translations against the English and fixes what is wrong.
 
 Your task names a language code, an input file `NNN.in.json`, the translator's file `NNN.json` and your output file `NNN.reviewed.json`.
 

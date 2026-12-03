@@ -1,6 +1,6 @@
-# Dictionary cards for VocabRoutine
+# Dictionary cards for Activate English
 
-VocabRoutine teaches English words to Russian speakers. Each card shows translations, a definition, examples, collocations and similar words, and trains the word in Cloze exercises: a sentence with a gap that the learner fills by typing or by choosing from four words.
+Activate English teaches English words to Russian speakers. Each card shows translations, a definition, examples, collocations and similar words, and trains the word in Cloze exercises: a sentence with a gap that the learner fills by typing or by choosing from four words.
 
 ## Input and output
 

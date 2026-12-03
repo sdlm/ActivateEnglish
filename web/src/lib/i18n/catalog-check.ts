@@ -7,7 +7,7 @@ export type Catalog = Record<string, unknown>;
 export type Descriptions = Record<string, { where: string; params?: Record<string, string>; maxLength?: number }>;
 
 /** Latin text that stays in Hindi messages. */
-const HINDI_LATIN = ['VocabRoutine', 'Cloze', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const HINDI_LATIN = ['Activate English', 'Cloze', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 /** The Cyrillic block, written as an escape so that this file passes the no-Cyrillic guard. */
 const CYRILLIC = /[\u0400-\u04FF]/;

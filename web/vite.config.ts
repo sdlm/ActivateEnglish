@@ -7,7 +7,7 @@ import { defineConfig } from 'vitest/config';
 import { buildDictionaries } from './src/lib/content/dictionary-build';
 import { LOCALES } from './src/lib/i18n/locale';
 
-/** Path prefix of the site: `/VocabRoutine` on GitHub Pages, empty at the root. Mirrors svelte.config.js. */
+/** Path prefix of the site: `/ActivateEnglish` on GitHub Pages, empty at the root. Mirrors svelte.config.js. */
 const base = process.env.BASE_PATH ?? '';
 
 /** Shown at the bottom of «Настройки»: bump `version` in package.json with every release. */
@@ -90,8 +90,8 @@ export default defineConfig(({ mode, command }) => ({
 			// Registered manually in +layout.svelte: with the hash router there is no SSR to inject it.
 			injectRegister: false,
 			manifest: {
-				name: 'VocabRoutine',
-				short_name: 'VocabRoutine',
+				name: 'Activate English',
+				short_name: 'Activate English',
 				lang: 'ru',
 				start_url: './',
 				scope: './',

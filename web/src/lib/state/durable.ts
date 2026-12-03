@@ -19,7 +19,7 @@ export interface Mirror {
 }
 
 /** Mirrors STORAGE_KEY in state/persist.ts, which cannot be imported here: it leads back through content to i18n/boot. */
-const STORAGE_KEY = 'vocabroutine:v1';
+const STORAGE_KEY = 'activateenglish:v1';
 const DELAY_MS = 500;
 
 /**

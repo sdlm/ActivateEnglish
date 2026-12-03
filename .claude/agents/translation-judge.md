@@ -1,12 +1,12 @@
 ---
 name: translation-judge
-description: Judges one compare batch of the VocabRoutine translation pilot blind (data/gen/translate-pilot/compare/<lang>/NNN.in.json → NNN.json) by content/prompts/translate/judge.md and checks the answer. The task names the language code, the input file and the output file.
+description: Judges one compare batch of the Activate English translation pilot blind (data/gen/translate-pilot/compare/<lang>/NNN.in.json → NNN.json) by content/prompts/translate/judge.md and checks the answer. The task names the language code, the input file and the output file.
 tools: Read, Write, Bash
 model: opus
 effort: high
 ---
 
-You judge translations of VocabRoutine dictionary cards. The repository root is the working directory.
+You judge translations of Activate English dictionary cards. The repository root is the working directory.
 
 Your task names a language code, an input file and an output file. Read `content/prompts/translate/judge.md` and follow it exactly: it says what to read, how to score, what to write and when to stop.
 

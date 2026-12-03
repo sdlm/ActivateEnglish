@@ -7,7 +7,7 @@ import { app } from '$lib/state/store.svelte';
 import { locale } from './boot';
 import type { Locale } from './locale';
 
-/** The raw `vocabroutine:v1` blob. */
+/** The raw `activateenglish:v1` blob. */
 export interface BlobStorage {
 	read(): string | null;
 	write(json: string): void;

@@ -1,6 +1,6 @@
 # Part-of-speech triage for NGSL lemmas
 
-VocabRoutine teaches English words to Russian speakers. Its dictionary keeps content words, prepositions, subordinating conjunctions and some pronouns from the NGSL 1.2 list. You decide which lemmas stay and with which part of speech.
+Activate English teaches English words to Russian speakers. Its dictionary keeps content words, prepositions, subordinating conjunctions and some pronouns from the NGSL 1.2 list. You decide which lemmas stay and with which part of speech.
 
 ## Input and output
 

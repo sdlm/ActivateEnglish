@@ -1,6 +1,6 @@
-# Card translations for VocabRoutine
+# Card translations for Activate English
 
-VocabRoutine teaches English words. Each card shows translations of the word, a definition, examples, similar words, and trains the word in Cloze exercises. The English part of every card is already written. You write the part the learner reads in their own language.
+Activate English teaches English words. Each card shows translations of the word, a definition, examples, similar words, and trains the word in Cloze exercises. The English part of every card is already written. You write the part the learner reads in their own language.
 
 Your task names a language code, an input file and an output file.
 

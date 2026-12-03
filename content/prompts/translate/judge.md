@@ -1,6 +1,6 @@
-# Judging card translations for VocabRoutine
+# Judging card translations for Activate English
 
-VocabRoutine teaches English words. Each card has an English part and a part the learner reads in their own language: translations of the word, translations of the example and Cloze sentences, and notes on similar words. Several translators have written that part for the same cards. You compare their versions as a demanding native speaker of the language and score each one.
+Activate English teaches English words. Each card has an English part and a part the learner reads in their own language: translations of the word, translations of the example and Cloze sentences, and notes on similar words. Several translators have written that part for the same cards. You compare their versions as a demanding native speaker of the language and score each one.
 
 Your task names a language code, an input file `NNN.in.json` and an output file `NNN.json`.
 

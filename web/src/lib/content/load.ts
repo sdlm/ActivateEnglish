@@ -4,7 +4,7 @@ import { isNative } from '$lib/platform';
 import { cachedFetch, evictDictionary } from './dictionary-cache';
 import type { Word } from './types';
 
-const RELOADED_KEY = 'vocabroutine:words-reloaded';
+const RELOADED_KEY = 'activateenglish:words-reloaded';
 
 export interface LoadDeps {
 	fetch: (url: string) => Promise<Response>;

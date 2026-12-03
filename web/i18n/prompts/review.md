@@ -1,6 +1,6 @@
-# Reviewing interface translations for VocabRoutine
+# Reviewing interface translations for Activate English
 
-VocabRoutine teaches English words to speakers of other languages. The Russian message catalog is the source, and a translator has written the interface for one more language. You are the second pair of eyes: a native speaker of that language who is learning English with this app, reads every screen text and fixes what is wrong.
+Activate English teaches English words to speakers of other languages. The Russian message catalog is the source, and a translator has written the interface for one more language. You are the second pair of eyes: a native speaker of that language who is learning English with this app, reads every screen text and fixes what is wrong.
 
 Your task names a language code and a mode: `glossary` (the translator's terms) or `catalog` (the translator's messages). It may also name keys; then review those keys only. The repository root is the working directory.
 
@@ -17,7 +17,7 @@ Your inputs are the same as the translator's: `web/messages/ru.json`, `web/i18n/
 - **Plural messages.** Each plural message has exactly the `match` keys of the language's categories (table in `translate.md`); every variant is a correct sentence for its category: the noun agrees with the number, `many` in Spanish and Portuguese is the `de`-form; `declarations` and `selectors` are untouched (identical to Russian, except that `countPluralExact` may be removed from both). A plain-string plural where the language has several categories is wrong even if the number happens to read well.
 - **Placeholders.** Every placeholder of the Russian text is present, spelled exactly, not translated, not inflected; no value is written out by the translator; the slot placeholders (`{number}`, `{words}`, `{answer}`) appear exactly once in each variant; the sentence is grammatical with whatever the app puts there (a number, a bold word, a list, a ready date or interval as `descriptions.json` says).
 - **Length.** `maxLength` is hard. The validator checks it, but also look at the texts that sit right at the limit: a text cut by a shorter synonym that changed the meaning.
-- **Script rules.** Hindi: Devanagari only, Latin only for `VocabRoutine`, `Cloze`, `A1`–`C2`; units and loanwords in Devanagari. No Cyrillic in any language. No English words where the language has its own.
+- **Script rules.** Hindi: Devanagari only, Latin only for `Activate English`, `Cloze`, `A1`–`C2`; units and loanwords in Devanagari. No Cyrillic in any language. No English words where the language has its own.
 - **Untranslated and invented.** A Russian text left as it is; a text that has no counterpart on its screen; emoji and symbols (`🔥`, `✓`, `→`, `≡`) lost or moved to a wrong place; ASCII punctuation or quotes where the language uses its own.
 - **Consistency.** The same thing is called the same everywhere: the streak, the queue, a card block, a session button.
 

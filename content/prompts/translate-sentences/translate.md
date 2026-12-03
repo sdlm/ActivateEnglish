@@ -1,6 +1,6 @@
-# Sentence translations for VocabRoutine
+# Sentence translations for Activate English
 
-VocabRoutine teaches English words. Each card shows translations of the word, a definition, examples, similar words, and trains the word in Cloze exercises. The English part of every card is already written, and so are the card's translations of the word. You write one part of the section the learner reads in their own language: the translations of the example sentences and of the Cloze sentences. Translations of the word and notes on similar words are done by someone else.
+Activate English teaches English words. Each card shows translations of the word, a definition, examples, similar words, and trains the word in Cloze exercises. The English part of every card is already written, and so are the card's translations of the word. You write one part of the section the learner reads in their own language: the translations of the example sentences and of the Cloze sentences. Translations of the word and notes on similar words are done by someone else.
 
 Your task names a language code, an input file and an output file, and may list files with additions to these rules.
 

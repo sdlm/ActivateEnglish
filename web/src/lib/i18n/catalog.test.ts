@@ -104,7 +104,7 @@ describe('checkCatalog', () => {
 	});
 
 	test('Latin text in Hindi, except the allowed words and placeholders', () => {
-		expect(checkCatalog({ x: 'Да {count}' }, { x: 'VocabRoutine Cloze A1 B2 C1 {count} हाँ' }, 'hi')).toEqual([]);
+		expect(checkCatalog({ x: 'Да {count}' }, { x: 'Activate English Cloze A1 B2 C1 {count} हाँ' }, 'hi')).toEqual([]);
 		expect(checkCatalog({ x: 'Да' }, { x: 'हाँ OK' }, 'hi')).toEqual(['x: Latin text in Hindi']);
 		expect(checkCatalog({ x: 'Да' }, { x: 'हाँ Clozed' }, 'hi')).toEqual(['x: Latin text in Hindi']);
 	});

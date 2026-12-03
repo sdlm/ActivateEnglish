@@ -3,7 +3,7 @@ import { createMirror, restoreFromDurable, type DurableStore } from './durable';
 import { parseState } from './persist';
 import { emptyState } from './schema';
 
-const KEY = 'vocabroutine:v1';
+const KEY = 'activateenglish:v1';
 
 /** Preferences on a Map; `set` resolves on the next tick, like the bridge. */
 function fakeDurable(initial: Record<string, string> = {}) {

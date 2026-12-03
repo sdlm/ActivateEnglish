@@ -2,8 +2,8 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
 	// Never change after the first upload to a store: another id is another app.
-	appId: 'app.activateenglish.vocabroutine',
-	appName: 'VocabRoutine',
+	appId: 'app.activateenglish',
+	appName: 'Activate English',
 	webDir: 'build',
 	server: {
 		// NEVER CHANGE hostname or the schemes: they are the WebView's origin, and a new origin

@@ -18,10 +18,10 @@ def keystore = new Properties()
 if (keystoreFile.exists()) keystoreFile.withInputStream { keystore.load(it) }
 
 android {
-    namespace = "app.activateenglish.vocabroutine"
+    namespace = "app.activateenglish"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "app.activateenglish.vocabroutine"
+        applicationId "app.activateenglish"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode vMajor * 10000 + vMinor * 100 + vPatch
         versionName webVersion

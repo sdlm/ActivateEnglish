@@ -1,6 +1,6 @@
-# Interface translations for VocabRoutine
+# Interface translations for Activate English
 
-VocabRoutine teaches English words to speakers of other languages. The interface texts (buttons, titles, hints, settings, statistics, plural phrases) live in one message catalog. The Russian catalog is the source: you write the same interface for one more language.
+Activate English teaches English words to speakers of other languages. The interface texts (buttons, titles, hints, settings, statistics, plural phrases) live in one message catalog. The Russian catalog is the source: you write the same interface for one more language.
 
 Your task names a language code and a mode: `glossary` (the terms) or `catalog` (the messages). The repository root is the working directory.
 
@@ -22,7 +22,7 @@ The reader is a native speaker of your language who is learning English with thi
 
 ## What stays as it is
 
-- `VocabRoutine`, the exercise name `Cloze`, the level codes `A1`–`C2`, the part-of-speech abbreviations `n.`, `v.`, `adj.`, `adv.`, and `SRS`: write them exactly like that, in Latin script, in every language (Hindi too).
+- `Activate English`, the exercise name `Cloze`, the level codes `A1`–`C2`, the part-of-speech abbreviations `n.`, `v.`, `adj.`, `adv.`, and `SRS`: write them exactly like that, in Latin script, in every language (Hindi too).
 - Placeholders: `{count}`, `{word}`, `{interval}` and every other `{name}`: letter for letter, never translated, never inflected, never with a space inside the braces. No other `{` or `}` anywhere in your texts.
 - Symbols and emoji of the Russian text (`🔥`, `✓`, `≡`, `→`, `›`, `·`, `…`, `⚙︎`) stay as they are, in the same place in the sentence unless your grammar needs them elsewhere.
 - Do not add texts, do not drop texts, do not merge or split messages.
@@ -146,7 +146,7 @@ Whatever you choose, every variant of the message uses the same placeholders as 
 
 ## Hindi: Devanagari only
 
-Every Hindi text is in Devanagari. Latin script is allowed only for `VocabRoutine`, `Cloze`, `A1`, `A2`, `B1`, `B2`, `C1`, `C2` and placeholders. English loanwords are written in Devanagari (`बेडरूम`, `फ़ोन`); no `OK`, `min`, `AM`, `PM`, `h`, `x` or other Latin abbreviation; units are words (`मिनट`, `घंटे`, `दिन`). The validator rejects any other Latin letter.
+Every Hindi text is in Devanagari. Latin script is allowed only for `Activate English`, `Cloze`, `A1`, `A2`, `B1`, `B2`, `C1`, `C2` and placeholders. English loanwords are written in Devanagari (`बेडरूम`, `फ़ोन`); no `OK`, `min`, `AM`, `PM`, `h`, `x` or other Latin abbreviation; units are words (`मिनट`, `घंटे`, `दिन`). The validator rejects any other Latin letter.
 
 ## Rules for every language
 

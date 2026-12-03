@@ -1,4 +1,4 @@
-package app.activateenglish.vocabroutine;
+package app.activateenglish;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
