@@ -380,16 +380,16 @@ uv run --project content content assemble
 Как переводится весь словарь (спека `docs/superpowers/specs/2026-11-22-translation-rollout-design.md`).
 
 - **Половины частотности.** Граница зашита в `split/halves.py`: `HIGH_MAX_RANK = 1435`, то есть первые 1367 из 2733 слов. Она не пересчитывается при запуске: слово не переходит в другую половину между попытками. Если словарь заметно изменится, границу пересчитывают вручную.
-- **Словарная часть.** Промпт как в прогоне пилота `sonnet-medium-d3`: `translate.md` и в задании `Variants: content/prompts/translate-dict/variants/d3-contrast.md`. Effort medium. Пачка `high` идёт в `dict-translator` как есть (Sonnet), пачка `low` — в `dict-translator` с `model: "opus"` в вызове Agent. Половина пачки берётся из `halves.json`. D3 на Opus пилотом не проверялся.
+- **Словарная часть.** `translate.md` и в задании `Variants: content/prompts/translate-dict/variants/d8-contrast-rules.md` (D8 — D3 в виде правил, без notes.md; строка D8 в `prompts/translate-dict/variants/NOTES.md`). Effort medium. Пачка `high` идёт в `dict-translator` как есть (Sonnet), пачка `low` — в `dict-translator` с `model: "opus"` в вызове Agent. Половина пачки берётся из `halves.json`. D3 не берётся: на Opus его останавливали safeguards. D8 проверен пилотом только на Opus (`r6`, hi); на Sonnet он идёт без пилота, с `es` на обеих половинах. Исключение: в `hi` пачка `low` 005 (20 слов) сделана на D3, остальные 663 слова `low` — на D8; половину `high` дал старый конвейер.
 - **Предложения.** Выбраны пилотом предложений (раунды `r1`, `r2`, таблица в `prompts/translate-sentences/variants/NOTES.md`): `translate.md` и в задании `Variants: content/prompts/translate-sentences/variants/s5-native-first.md`. Effort medium. Обе половины, `high` и `low`, идут в `sentence-translator` с `model: "opus"` в вызове Agent: Sonnet с той же добавкой отставал от эталона на обеих половинах. `--half` можно не передавать, пачки всё равно не смешивают половины.
 - **Порядок.** Словарная часть `hi`, пилот предложений, предложения `hi`, затем `es`, затем `id`, `pt`, `vi`, `tr`. Остановки с отчётом и ожиданием решения человека: после словарной части `hi`, после каждого раунда пилота предложений, после предложений `hi`, после `es`.
 - **Застрявшие слова** (`stuck.md`) не держат язык: язык закрывается, а слова добиваются в конце, способом, согласованным с человеком.
 
 ```bash
 uv run --project content content split-batches --part dict --lang hi --half high --limit 8
-# до 8 dict-translator параллельно, Variants: d3-contrast.md
+# до 8 dict-translator параллельно, Variants: d8-contrast-rules.md
 uv run --project content content split-batches --part dict --lang hi --half low --limit 8
-# до 8 dict-translator с model: "opus"
+# до 8 dict-translator с model: "opus", Variants: d8-contrast-rules.md
 uv run --project content content split-validate --part dict --lang hi
 uv run --project content content split-batches --part sentences --lang hi --limit 8
 # до 8 sentence-translator с model: "opus", Variants: s5-native-first.md
