@@ -278,14 +278,15 @@ describe('switchDepsFor reload', () => {
 			flush: vi.fn(async () => {
 				await Promise.resolve();
 				log.push('flushed');
-			})
+			}),
+			clear: vi.fn(async () => {})
 		};
 		await switchDepsFor(true, mirror).reload();
 		expect(log).toEqual(['flushed', 'reload']);
 	});
 
 	test('the saved language reaches the mirror', () => {
-		const mirror = { write: vi.fn(), flush: vi.fn(async () => {}) };
+		const mirror = { write: vi.fn(), flush: vi.fn(async () => {}), clear: vi.fn(async () => {}) };
 		const storage = { getItem: () => JSON.stringify(blob), setItem: vi.fn() };
 		vi.stubGlobal('localStorage', storage);
 		switchDepsFor(true, mirror).save('es');

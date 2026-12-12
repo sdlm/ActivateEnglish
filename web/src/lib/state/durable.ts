@@ -9,6 +9,7 @@ import { isNative } from '$lib/platform';
 export interface DurableStore {
 	get(key: string): Promise<string | null>;
 	set(key: string, value: string): Promise<void>;
+	remove(key: string): Promise<void>;
 }
 
 export interface Mirror {
@@ -16,6 +17,8 @@ export interface Mirror {
 	write(json: string): void;
 	/** Stores the pending value now; resolves once it is stored, or failed to be. */
 	flush(): Promise<void>;
+	/** Drops the pending value and removes the stored copy, after a store already on its way; never throws. */
+	clear(): Promise<void>;
 }
 
 /** Mirrors STORAGE_KEY in state/persist.ts, which cannot be imported here: it leads back through content to i18n/boot. */
@@ -47,6 +50,7 @@ export async function restoreFromDurable(
 export function createMirror(durable: DurableStore, key: string, delayMs: number): Mirror {
 	let pending: string | null = null;
 	let timer: ReturnType<typeof setTimeout> | undefined;
+	let storing: Promise<void> = Promise.resolve();
 
 	async function flush(): Promise<void> {
 		clearTimeout(timer);
@@ -54,10 +58,19 @@ export function createMirror(durable: DurableStore, key: string, delayMs: number
 		if (pending === null) return;
 		const value = pending;
 		pending = null;
+		storing = durable.set(key, value).catch((e) => console.warn('mirror', e));
+		await storing;
+	}
+
+	async function clear(): Promise<void> {
+		clearTimeout(timer);
+		timer = undefined;
+		pending = null;
+		await storing;
 		try {
-			await durable.set(key, value);
+			await durable.remove(key);
 		} catch (e) {
-			console.warn('mirror', e);
+			console.warn('mirror clear', e);
 		}
 	}
 
@@ -67,13 +80,15 @@ export function createMirror(durable: DurableStore, key: string, delayMs: number
 			clearTimeout(timer);
 			timer = setTimeout(() => void flush(), delayMs);
 		},
-		flush
+		flush,
+		clear
 	};
 }
 
 export const preferencesStore: DurableStore = {
 	get: async (key) => (await Preferences.get({ key })).value,
-	set: (key, value) => Preferences.set({ key, value })
+	set: (key, value) => Preferences.set({ key, value }),
+	remove: (key) => Preferences.remove({ key })
 };
 
 /** Puts the durable copy back where the WebView storage lost it. Call once, before the state is first read. */

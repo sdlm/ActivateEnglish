@@ -393,8 +393,8 @@
 		"where": "Settings row that opens the donation page in a new tab.",
 		"maxLength": 23
 	},
-	"settings_group_prototype": {
-		"where": "Group heading on the settings screen for the demo-data reset."
+	"settings_group_data": {
+		"where": "Group heading on the settings screen above the button that erases all data (or, in the tester build, resets the demo data)."
 	},
 	"settings_reset": {
 		"where": "Button that erases progress and settings and re-seeds the demo data.",
@@ -402,6 +402,13 @@
 	},
 	"settings_reset_confirm": {
 		"where": "Confirmation dialog text before the demo data is reset."
+	},
+	"settings_wipe": {
+		"where": "Button that erases all words, progress and settings, the interface language included, and restarts the app on the language chooser.",
+		"maxLength": 22
+	},
+	"settings_wipe_confirm": {
+		"where": "Confirmation dialog text before all data is erased; says the action cannot be undone."
 	},
 	"settings_version": {
 		"where": "Line at the bottom of the settings screen with the app version.",

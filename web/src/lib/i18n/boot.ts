@@ -1,4 +1,4 @@
-import { LOCALES, LOCALE_NAMES, detectLocale, savedLanguage, type Locale } from './locale';
+import { CHOOSE_LANGUAGE_KEY, LOCALES, LOCALE_NAMES, detectLocale, savedLanguage, type Locale } from './locale';
 import { setLocale } from '$lib/paraglide/runtime';
 import { m } from '$lib/paraglide/messages';
 import { hideSplash } from '$lib/native/splash';
@@ -11,12 +11,21 @@ export interface BootDeps {
 	/** The raw saved app state; may throw where storage is blocked. */
 	read(): string | null;
 	languages: readonly string[] | undefined;
+	/** The user wiped their data: ask, whatever is saved or the browser says. May throw where storage is blocked. */
+	mustChoose(): boolean;
 	/** Asks the user: nothing was saved and the browser language is not one of ours. */
 	choose(): Promise<Locale>;
 }
 
-/** Saved language, else the browser's, else the user's pick. */
+/** The user's pick after a wipe, else the saved language, else the browser's, else the user's pick. */
 export async function resolveLocale(deps: BootDeps): Promise<Locale> {
+	let mustChoose = false;
+	try {
+		mustChoose = deps.mustChoose();
+	} catch {
+		// Private mode: no wipe to remember.
+	}
+	if (mustChoose) return deps.choose();
 	let json: string | null = null;
 	try {
 		json = deps.read();
@@ -59,7 +68,17 @@ const browserDeps: BootDeps = {
 	get languages() {
 		return navigator.languages;
 	},
-	choose: chooseInPage
+	mustChoose: () => localStorage.getItem(CHOOSE_LANGUAGE_KEY) !== null,
+	// The pick is saved with the state (store.svelte.ts): a launch after this one need not ask again.
+	choose: async () => {
+		const picked = await chooseInPage();
+		try {
+			localStorage.removeItem(CHOOSE_LANGUAGE_KEY);
+		} catch {
+			// Blocked storage held no mark either.
+		}
+		return picked;
+	}
 };
 
 /** The language of this page: fixed for its lifetime, a change reloads. */

@@ -16,7 +16,7 @@
 	import { m } from '$lib/paraglide/messages';
 	import { DEMO } from '$lib/state/demo';
 	import type { Theme } from '$lib/state/schema';
-	import { app, resetDemo } from '$lib/state/store.svelte';
+	import { app, resetDemo, wipeData } from '$lib/state/store.svelte';
 	import Group from '$lib/ui/controls/Group.svelte';
 	import ListRow from '$lib/ui/controls/ListRow.svelte';
 	import Segmented from '$lib/ui/controls/Segmented.svelte';
@@ -32,7 +32,9 @@
 	];
 
 	function reset() {
-		if (confirm(m.settings_reset_confirm())) resetDemo();
+		if (DEMO) {
+			if (confirm(m.settings_reset_confirm())) resetDemo();
+		} else if (confirm(m.settings_wipe_confirm())) void wipeData();
 	}
 </script>
 
@@ -64,11 +66,9 @@
 		<ListRow icon={Languages} label={m.settings_language()} value={LOCALE_NAMES[locale]} href={href('/settings/language')} />
 		<ListRow icon={Coffee} tone="warning" label={m.settings_support()} href="https://buymeacoffee.com/activateenglish" external />
 	</Group>
-	{#if DEMO}
-		<Group label={m.settings_group_prototype()}>
-			<button type="button" class="danger" onclick={reset}>{m.settings_reset()}</button>
-		</Group>
-	{/if}
+	<Group label={m.settings_group_data()}>
+		<button type="button" class="danger" onclick={reset}>{DEMO ? m.settings_reset() : m.settings_wipe()}</button>
+	</Group>
 	<p class="version">{m.settings_version({ version: __APP_VERSION__ })}</p>
 </main>
 

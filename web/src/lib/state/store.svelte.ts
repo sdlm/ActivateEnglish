@@ -1,8 +1,9 @@
 import { locale } from '$lib/i18n/boot';
+import { CHOOSE_LANGUAGE_KEY } from '$lib/i18n/locale';
 import { newEntry } from '$lib/domain/learning';
 import { bumpActivity, streakInfo } from '$lib/domain/streak';
 import { dayKey } from '$lib/domain/time';
-import { mirror } from './durable';
+import { mirror, type Mirror } from './durable';
 import { parseState, STORAGE_KEY } from './persist';
 import type { AppState } from './schema';
 import { makeSeed } from './seed';
@@ -25,10 +26,14 @@ export const reachedAtLaunch: string | null = (() => {
 	return streakInfo(app.activity, app.settings.dailyGoal, day).goalReachedToday ? day : null;
 })();
 
+/** Set by wipeData: from then on nothing is saved, so the page cannot write the old state back before it reloads. */
+let wiped = false;
+
 /** Persist every change. Called once from the root layout. */
 export function startPersistence(): void {
 	$effect(() => {
 		const json = JSON.stringify(app);
+		if (wiped) return;
 		mirror?.write(json);
 		try {
 			localStorage.setItem(STORAGE_KEY, json);
@@ -84,3 +89,30 @@ export function resetDemo(): void {
 	app.settings.language = locale;
 	lastToggle = { wordId: '', at: 0 };
 }
+
+export interface WipeDeps {
+	local: Pick<Storage, 'removeItem' | 'setItem'>;
+	/** The app's durable copy; null on the site. */
+	mirror: Mirror | null;
+	reload(): void;
+}
+
+// Without the hash: a first run starts on the start screen, not in «Настройки».
+const browserWipe = (): WipeDeps => ({ local: localStorage, mirror, reload: () => location.replace(location.pathname) });
+
+/**
+ * «Очистить все данные»: words, progress, settings and the language are gone, here and in the app's durable copy;
+ * the reload opens on the language chooser, as a first run would, but asks whatever the browser language.
+ */
+export async function wipeData(deps: WipeDeps = browserWipe()): Promise<void> {
+	wiped = true;
+	try {
+		deps.local.removeItem(STORAGE_KEY);
+		deps.local.setItem(CHOOSE_LANGUAGE_KEY, '1');
+	} catch {
+		// Blocked storage held nothing to wipe.
+	}
+	await deps.mirror?.clear();
+	deps.reload();
+}
+

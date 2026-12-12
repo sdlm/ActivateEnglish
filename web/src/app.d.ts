@@ -2,7 +2,7 @@
 
 declare global {
 	interface ImportMetaEnv {
-		/** `1` builds the tester version: demo data on a first run and the reset button (lib/state/demo.ts). */
+		/** `1` builds the tester version: demo data on a first run, and the data button re-seeds it (lib/state/demo.ts). */
 		readonly VITE_DEMO?: string;
 	}
 

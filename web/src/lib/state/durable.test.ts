@@ -14,6 +14,10 @@ function fakeDurable(initial: Record<string, string> = {}) {
 		set: vi.fn(async (key: string, value: string) => {
 			await Promise.resolve();
 			data.set(key, value);
+		}),
+		remove: vi.fn(async (key: string) => {
+			await Promise.resolve();
+			data.delete(key);
 		})
 	} satisfies DurableStore & { data: Map<string, string> };
 }
@@ -51,7 +55,7 @@ describe('restoreFromDurable', () => {
 	});
 
 	test('a durable store that throws: false, no throw', async () => {
-		const durable: DurableStore = { get: () => Promise.reject(new Error('no bridge')), set: async () => {} };
+		const durable: DurableStore = { get: () => Promise.reject(new Error('no bridge')), set: async () => {}, remove: async () => {} };
 		expect(await restoreFromDurable(fakeLocal(), durable, KEY)).toBe(false);
 	});
 
@@ -97,9 +101,35 @@ describe('createMirror', () => {
 	});
 
 	test('a set that rejects: flush still resolves', async () => {
-		const durable: DurableStore = { get: async () => null, set: () => Promise.reject(new Error('full')) };
+		const durable: DurableStore = { get: async () => null, set: () => Promise.reject(new Error('full')), remove: async () => {} };
 		const mirror = createMirror(durable, KEY, 500);
 		mirror.write('x');
 		await expect(mirror.flush()).resolves.toBeUndefined();
+	});
+
+	test('clear drops the pending value and removes the durable copy', async () => {
+		const durable = fakeDurable({ [KEY]: 'old' });
+		const mirror = createMirror(durable, KEY, 500);
+		mirror.write('x');
+		await mirror.clear();
+		await vi.advanceTimersByTimeAsync(1000);
+		await mirror.flush();
+		expect(durable.set).not.toHaveBeenCalled();
+		expect(durable.data.has(KEY)).toBe(false);
+	});
+
+	test('clear waits for a set already on its way: the copy it lands is removed', async () => {
+		const durable = fakeDurable();
+		const mirror = createMirror(durable, KEY, 500);
+		mirror.write('x');
+		const flushing = mirror.flush();
+		await mirror.clear();
+		await flushing;
+		expect(durable.data.has(KEY)).toBe(false);
+	});
+
+	test('a remove that rejects: clear still resolves', async () => {
+		const durable: DurableStore = { get: async () => null, set: async () => {}, remove: () => Promise.reject(new Error('no bridge')) };
+		await expect(createMirror(durable, KEY, 500).clear()).resolves.toBeUndefined();
 	});
 });

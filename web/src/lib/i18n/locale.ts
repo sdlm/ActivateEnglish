@@ -2,6 +2,9 @@
 export const LOCALES = ['ru', 'hi', 'es'] as const;
 export type Locale = (typeof LOCALES)[number];
 
+/** localStorage: set by «Очистить все данные», so that the next launch asks for the language even when the browser's is ours. */
+export const CHOOSE_LANGUAGE_KEY = 'activateenglish:choose-language';
+
 /** Each language is named in itself, for the language picker. */
 export const LOCALE_NAMES: Record<Locale, string> = {
 	ru: 'Русский',
