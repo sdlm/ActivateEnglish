@@ -294,3 +294,31 @@ describe('«Слова в Cloze»', () => {
 		expect(cloze.view?.wordId).toBe('eat');
 	});
 });
+
+describe('sentence choice', () => {
+	test('every show is recorded and the next show never repeats the last sentence', () => {
+		start();
+		const v = cloze.view!;
+		expect(app.learning[v.wordId].clozeShows).toEqual({ count: 1, last: lastOf(v.sentence, 1) });
+		// skip all words so `eat` comes back
+		const id = v.wordId;
+		const first = v.sentence;
+		do nextCloze();
+		while (cloze.view!.wordId !== id);
+		expect(cloze.view!.sentence).not.toBe(first);
+		expect(app.learning[id].clozeShows!.count).toBe(2);
+	});
+
+	test('reopening the screen keeps the open view and does not count a show', () => {
+		start();
+		const id = cloze.view!.wordId;
+		syncClozeView();
+		expect(app.learning[id].clozeShows!.count).toBe(1);
+	});
+});
+
+function lastOf(i: number, show: number): number[] {
+	const a: number[] = Array(i).fill(0);
+	a[i] = show;
+	return a;
+}

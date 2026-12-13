@@ -1,3 +1,5 @@
+import type { ClozeShows } from './types';
+
 export interface ParsedCloze {
 	before: string;
 	answer: string;
@@ -103,4 +105,37 @@ export function applyLetterHint(answer: string, prefix: string, typed: string): 
 	const known = Math.max(prefix.length, knownLetters(answer, full));
 	const next = answer.slice(0, Math.min(known + 1, maxHintLetters(answer)));
 	return { prefix: next, typed: full.toLowerCase().startsWith(next.toLowerCase()) ? full.slice(next.length) : '' };
+}
+
+/**
+ * Chance weight of each of `n` sentences: an unseen one 1, a seen one 1 − 1/age, where age is how many
+ * shows ago it last appeared. The last one (age 1) gets 0, the one before 0.5, older ones more, never 1.
+ */
+export function sentenceWeights(n: number, shows?: ClozeShows): number[] {
+	return Array.from({ length: n }, (_, i) => {
+		const at = shows?.last[i] ?? 0;
+		return at > 0 ? 1 - 1 / (shows!.count - at + 1) : 1;
+	});
+}
+
+/** Index of the next sentence, drawn by `sentenceWeights`; with a single sentence, that one. */
+export function pickSentence(n: number, shows?: ClozeShows, rand: () => number = Math.random): number {
+	const w = sentenceWeights(n, shows);
+	const total = w.reduce((a, b) => a + b, 0);
+	if (total <= 0) return Math.floor(rand() * n);
+	let r = rand() * total;
+	for (let i = 0; i < n; i++) {
+		if (w[i] > 0 && r < w[i]) return i;
+		r -= w[i];
+	}
+	return w.findLastIndex((x) => x > 0);
+}
+
+/** History after sentence `i` is shown once more. */
+export function recordShow(shows: ClozeShows | undefined, i: number): ClozeShows {
+	const count = (shows?.count ?? 0) + 1;
+	const last = [...(shows?.last ?? [])];
+	while (last.length < i) last.push(0);
+	last[i] = count;
+	return { count, last };
 }

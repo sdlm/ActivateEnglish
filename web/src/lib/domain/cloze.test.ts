@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { applyLetterHint, choices, isCorrect, knownLetters, linkWords, maxHintLetters, parseCloze, ruledOut, typingState } from './cloze';
+import { applyLetterHint, choices, isCorrect, knownLetters, linkWords, maxHintLetters, parseCloze, pickSentence, recordShow, ruledOut, sentenceWeights, typingState } from './cloze';
 
 describe('parseCloze', () => {
 	test('splits around the single gap', () => {
@@ -151,5 +151,75 @@ describe('ruledOut', () => {
 	test('ignores case and typographic apostrophes', () => {
 		expect(ruledOut('W', 'strange', ['weird'])).toEqual(['weird']);
 		expect(ruledOut('don’', 'never', ["don't"])).toEqual(["don't"]);
+	});
+});
+
+describe('sentenceWeights', () => {
+	test('nothing shown: all equal', () => {
+		expect(sentenceWeights(4)).toEqual([1, 1, 1, 1]);
+	});
+
+	test('last shown is 0, the one before is lower than older ones, unseen are highest', () => {
+		let h = recordShow(undefined, 2); // show 1
+		h = recordShow(h, 0); // show 2
+		h = recordShow(h, 1); // show 3
+		const w = sentenceWeights(5, h);
+		expect(w[1]).toBe(0); // last
+		expect(w[0]).toBeCloseTo(1 / 2); // the one before
+		expect(w[2]).toBeCloseTo(2 / 3); // older
+		expect(w[3]).toBe(1);
+		expect(w[4]).toBe(1);
+	});
+
+	test('weight grows with age but stays below unseen', () => {
+		let h = recordShow(undefined, 0);
+		for (let i = 0; i < 50; i++) h = recordShow(h, 1 + (i % 2));
+		const w = sentenceWeights(4, h);
+		expect(w[0]).toBeGreaterThan(w[1]);
+		expect(w[0]).toBeLessThan(w[3]);
+	});
+
+	test('history longer than the sentence list is ignored past its end', () => {
+		const h = recordShow(recordShow(undefined, 7), 1);
+		expect(sentenceWeights(3, h)).toEqual([1, 0, 1]);
+	});
+});
+
+describe('pickSentence', () => {
+	test('never repeats the last sentence', () => {
+		let h = recordShow(undefined, 0);
+		for (let i = 0; i < 200; i++) {
+			const last = h.last.indexOf(h.count);
+			const next = pickSentence(3, h);
+			expect(next).not.toBe(last);
+			h = recordShow(h, next);
+		}
+	});
+
+	test('picks by weight', () => {
+		const h = recordShow(recordShow(undefined, 0), 1); // weights [0.5, 0, 1]
+		expect(pickSentence(3, h, () => 0)).toBe(0);
+		expect(pickSentence(3, h, () => 0.3)).toBe(0); // 0.45 < 0.5
+		expect(pickSentence(3, h, () => 0.4)).toBe(2); // 0.6 > 0.5
+		expect(pickSentence(3, h, () => 0.999)).toBe(2);
+	});
+
+	test('a single sentence is shown every time', () => {
+		expect(pickSentence(1, recordShow(undefined, 0))).toBe(0);
+	});
+});
+
+describe('recordShow', () => {
+	test('counts shows and keeps the last show of each sentence', () => {
+		let h = recordShow(undefined, 1);
+		h = recordShow(h, 0);
+		h = recordShow(h, 1);
+		expect(h).toEqual({ count: 3, last: [2, 3] });
+	});
+
+	test('does not mutate the previous history', () => {
+		const a = recordShow(undefined, 0);
+		recordShow(a, 1);
+		expect(a).toEqual({ count: 1, last: [1] });
 	});
 });

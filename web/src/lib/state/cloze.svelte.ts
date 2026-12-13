@@ -1,5 +1,5 @@
 import { wordById } from '$lib/content';
-import { applyLetterHint, choices, knownLetters, maxHintLetters, parseCloze, ruledOut } from '$lib/domain/cloze';
+import { applyLetterHint, choices, knownLetters, maxHintLetters, parseCloze, pickSentence, recordShow, ruledOut } from '$lib/domain/cloze';
 import {
 	appendWords,
 	closeWord,
@@ -69,9 +69,12 @@ export function ensureClozeSession(now: number = Date.now()): void {
 	app.sessions.cloze = queue.length ? startClozeSession(queue, now) : null;
 }
 
+/** A fresh view of the word counts as a show: the sentence is drawn by its history, which records it. */
 function newView(s: ClozeSession, wordId: string): ClozeView {
 	const word = wordById.get(wordId)!;
-	const sentence = Math.floor(Math.random() * word.cloze.length);
+	const entry = app.learning[wordId];
+	const sentence = pickSentence(word.cloze.length, entry?.clozeShows);
+	if (entry) app.learning[wordId] = { ...entry, clozeShows: recordShow(entry.clozeShows, sentence) };
 	const c = word.cloze[sentence];
 	return {
 		sessionStartedAt: s.startedAt,
