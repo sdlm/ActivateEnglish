@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Coffee from '@lucide/svelte/icons/coffee';
 	import Flame from '@lucide/svelte/icons/flame';
 	import Languages from '@lucide/svelte/icons/languages';
 	import LayoutList from '@lucide/svelte/icons/layout-list';
@@ -64,7 +63,6 @@
 			<Segmented compact label={m.settings_theme()} options={themes} bind:value={app.settings.theme} />
 		</ListRow>
 		<ListRow icon={Languages} label={m.settings_language()} value={LOCALE_NAMES[locale]} href={href('/settings/language')} />
-		<ListRow icon={Coffee} tone="warning" label={m.settings_support()} href="https://buymeacoffee.com/activateenglish" external />
 	</Group>
 	<Group label={m.settings_group_data()}>
 		<button type="button" class="danger" onclick={reset}>{DEMO ? m.settings_reset() : m.settings_wipe()}</button>

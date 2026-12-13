@@ -201,7 +201,6 @@
 	"theme_light": "Светлая",
 	"theme_dark": "Тёмная",
 	"theme_auto": "Авто",
-	"settings_support": "Поддержать проект",
 	"settings_group_data": "Данные",
 	"settings_reset": "Сбросить данные",
 	"settings_reset_confirm": "Стереть прогресс и настройки и засеять демо-данные заново?",

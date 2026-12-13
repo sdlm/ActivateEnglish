@@ -389,10 +389,6 @@
 		"where": "Theme switch tab: follow the device theme.",
 		"maxLength": 8
 	},
-	"settings_support": {
-		"where": "Settings row that opens the donation page in a new tab.",
-		"maxLength": 23
-	},
 	"settings_group_data": {
 		"where": "Group heading on the settings screen above the button that erases all data (or, in the tester build, resets the demo data)."
 	},
