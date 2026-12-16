@@ -44,10 +44,15 @@ assets = root / "web/assets"
 static = root / "web/static"
 full = src.convert("RGBA")  # brain ≈ 71 % of the tile
 
-full.save(assets / "icon-only.png")
+# Launcher icon: the brain ≈ 80 % of the tile (≈ 30 % less margin than chosen.png), scaled about its own centre.
+ICON_SCALE = 1.127
+BRAIN_CENTER = (511.5, 503.5)  # of the brain's box in chosen.png
+big = src.resize((round(1024 * ICON_SCALE),) * 2, Image.LANCZOS)
+cx, cy = (round(c * ICON_SCALE) - 512 for c in BRAIN_CENTER)
+big.crop((cx, cy, cx + 1024, cy + 1024)).convert("RGBA").save(assets / "icon-only.png")
 Image.new("RGBA", (1024, 1024), bg_rgb + (255,)).save(assets / "icon-background.png")
-# Adaptive-icon foreground: the brain inside the 66/108 safe circle.
-centered(1024, 0.48, (0, 0, 0, 0)).save(assets / "icon-foreground.png")
+# Adaptive-icon foreground: the brain inside the 66/108 safe circle, ≈ 30 % less margin to the 72/108 visible edge.
+centered(1024, 0.616, (0, 0, 0, 0)).save(assets / "icon-foreground.png")
 
 tile = rounded(full.resize((560, 560), Image.LANCZOS), 0.225)
 for name, color in (("splash.png", (255, 255, 255, 255)), ("splash-dark.png", (0, 0, 0, 255))):
