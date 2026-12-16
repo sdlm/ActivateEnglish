@@ -23,6 +23,9 @@
 			   so it carries its own light/dark colors, switched the same way as app.css (data-theme, else the system). */
 			:root {
 				--lc-bg: #ffffff;
+				--lc-grouped: #f2f2f7;
+				--lc-accent: #0071e3;
+				--lc-accent-soft: #e3effd;
 				--lc-surface: #ffffff;
 				--lc-surface-2: #f0f0f3;
 				--lc-border: #e5e5e5;
@@ -32,6 +35,9 @@
 			@media (prefers-color-scheme: dark) {
 				:root:not([data-theme='light']) {
 					--lc-bg: #000000;
+					--lc-grouped: #000000;
+					--lc-accent: #0a84ff;
+					--lc-accent-soft: rgba(10, 132, 255, 0.18);
 					--lc-surface: #1c1c1e;
 					--lc-surface-2: #2c2c2e;
 					--lc-border: #38383a;
@@ -41,6 +47,9 @@
 			}
 			:root[data-theme='dark'] {
 				--lc-bg: #000000;
+				--lc-grouped: #000000;
+				--lc-accent: #0a84ff;
+				--lc-accent-soft: rgba(10, 132, 255, 0.18);
 				--lc-surface: #1c1c1e;
 				--lc-surface-2: #2c2c2e;
 				--lc-border: #38383a;
@@ -48,7 +57,7 @@
 				--lc-text-2: #a1a1a6;
 			}
 			html:has(#boot.lang-choice) {
-				background: var(--lc-bg);
+				background: var(--lc-grouped);
 			}
 			#boot {
 				margin: 40vh 16px 0;
@@ -78,14 +87,17 @@
 					animation: none;
 				}
 			}
+			/* Screen 1 of the onboarding wizard: the language cards, then the progress bars and «Дальше» pinned to the bottom. */
 			#boot.lang-choice {
 				display: flex;
 				flex-direction: column;
 				align-items: center;
 				gap: 10px;
-				max-width: 320px;
-				margin: 12vh auto 0;
-				padding: 0 16px;
+				box-sizing: border-box;
+				max-width: 420px;
+				min-height: 100dvh;
+				margin: 0 auto;
+				padding: calc(env(safe-area-inset-top, 0px) + 64px) 22px calc(env(safe-area-inset-bottom, 0px) + 20px);
 				color: var(--lc-text-2);
 			}
 			.lang-choice svg {
@@ -93,18 +105,56 @@
 			}
 			.lang-choice button {
 				width: 100%;
-				min-height: 48px;
+				min-height: 52px;
 				padding: 0 16px;
-				border: 1px solid var(--lc-border);
-				border-radius: 12px;
+				border: 2px solid transparent;
+				border-radius: 18px;
 				background: var(--lc-surface);
 				color: var(--lc-text);
 				font: inherit;
 				font-size: 17px;
+				font-weight: 700;
 				cursor: pointer;
 			}
-			.lang-choice button:active {
+			.lang-choice button[aria-pressed='true'] {
+				border-color: var(--lc-accent);
+				color: var(--lc-accent);
+			}
+			.lc-foot {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				width: 100%;
+				margin-top: auto;
+			}
+			.lc-bars {
+				display: flex;
+				flex: 1;
+				gap: 4px;
+			}
+			.lc-bars i {
+				flex: 1;
+				height: 4px;
+				border-radius: 2px;
+				background: var(--lc-border);
+			}
+			.lc-bars i.on {
+				background: var(--lc-accent);
+			}
+			.lang-choice .lc-next {
+				width: auto;
+				min-height: 0;
+				padding: 13px 20px;
+				border: 0;
+				border-radius: 16px;
+				background: var(--lc-accent);
+				color: #fff;
+				font-size: 15px;
+			}
+			.lang-choice .lc-next:disabled {
 				background: var(--lc-surface-2);
+				color: var(--lc-text-2);
+				cursor: default;
 			}
 		</style>
 		<meta name="mobile-web-app-capable" content="yes" />

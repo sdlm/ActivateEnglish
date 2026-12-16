@@ -1,6 +1,7 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"boot_loading": "Загружаем словарь…",
+	"wizard_next": "Дальше",
 	"boot_retry": "Не удалось загрузить словарь, пробуем ещё раз…",
 	"words_count": [
 		{

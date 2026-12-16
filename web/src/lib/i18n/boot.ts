@@ -13,11 +13,11 @@ export interface BootDeps {
 	languages: readonly string[] | undefined;
 	/** The user wiped their data: ask, whatever is saved or the browser says. May throw where storage is blocked. */
 	mustChoose(): boolean;
-	/** Asks the user: nothing was saved and the browser language is not one of ours. */
-	choose(): Promise<Locale>;
+	/** Asks the user (screen 1 of the wizard), the browser's language, when it is one of ours, already picked. */
+	choose(preselected: Locale | null): Promise<Locale>;
 }
 
-/** The user's pick after a wipe, else the saved language, else the browser's, else the user's pick. */
+/** The saved language; else, on a first run or after a wipe, the user's pick, with the browser's language preselected. */
 export async function resolveLocale(deps: BootDeps): Promise<Locale> {
 	let mustChoose = false;
 	try {
@@ -25,14 +25,14 @@ export async function resolveLocale(deps: BootDeps): Promise<Locale> {
 	} catch {
 		// Private mode: no wipe to remember.
 	}
-	if (mustChoose) return deps.choose();
+	if (mustChoose) return deps.choose(detectLocale(null, deps.languages));
 	let json: string | null = null;
 	try {
 		json = deps.read();
 	} catch {
 		// Private mode: the same as nothing saved.
 	}
-	return detectLocale(savedLanguage(json), deps.languages) ?? (await deps.choose());
+	return savedLanguage(json) ?? (await deps.choose(detectLocale(null, deps.languages)));
 }
 
 /** Lucide «languages», inlined: this runs before any component exists. */
@@ -40,26 +40,56 @@ const ICON =
 	'<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
 	'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>';
 
-/** Draws the language list into `#boot`; resolves on a tap and puts the loading text back. */
-function chooseInPage(): Promise<Locale> {
+const BAR_COUNT = 6;
+
+/** Draws the wizard's first screen into `#boot`; resolves on «Дальше» with the picked language and puts the loading text back. */
+function chooseInPage(preselected: Locale | null): Promise<Locale> {
 	const boot = document.getElementById('boot');
-	if (!boot) return Promise.resolve('ru');
+	if (!boot) return Promise.resolve(preselected ?? 'ru');
 	hideSplash();
 	return new Promise((resolve) => {
+		let picked = preselected;
 		boot.className = 'lang-choice';
 		boot.innerHTML = ICON;
+		const buttons = new Map<Locale, HTMLButtonElement>();
+		const next = document.createElement('button');
+		next.type = 'button';
+		next.className = 'lc-next';
+		const render = () => {
+			for (const [code, button] of buttons) button.setAttribute('aria-pressed', String(code === picked));
+			next.disabled = picked === null;
+			next.textContent = picked === null ? '→' : m.wizard_next({}, { locale: picked });
+		};
 		for (const code of LOCALES) {
 			const button = document.createElement('button');
 			button.type = 'button';
 			button.textContent = LOCALE_NAMES[code];
 			button.lang = code;
 			button.addEventListener('click', () => {
-				boot.className = '';
-				boot.textContent = m.boot_loading({}, { locale: code });
-				resolve(code);
+				picked = code;
+				render();
 			});
+			buttons.set(code, button);
 			boot.append(button);
 		}
+		next.addEventListener('click', () => {
+			if (picked === null) return;
+			boot.className = '';
+			boot.textContent = m.boot_loading({}, { locale: picked });
+			resolve(picked);
+		});
+		const bars = document.createElement('div');
+		bars.className = 'lc-bars';
+		for (let i = 0; i < BAR_COUNT; i++) {
+			const bar = document.createElement('i');
+			if (i === 0) bar.className = 'on';
+			bars.append(bar);
+		}
+		const foot = document.createElement('div');
+		foot.className = 'lc-foot';
+		foot.append(bars, next);
+		boot.append(foot);
+		render();
 	});
 }
 
@@ -70,8 +100,8 @@ const browserDeps: BootDeps = {
 	},
 	mustChoose: () => localStorage.getItem(CHOOSE_LANGUAGE_KEY) !== null,
 	// The pick is saved with the state (store.svelte.ts): a launch after this one need not ask again.
-	choose: async () => {
-		const picked = await chooseInPage();
+	choose: async (preselected) => {
+		const picked = await chooseInPage(preselected);
 		try {
 			localStorage.removeItem(CHOOSE_LANGUAGE_KEY);
 		} catch {
