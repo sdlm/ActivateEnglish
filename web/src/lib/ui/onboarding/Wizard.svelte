@@ -248,6 +248,8 @@
 		opacity: 0.6;
 	}
 	.sentence {
+		/* Running text, not the card's flex column: the word stays in the line and only it is underlined. */
+		display: block;
 		padding-top: 18px;
 		padding-bottom: 18px;
 		font-size: 20px;
