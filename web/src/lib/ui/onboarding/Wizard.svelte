@@ -13,6 +13,8 @@
 
 	const FIRST = 2;
 	const last = $derived(mode === 'first' ? 6 : 5);
+	/** The progress bars: all six screens on a first run; the replay shows only its own, 2–5. */
+	const bars = $derived(mode === 'first' ? [1, 2, 3, 4, 5, 6] : [2, 3, 4, 5]);
 	// While the step entries are unwound on the way out, the screen stays where it was.
 	let frozen: number | null = $state(null);
 	const step = $derived(frozen ?? Math.min(Math.max(page.state.wizardStep ?? FIRST, FIRST), last));
@@ -152,7 +154,7 @@
 	<div class="foot">
 		{#if step < 6}
 			<div class="bars" aria-hidden="true">
-				{#each [1, 2, 3, 4, 5, 6] as n (n)}<i class:on={n === step}></i>{/each}
+				{#each bars as n (n)}<i class:on={n === step}></i>{/each}
 			</div>
 			<button type="button" class="go" onclick={step === last ? exit : next}>{step === last ? m.wizard_done() : m.wizard_next()}</button>
 		{:else}
