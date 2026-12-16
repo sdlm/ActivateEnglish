@@ -71,7 +71,7 @@
 		"where": "Text under the headline of wizard screen 5: after a week the word moves to Cloze, where the learner types it into a sentence. «Cloze» is the app's name for that mode."
 	},
 	"wizard_cloze_translation": {
-		"where": "Translation of the English example sentence «It was obvious that he was lying.» shown on wizard screen 5. Translate the sentence naturally into the target language."
+		"where": "Translation of the English example sentence «It's obvious that your English is getting better.» shown on wizard screen 5. Translate the sentence naturally into the target language."
 	},
 	"wizard_level_title": {
 		"where": "Headline of wizard screen 6, above the grid of CEFR levels A1–C2."

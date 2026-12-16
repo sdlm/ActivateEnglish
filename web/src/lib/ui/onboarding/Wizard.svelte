@@ -130,7 +130,7 @@
 		{:else if step === 4}
 			<ForgettingCurve />
 		{:else if step === 5}
-			<div class="card sentence">It was <span class="gap">obvious</span> that he was lying.</div>
+			<div class="card sentence">It’s <span class="gap">obvious</span> that your English is getting better.</div>
 			<div class="card translation">{m.wizard_cloze_translation()}</div>
 		{:else}
 			<div class="grid">
