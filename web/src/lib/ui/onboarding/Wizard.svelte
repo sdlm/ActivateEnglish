@@ -20,7 +20,10 @@
 	let leaving = $state(false);
 
 	// The step entry keeps the wizard's own address: an empty URL would drop the «#/…» and Back would land on «/».
-	const next = () => pushState(href(page.route.id ?? '/welcome'), { wizardStep: step + 1 });
+	const next = () => {
+		if (leaving) return;
+		pushState(href(page.route.id ?? '/welcome'), { wizardStep: step + 1 });
+	};
 
 	/**
 	 * The steps are history entries of one navigation: left in place under «Добавить»/«Настройки» (which replaces only the top one),
@@ -66,6 +69,10 @@
 
 	function onUp(e: PointerEvent) {
 		if (!from || e.pointerId !== from.id) return;
+		if (leaving) {
+			from = null;
+			return;
+		}
 		const dx = e.clientX - from.x;
 		const dy = e.clientY - from.y;
 		from = null;

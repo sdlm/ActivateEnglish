@@ -61,4 +61,16 @@ describe('startLearning', () => {
 		expect(search.query).toBe('');
 		expect(search.open).toBe(false);
 	});
+
+	test('already done (a second «Начать» after a stranded wizard): no second preset, the filter follows the level', () => {
+		startLearning('B1', NOW);
+		const after = { ...app.learning };
+		search.filters = defaultFilters();
+
+		startLearning('B1', NOW + 1000);
+
+		expect(app.learning).toEqual(after);
+		expect(search.filters.levels).toEqual(['B1']);
+		expect(app.settings.wizardDone).toBe(true);
+	});
 });
