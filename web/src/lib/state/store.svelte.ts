@@ -83,7 +83,7 @@ export function slotsUsedToday(now: number = Date.now()): number {
 	return app.activity[dayKey(now)]?.introduced ?? 0;
 }
 
-/** «Прототип: сбросить данные». */
+/** Back to the demo seed in the current language: a state-reset helper for tests; the settings page wipes instead. */
 export function resetDemo(): void {
 	Object.assign(app, makeSeed(Date.now()));
 	app.settings.language = locale;

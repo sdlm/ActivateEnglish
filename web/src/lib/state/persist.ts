@@ -70,6 +70,8 @@ export function parseState(
 		};
 		// No default language: absent means the user has not picked one yet.
 		if (!isLocale(s.language)) delete settings.language;
+		// A save without the flag predates the wizard: those users skip it.
+		settings.wizardDone = typeof s.wizardDone === 'boolean' ? s.wizardDone : true;
 		return {
 			version: 1,
 			learning,

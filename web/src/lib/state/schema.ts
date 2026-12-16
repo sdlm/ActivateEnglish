@@ -32,6 +32,8 @@ export interface Settings {
 	theme: Theme;
 	/** Interface and dictionary language; absent until the user picks one. */
 	language?: Locale;
+	/** The first-run wizard has been passed or skipped; a save from before the wizard counts as done. */
+	wizardDone: boolean;
 }
 
 /** Active review sessions; null when there is none. */
@@ -60,7 +62,8 @@ export function defaultSettings(): Settings {
 		],
 		cloze: { answerMode: 'typing', showTranslation: true, showMeta: false, autoAdvance: false, onboarded: false },
 		queue: { newPerDay: 10, newOrder: 'mixed', clozeEntry: 'afterForward', successFactor: 2.5, failFactor: 0.5, minIntervalMs: DAY },
-		theme: 'auto'
+		theme: 'auto',
+		wizardDone: false
 	};
 }
 

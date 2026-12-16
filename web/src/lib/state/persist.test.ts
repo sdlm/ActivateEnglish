@@ -8,6 +8,21 @@ import { makeSeed } from './seed';
 const NOW = new Date(2026, 9, 20, 12).getTime();
 
 describe('parseState', () => {
+	test('a save without wizardDone counts as done: users from before the wizard skip it', () => {
+		const saved = { version: 1, learning: {}, activity: {}, settings: { dailyGoal: 5 } };
+		expect(parseState(JSON.stringify(saved), NOW).settings.wizardDone).toBe(true);
+	});
+
+	test('wizardDone false is kept', () => {
+		const saved = { version: 1, learning: {}, activity: {}, settings: { wizardDone: false } };
+		expect(parseState(JSON.stringify(saved), NOW).settings.wizardDone).toBe(false);
+	});
+
+	test('a first run starts with the wizard not done', () => {
+		expect(parseState(null, NOW, () => emptyState()).settings.wizardDone).toBe(false);
+		expect(parseState(null, NOW, makeSeed).settings.wizardDone).toBe(false);
+	});
+
 	test('nothing saved, demo build → demo data', () => {
 		expect(parseState(null, NOW, makeSeed)).toEqual(makeSeed(NOW));
 	});

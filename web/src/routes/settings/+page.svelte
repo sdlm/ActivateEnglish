@@ -22,7 +22,7 @@
 	import { isNative } from '$lib/platform';
 	import { DEMO } from '$lib/state/demo';
 	import type { Theme } from '$lib/state/schema';
-	import { app, resetDemo, wipeData } from '$lib/state/store.svelte';
+	import { app, wipeData } from '$lib/state/store.svelte';
 	import Group from '$lib/ui/controls/Group.svelte';
 	import ListRow from '$lib/ui/controls/ListRow.svelte';
 	import Segmented from '$lib/ui/controls/Segmented.svelte';
@@ -42,9 +42,7 @@
 	let installOpen = $state(false);
 
 	function reset() {
-		if (DEMO) {
-			if (confirm(m.settings_reset_confirm())) resetDemo();
-		} else if (confirm(m.settings_wipe_confirm())) void wipeData();
+		if (confirm(DEMO ? m.settings_reset_confirm() : m.settings_wipe_confirm())) void wipeData();
 	}
 </script>
 

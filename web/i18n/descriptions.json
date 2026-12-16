@@ -397,7 +397,7 @@
 		"maxLength": 20
 	},
 	"settings_reset_confirm": {
-		"where": "Confirmation dialog text before the demo data is reset."
+		"where": "Confirmation dialog text before all data, the interface language included, is erased and the demo data is seeded again."
 	},
 	"settings_wipe": {
 		"where": "Button that erases all words, progress and settings, the interface language included, and restarts the app on the language chooser.",

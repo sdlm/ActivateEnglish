@@ -203,7 +203,7 @@
 	"theme_auto": "Авто",
 	"settings_group_data": "Данные",
 	"settings_reset": "Сбросить данные",
-	"settings_reset_confirm": "Стереть прогресс и настройки и засеять демо-данные заново?",
+	"settings_reset_confirm": "Стереть всё, включая язык, и засеять демо-данные заново?",
 	"settings_wipe": "Очистить все данные",
 	"settings_wipe_confirm": "Удалить все слова, прогресс и настройки, включая язык? Это действие необратимо.",
 	"settings_version": "Версия {version}",
