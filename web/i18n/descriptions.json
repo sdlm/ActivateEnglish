@@ -412,6 +412,36 @@
 			"version": "App version, for example 0.4.2."
 		}
 	},
+	"settings_group_about": {
+		"where": "Group heading on the settings screen: write to support, share the app, rate it in Google Play (in the web version: install it on the phone)."
+	},
+	"about_feedback": {
+		"where": "Settings row that opens a new email to the app's support address.",
+		"maxLength": 24
+	},
+	"about_share": {
+		"where": "Settings row that opens the phone's share menu with a link to the app; also the title of that menu.",
+		"maxLength": 24
+	},
+	"about_share_text": {
+		"where": "Text sent with the Google Play link when the user shares the app with a friend: an invitation addressed to the friend.",
+		"maxLength": 70
+	},
+	"about_rate": {
+		"where": "Settings row that opens the app's page in Google Play to rate it.",
+		"maxLength": 24
+	},
+	"about_install": {
+		"where": "Settings row in the web version that opens a sheet with a QR code of the app's Google Play page; also the title of that sheet.",
+		"maxLength": 26
+	},
+	"install_scan": {
+		"where": "Line under the QR code on the «install on the phone» sheet: point the phone's camera at the code."
+	},
+	"install_open_store": {
+		"where": "Link under the QR code on the «install on the phone» sheet that opens the app's page in Google Play.",
+		"maxLength": 30
+	},
 	"queue_group_daily": {
 		"where": "Group heading on the queue screen: daily limits."
 	},

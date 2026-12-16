@@ -22,7 +22,7 @@ The reader is a native speaker of your language who is learning English with thi
 
 ## What stays as it is
 
-- `Activate English`, the exercise name `Cloze`, the level codes `A1`–`C2`, the part-of-speech abbreviations `n.`, `v.`, `adj.`, `adv.`, and `SRS`: write them exactly like that, in Latin script, in every language (Hindi too).
+- `Activate English`, the store name `Google Play`, the exercise name `Cloze`, the level codes `A1`–`C2`, the part-of-speech abbreviations `n.`, `v.`, `adj.`, `adv.`, and `SRS`: write them exactly like that, in Latin script, in every language (Hindi too).
 - Placeholders: `{count}`, `{word}`, `{interval}` and every other `{name}`: letter for letter, never translated, never inflected, never with a space inside the braces. No other `{` or `}` anywhere in your texts.
 - Symbols and emoji of the Russian text (`🔥`, `✓`, `≡`, `→`, `›`, `·`, `…`, `⚙︎`) stay as they are, in the same place in the sentence unless your grammar needs them elsewhere.
 - Do not add texts, do not drop texts, do not merge or split messages.
