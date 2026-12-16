@@ -16,8 +16,8 @@ describe('backAction', () => {
 		expect(backAction('/add', { sheet: 'level' as never })).toBe('back');
 	});
 
-	test('the wizard closes the app on its first screen and pages back from the later steps', () => {
-		expect(backAction('/welcome', {})).toBe('exit');
+	test('the wizard goes back to the language screen from screen 2 and pages back from the later steps', () => {
+		expect(backAction('/welcome', {})).toBe('language');
 		expect(backAction('/welcome', { wizardStep: 3 })).toBe('back');
 	});
 

@@ -2,6 +2,7 @@
 	import { pushState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { LEVELS, type Level } from '$lib/content/types';
+	import { backToLanguageScreen } from '$lib/i18n/boot';
 	import { href } from '$lib/nav';
 	import { m } from '$lib/paraglide/messages';
 	import { finishWizard, leaveReplay } from '$lib/state/onboarding.svelte';
@@ -80,6 +81,8 @@
 		swipedAt = Date.now();
 		if (dx < 0 && step < last) next();
 		else if (dx > 0 && step > FIRST) history.back();
+		// The language screen comes before the app: the first run goes back to it, the replay has nothing before screen 2.
+		else if (dx > 0 && mode === 'first') backToLanguageScreen();
 	}
 
 	// A swipe that starts and ends on a button must not also tap it.

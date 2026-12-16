@@ -101,6 +101,8 @@
 				margin: 0 auto;
 				padding: calc(env(safe-area-inset-top, 0px) + 64px) 22px calc(env(safe-area-inset-bottom, 0px) + 20px);
 				color: var(--lc-text-2);
+				/* Horizontal drags reach the swipe handler instead of the browser. */
+				touch-action: pan-y;
 			}
 			.lang-choice svg {
 				margin-bottom: 8px;
@@ -153,10 +155,8 @@
 				color: #fff;
 				font-size: 15px;
 			}
-			.lang-choice .lc-next:disabled {
-				background: var(--lc-surface-2);
-				color: var(--lc-text-2);
-				cursor: default;
+			.lang-choice .lc-next[hidden] {
+				display: none;
 			}
 		</style>
 		<meta name="mobile-web-app-capable" content="yes" />

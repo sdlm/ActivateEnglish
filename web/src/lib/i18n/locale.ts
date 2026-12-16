@@ -2,7 +2,10 @@
 export const LOCALES = ['ru', 'hi', 'es'] as const;
 export type Locale = (typeof LOCALES)[number];
 
-/** localStorage: set by «Очистить все данные», so that the next launch asks for the language even when the browser's is ours. */
+/**
+ * localStorage: the next launch asks for the language whatever is saved. «Очистить все данные» sets `1`;
+ * «Назад» from the wizard's screen 2 sets the page's language, to be preselected.
+ */
 export const CHOOSE_LANGUAGE_KEY = 'activateenglish:choose-language';
 
 /** Each language is named in itself, for the language picker. */
