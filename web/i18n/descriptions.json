@@ -5,6 +5,80 @@
 	"wizard_next": {
 		"where": "The primary button of the onboarding wizard, which moves to the next screen. Also on the first screen, the language choice, shown in the chosen language before the app bundle loads."
 	},
+	"wizard_skip": {
+		"where": "Top-right text button on wizard screens 2–5: leaves the wizard without choosing anything.",
+		"maxLength": 12
+	},
+	"wizard_done": {
+		"where": "Primary button on the last screen of the replayed wizard («How it works» in settings): closes the explanation.",
+		"maxLength": 12
+	},
+	"wizard_start": {
+		"where": "Full-width primary button on the wizard's last screen, the level choice: adds the level's words and opens the word list.",
+		"maxLength": 12
+	},
+	"wizard_path_title": {
+		"where": "Headline of wizard screen 2, above three stacked cards that show the path of a word: add, review on schedule, recall and use in speech."
+	},
+	"wizard_path_add": {
+		"where": "Name of the first step on wizard screen 2, shown after the number «1 ·». Matches the «Add» tab of the app.",
+		"maxLength": 16
+	},
+	"wizard_path_add_note": {
+		"where": "Second line of the first step card on wizard screen 2: an example English word goes to learning. The arrow stays.",
+		"params": {
+			"word": "An English example word, never translated; the same on all languages."
+		}
+	},
+	"wizard_path_review": {
+		"where": "Name of the second step on wizard screen 2, shown after the number «2 ·»: reviewing words with spaced repetition.",
+		"maxLength": 16
+	},
+	"wizard_path_review_note": {
+		"where": "Second line of the second step card on wizard screen 2: words come back on a schedule, not at random."
+	},
+	"wizard_path_recall": {
+		"where": "Name of the third step on wizard screen 2, shown after the number «3 ·»: recalling the word yourself in Cloze.",
+		"maxLength": 16
+	},
+	"wizard_path_recall_note": {
+		"where": "Second line of the third step card on wizard screen 2: the learner then uses the word in own speech."
+	},
+	"wizard_add_title": {
+		"where": "Headline of wizard screen 3, which shows three rows like the «Add» word list."
+	},
+	"wizard_add_text": {
+		"where": "Text under the headline of wizard screen 3: the word list starts with the most frequent words."
+	},
+	"wizard_srs_title": {
+		"where": "Headline of wizard screen 4, above the forgetting curve with and without spaced repetition."
+	},
+	"wizard_srs_text": {
+		"where": "Text under the headline of wizard screen 4: why spaced repetition works."
+	},
+	"wizard_srs_without": {
+		"where": "Legend entry of the forgetting-curve chart on wizard screen 4: the dashed red line, memory fading with no reviews.",
+		"maxLength": 24
+	},
+	"wizard_srs_with": {
+		"where": "Legend entry of the forgetting-curve chart on wizard screen 4: the solid accent line, memory with spaced repetition.",
+		"maxLength": 32
+	},
+	"wizard_cloze_title": {
+		"where": "Headline of wizard screen 5, which shows a Cloze sentence with a gap and its translation."
+	},
+	"wizard_cloze_text": {
+		"where": "Text under the headline of wizard screen 5: after a week the word moves to Cloze, where the learner types it into a sentence. «Cloze» is the app's name for that mode."
+	},
+	"wizard_cloze_translation": {
+		"where": "Translation of the English example sentence «It was obvious that he was lying.» shown on wizard screen 5. Translate the sentence naturally into the target language."
+	},
+	"wizard_level_title": {
+		"where": "Headline of wizard screen 6, above the grid of CEFR levels A1–C2."
+	},
+	"wizard_level_text": {
+		"where": "Text under the headline of wizard screen 6: the chosen level's 20 most frequent words are added; the level can be left unchosen."
+	},
 	"boot_retry": {
 		"where": "Boot screen, shown when the dictionary download failed and is being retried."
 	},

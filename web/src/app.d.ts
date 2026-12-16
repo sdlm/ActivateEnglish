@@ -15,6 +15,8 @@ declare global {
 			sheet?: import('$lib/domain/search').SheetPart;
 			/** Word card opened from «Мои слова»: its «‹» and «Учить» follow that list, not «Добавить». */
 			from?: 'my-words';
+			/** Onboarding wizard screen, 2–6: a history entry per step, so the system «Назад» goes to the previous one. */
+			wizardStep?: number;
 		}
 	}
 }
