@@ -492,6 +492,10 @@
 	"settings_group_about": {
 		"where": "Group heading on the settings screen: write to support, share the app, rate it in Google Play (in the web version: install it on the phone)."
 	},
+	"about_how_it_works": {
+		"where": "Settings row in the «About the app» group that opens the short intro (how the app teaches words) again.",
+		"maxLength": 24
+	},
 	"about_feedback": {
 		"where": "Settings row that opens a new email to the app's support address.",
 		"maxLength": 24

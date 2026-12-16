@@ -2,6 +2,7 @@
 	import { pushState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { LEVELS, type Level } from '$lib/content/types';
+	import { href } from '$lib/nav';
 	import { m } from '$lib/paraglide/messages';
 	import { finishWizard, leaveReplay } from '$lib/state/onboarding.svelte';
 	import ForgettingCurve from './ForgettingCurve.svelte';
@@ -11,20 +12,41 @@
 
 	const FIRST = 2;
 	const last = $derived(mode === 'first' ? 6 : 5);
-	const step = $derived(Math.min(Math.max(page.state.wizardStep ?? FIRST, FIRST), last));
+	// While the step entries are unwound on the way out, the screen stays where it was.
+	let frozen: number | null = $state(null);
+	const step = $derived(frozen ?? Math.min(Math.max(page.state.wizardStep ?? FIRST, FIRST), last));
 
 	let level: Level | null = $state(null);
 	let leaving = $state(false);
 
-	const next = () => pushState('', { wizardStep: step + 1 });
+	// The step entry keeps the wizard's own address: an empty URL would drop the «#/…» and Back would land on «/».
+	const next = () => pushState(href(page.route.id ?? '/welcome'), { wizardStep: step + 1 });
+
+	/**
+	 * The steps are history entries of one navigation: left in place under «Добавить»/«Настройки» (which replaces only the top one),
+	 * «Назад» would walk through dead entries, each showing the new page under the wizard's address. Step back to the first one.
+	 */
+	async function unwind() {
+		const entries = step - FIRST;
+		if (entries <= 0) return;
+		frozen = step;
+		const popped = new Promise<void>((resolve) => {
+			addEventListener('popstate', () => resolve(), { once: true });
+			setTimeout(resolve, 500);
+		});
+		history.go(-entries);
+		await popped;
+	}
 
 	async function leave(action: () => Promise<void>) {
 		if (leaving) return;
 		leaving = true;
 		try {
+			await unwind();
 			await action();
 		} finally {
 			leaving = false;
+			frozen = null;
 		}
 	}
 

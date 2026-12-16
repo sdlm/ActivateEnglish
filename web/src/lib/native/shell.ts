@@ -3,11 +3,11 @@ import { SystemBars, SystemBarsStyle } from '@capacitor/core';
 import type { Theme } from '$lib/state/schema';
 
 /** The screens each tab opens on; «‹» on them has nowhere to go, so the system «Назад» closes the app. */
-const TAB_ROOTS = new Set(['/', '/add', '/review/forward', '/review/cloze', '/settings']);
+const TAB_ROOTS = new Set(['/', '/add', '/review/forward', '/review/cloze', '/settings', '/welcome']);
 
 /** The Android «Назад»: one step back, or out of the app from a tab's own screen with nothing open over it. */
 export function backAction(routeId: string | null, state: App.PageState): 'back' | 'exit' {
-	if (state.sheet) return 'back';
+	if (state.sheet || state.wizardStep) return 'back';
 	return routeId !== null && TAB_ROOTS.has(routeId) ? 'exit' : 'back';
 }
 

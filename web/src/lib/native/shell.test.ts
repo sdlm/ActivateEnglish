@@ -16,6 +16,15 @@ describe('backAction', () => {
 		expect(backAction('/add', { sheet: 'level' as never })).toBe('back');
 	});
 
+	test('the wizard closes the app on its first screen and pages back from the later steps', () => {
+		expect(backAction('/welcome', {})).toBe('exit');
+		expect(backAction('/welcome', { wizardStep: 3 })).toBe('back');
+	});
+
+	test('the replayed wizard goes back', () => {
+		expect(backAction('/settings/how-it-works', {})).toBe('back');
+	});
+
 	test('an unknown route goes back', () => {
 		expect(backAction(null, {})).toBe('back');
 	});

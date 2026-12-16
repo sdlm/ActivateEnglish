@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CircleHelp from '@lucide/svelte/icons/circle-help';
 	import Flame from '@lucide/svelte/icons/flame';
 	import Languages from '@lucide/svelte/icons/languages';
 	import LayoutList from '@lucide/svelte/icons/layout-list';
@@ -74,6 +75,7 @@
 		<ListRow icon={Languages} label={m.settings_language()} value={LOCALE_NAMES[locale]} href={href('/settings/language')} />
 	</Group>
 	<Group label={m.settings_group_about()}>
+		<ListRow icon={CircleHelp} tone="accent" label={m.about_how_it_works()} href={href('/settings/how-it-works')} />
 		{#each about as row (row)}
 			{#if row === 'feedback'}
 				<ListRow icon={Mail} tone="accent" label={m.about_feedback()} href={feedbackHref(__APP_VERSION__)} />
