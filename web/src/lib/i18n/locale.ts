@@ -1,5 +1,5 @@
-// The languages with a dictionary; the other catalogs (id, pt, vi, tr) are kept but hidden until their content is translated.
-export const LOCALES = ['ru', 'hi', 'es'] as const;
+// The languages of the app: each has an interface catalog and a full dictionary.
+export const LOCALES = ['ru', 'hi', 'id', 'es', 'pt', 'vi', 'tr'] as const;
 export type Locale = (typeof LOCALES)[number];
 
 /**
@@ -12,7 +12,11 @@ export const CHOOSE_LANGUAGE_KEY = 'activateenglish:choose-language';
 export const LOCALE_NAMES: Record<Locale, string> = {
 	ru: 'Русский',
 	hi: 'हिन्दी',
-	es: 'Español'
+	id: 'Bahasa Indonesia',
+	es: 'Español',
+	pt: 'Português',
+	vi: 'Tiếng Việt',
+	tr: 'Türkçe'
 };
 
 export const isLocale = (v: unknown): v is Locale => typeof v === 'string' && (LOCALES as readonly string[]).includes(v);

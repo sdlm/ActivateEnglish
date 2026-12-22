@@ -15,11 +15,6 @@ test('first run with a supported browser language asks, preselecting it', async 
 	expect(choose).toHaveBeenCalledExactlyOnceWith('es');
 });
 
-test('first run with a hidden browser language asks with nothing preselected', async () => {
-	await resolveLocale({ chooseMark: () => null, read: () => null, languages: ['pt-BR'], choose });
-	expect(choose).toHaveBeenCalledExactlyOnceWith(null);
-});
-
 test('first run with an unsupported browser language asks with nothing preselected', async () => {
 	expect(await resolveLocale({ chooseMark: () => null, read: () => null, languages: ['de'], choose })).toBe('hi');
 	expect(choose).toHaveBeenCalledExactlyOnceWith(null);

@@ -147,8 +147,7 @@ describe('parseState', () => {
 			return parseState(JSON.stringify({ ...saved, settings: { ...saved.settings, language } }), NOW).settings;
 		};
 		expect(withLanguage('es').language).toBe('es');
-		// A language hidden for now (its dictionary is not translated) parses as not picked.
-		for (const bad of ['en', 5, null, 'PT', 'tr']) expect('language' in withLanguage(bad)).toBe(false);
+		for (const bad of ['en', 5, null, 'PT', 'de']) expect('language' in withLanguage(bad)).toBe(false);
 		expect('language' in defaultSettings()).toBe(false);
 		expect('language' in parseState(JSON.stringify({ version: 1, learning: {}, activity: {} }), NOW).settings).toBe(false);
 	});

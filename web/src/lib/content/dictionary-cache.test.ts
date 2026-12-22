@@ -56,7 +56,7 @@ describe('dictionaryLocale', () => {
 		expect(dictionaryLocale('https://x.dev/a/words.es.H.br')).toBe('es');
 	});
 	test('a language that is not in LOCALES, or not a dictionary at all, is null', () => {
-		expect(dictionaryLocale('/a/words.pt.H.br')).toBeNull();
+		expect(dictionaryLocale('/a/words.de.H.br')).toBeNull();
 		expect(dictionaryLocale('/a/other.bin')).toBeNull();
 		expect(dictionaryLocale('/a/words.ru.H.json')).toBeNull();
 	});
@@ -69,13 +69,13 @@ describe('staleDictionaries', () => {
 			'/a/words.es.OLD.br',
 			'/a/words.ru.X.br',
 			'/a/words.hi.Y.br',
-			'/a/words.pt.Z.br',
-			'/a/words.tr.Z.br',
+			'/a/words.de.Z.br',
+			'/a/words.fr.Z.br',
 			'/a/other.bin'
 		];
 		const used = { es: 1000, ru: 1000 - WEEK + 1, hi: 1000 - WEEK };
 		expect(staleDictionaries(cached, cur, used, 1000).sort()).toEqual(
-			['/a/other.bin', '/a/words.hi.Y.br', '/a/words.es.OLD.br', '/a/words.pt.Z.br', '/a/words.tr.Z.br'].sort()
+			['/a/other.bin', '/a/words.hi.Y.br', '/a/words.es.OLD.br', '/a/words.de.Z.br', '/a/words.fr.Z.br'].sort()
 		);
 	});
 	test('a language that was never recorded cannot be proven recent: stale', () => {

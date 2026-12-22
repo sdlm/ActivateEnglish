@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { missingLanguages, projectWord } from './project';
 import type { I18nWord } from './types';
 
-// The `house` record of data/README.md, with Spanish in place of the example's second language: it has ru and es, no hi.
+// The `house` record of data/README.md, with Spanish in place of the example's second language: it has ru and es only.
 const house: I18nWord = {
 	id: 'house',
 	word: 'house',
@@ -40,6 +40,9 @@ const house: I18nWord = {
 		}
 	]
 };
+
+/** What `house` lacks, once per record. */
+const gaps = (n: number) => ({ hi: n, id: n, pt: n, vi: n, tr: n });
 
 const english = {
 	id: 'house',
@@ -94,28 +97,28 @@ describe('projectWord', () => {
 	});
 
 	test('keys of a language that is not in LOCALES are ignored, never leaked', () => {
-		const withPt = {
+		const withDe = {
 			...house,
-			translations: { ...house.translations, pt: [{ text: 'casa', share: 100 }] },
-			examples: [{ ...house.examples[0], pt: 'Nossa casa tem três quartos.' }],
-			similar: [{ word: 'home', note: { ...house.similar[0].note, pt: 'o lugar onde você mora.' } }],
-			cloze: [{ ...house.cloze[0], pt: 'A maioria das casas desta vila tem telhados vermelhos.' }]
+			translations: { ...house.translations, de: [{ text: 'Haus', share: 100 }] },
+			examples: [{ ...house.examples[0], de: 'Unser Haus hat drei Schlafzimmer.' }],
+			similar: [{ word: 'home', note: { ...house.similar[0].note, de: 'der Ort, an dem du wohnst.' } }],
+			cloze: [{ ...house.cloze[0], de: 'Die meisten Häuser in diesem Dorf haben rote Dächer.' }]
 		} as unknown as I18nWord;
-		const flat = projectWord(withPt, 'es');
+		const flat = projectWord(withDe, 'es');
 		expect(flat).toEqual(projectWord(house, 'es'));
-		expect(JSON.stringify(flat)).not.toMatch(/"pt"|Nossa|vermelhos|você/);
-		expect(missingLanguages([withPt])).toEqual({ hi: 1 });
+		expect(JSON.stringify(flat)).not.toMatch(/"de"|Haus|Unser|wohnst|Dächer/);
+		expect(missingLanguages([withDe])).toEqual(gaps(1));
 	});
 });
 
 describe('missingLanguages', () => {
 	test('counts the records without each language, non-zero only, in LOCALES order', () => {
-		expect(missingLanguages([house])).toEqual({ hi: 1 });
-		expect(missingLanguages([house, house, { ...house, translations: { ru: house.translations.ru } }])).toEqual({ hi: 3, es: 1 });
+		expect(missingLanguages([house])).toEqual(gaps(1));
+		expect(missingLanguages([house, house, { ...house, translations: { ru: house.translations.ru } }])).toEqual({ ...gaps(3), es: 1 });
 		expect(missingLanguages([])).toEqual({});
 	});
 
 	test('a language that is missing from just one field counts the record', () => {
-		expect(missingLanguages([{ ...house, cloze: [{ ...house.cloze[0], es: undefined }] }])).toEqual({ hi: 1, es: 1 });
+		expect(missingLanguages([{ ...house, cloze: [{ ...house.cloze[0], es: undefined }] }])).toEqual({ ...gaps(1), es: 1 });
 	});
 });
